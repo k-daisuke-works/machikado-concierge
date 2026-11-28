@@ -80,6 +80,14 @@ pre.prompt{white-space:pre-wrap; word-break:break-word; background:var(--card); 
 .crisisbox p{font-size:17px; margin:0 0 14px;}
 .contactline{border-top:1px solid var(--line); padding:10px 0; font-size:16px;}
 .contactline a{color:var(--teal); font-size:19px; font-weight:700; text-decoration:none;}
+.onboard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin:6px 0 12px;}
+.onboard h2{font-size:17px; margin:0 0 10px; font-weight:700;}
+.onboard .obhead{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.onboard .obhead h2{margin:0;}
+.todaymeta{display:flex; align-items:center; justify-content:space-between; font-size:13px; color:var(--sub); min-height:20px; margin-top:6px;}
+.todaymeta .savedline{margin-top:0; height:auto;}
+.backupbar{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; border-top:1px solid var(--line); padding:10px 0; margin:10px 0 0;}
+.onboard input{min-height:44px;}
 </style>
 </head>
 <body>
@@ -91,8 +99,9 @@ pre.prompt{white-space:pre-wrap; word-break:break-word; background:var(--card); 
   <div class="personrow" id="personRow"></div>
 
   <section class="view on" id="view-today">
+    <div id="onboardBox"></div>
     <div id="axisBox"></div>
-    <div class="savedline" id="savedLine"></div>
+    <div class="todaymeta"><span id="dayCountLine"></span><span class="savedline" id="savedLine"></span></div>
     <div class="addbox" id="addBox"></div>
   </section>
 
@@ -108,6 +117,10 @@ pre.prompt{white-space:pre-wrap; word-break:break-word; background:var(--card); 
     </div>
     <div id="dayList"></div>
     <div class="detail" id="dayDetail" style="display:none"></div>
+    <div class="backupbar">
+      <span class="small" data-backup-stat></span>
+      <button type="button" class="btn ghost" data-backup-btn>今すぐバックアップ</button>
+    </div>
   </section>
 
   <section class="view" id="view-tree">
@@ -139,11 +152,21 @@ pre.prompt{white-space:pre-wrap; word-break:break-word; background:var(--card); 
     <div class="setsec">
       <h3>データ</h3>
       <p class="small">記録はこの端末の中だけに保存されます。外のサーバーには送りません。</p>
+      <div class="backupbar">
+        <span class="small" data-backup-stat></span>
+        <button type="button" class="btn ghost" data-backup-btn>今すぐバックアップ</button>
+      </div>
       <div class="btnrow">
         <button class="btn sub" id="btnDl">書き出す</button>
         <label class="btn sub" style="text-align:center">読み込む<input type="file" id="fileImp" accept=".json" style="display:none"></label>
         <button class="btn warnb" id="btnDelAll">全部消す</button>
       </div>
+    </div>
+    <div class="setsec">
+      <h3>機種変更の前に</h3>
+      <p class="small">端末を変える前に「今すぐバックアップ」で書き出して、書き出したファイルを新しい端末で「読み込む」から戻してください。</p>
+      <p class="small">書き出したファイルは、Googleドライブや自分宛てのメールなど、端末の外にも置いておくと安心です。</p>
+      <p class="small">ホーム画面に追加すると、次からすぐ開けます（ブラウザのメニューから「ホーム画面に追加」）。</p>
     </div>
   </section>
 </main>
@@ -264,33 +287,69 @@ function seed(){
     }},
     contacts:[],
     crisis:['死にたい','消えたい','もう無理','限界だ','叩いてしまいそう'],
-    restored:[]
+    restored:[],
+    lastBackupAt:''
   };
+}
+function hasAnyRecord(){
+  return Object.keys(S.records||{}).some(pid=>{
+    const recs=S.records[pid]||{};
+    return Object.keys(recs).some(d=>hasContent(recs[d]));
+  });
+}
+function normalizeState(){
+  if(!Array.isArray(S.persons))S.persons=[];
+  if(!S.records||typeof S.records!=='object'||Array.isArray(S.records))S.records={};
+  if(!Array.isArray(S.contacts))S.contacts=[];
+  if(!Array.isArray(S.crisis)||!S.crisis.length)S.crisis=['死にたい','消えたい','もう無理','限界だ','叩いてしまいそう'];
+  if(!Array.isArray(S.restored))S.restored=[];
+  if(!Array.isArray(S.purposes))S.purposes=[];
+  if(!S.profiles||typeof S.profiles!=='object'||Array.isArray(S.profiles)){S.profiles={};Object.keys(S.pii||{}).forEach(pid=>{const pr={name:'',rel:'',city:'',town:'',district:'',houkatsu:'',houkatsuTel:'',hospital:'',tel:'',extras:[]};(Array.isArray(S.pii[pid])?S.pii[pid]:[]).forEach(r=>{if(r.kind==='本人'&&!pr.name)pr.name=r.value;else if(r.kind==='施設'&&!pr.hospital)pr.hospital=r.value;else if(r.kind==='場所'&&!pr.address)pr.address=r.value;else if(r.kind==='連絡先'&&!pr.tel)pr.tel=r.value;else pr.extras.push({label:r.label,value:r.value});});S.profiles[pid]=pr;});}
+  S.persons.forEach(p=>{const pr=S.profiles[p.id];if(pr&&pr.address&&!pr.city){pr.town=pr.address;delete pr.address;}});
+  S.persons.forEach(p=>{if(!S.profiles[p.id])S.profiles[p.id]={name:'',rel:'',city:'',town:'',district:'',houkatsu:'',houkatsuTel:'',hospital:'',tel:'',extras:[]};});
+  if(typeof S.onboardingDone!=='boolean')S.onboardingDone=S.persons.length>0&&hasAnyRecord();
+  if(typeof S.lastBackupAt!=='string')S.lastBackupAt='';
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||seed();}catch(e){S=seed();}
-if(!S.purposes)S.purposes=[];
-if(!S.profiles){S.profiles={};Object.keys(S.pii||{}).forEach(pid=>{const pr={name:'',rel:'',city:'',town:'',district:'',houkatsu:'',houkatsuTel:'',hospital:'',tel:'',extras:[]};(S.pii[pid]||[]).forEach(r=>{if(r.kind==='本人'&&!pr.name)pr.name=r.value;else if(r.kind==='施設'&&!pr.hospital)pr.hospital=r.value;else if(r.kind==='場所'&&!pr.address)pr.address=r.value;else if(r.kind==='連絡先'&&!pr.tel)pr.tel=r.value;else pr.extras.push({label:r.label,value:r.value});});S.profiles[pid]=pr;});}
-S.persons.forEach(p=>{const pr=S.profiles[p.id];if(pr&&pr.address&&!pr.city){pr.town=pr.address;delete pr.address;}});
-S.persons.forEach(p=>{if(!S.profiles[p.id])S.profiles[p.id]={name:'',rel:'',city:'',town:'',district:'',houkatsu:'',houkatsuTel:'',hospital:'',tel:'',extras:[]};});
+normalizeState();
 let curDate=todayStr();
 let curMonth=curDate.slice(0,7);
-function save(){localStorage.setItem(KEY,JSON.stringify(S));const el=document.getElementById('savedLine');if(el){el.textContent='保存済み';setTimeout(()=>{el.textContent='';},1600);}}
+function renderDayCount(){
+  const el=document.getElementById('dayCountLine');
+  if(!el)return;
+  if(!S.persons.length||typeof treeStats!=='function'){el.textContent='';return;}
+  const {leaves}=treeStats();
+  el.textContent=leaves>0?'記録した日 '+leaves+'日':'';
+}
+function save(){
+  if(!S.onboardingDone&&S.persons.length>0&&hasAnyRecord()){
+    S.onboardingDone=true;
+    const ob=document.getElementById('onboardBox');
+    if(ob)ob.innerHTML='';
+  }
+  localStorage.setItem(KEY,JSON.stringify(S));
+  renderDayCount();
+  const el=document.getElementById('savedLine');
+  if(el){el.textContent='保存済み';setTimeout(()=>{el.textContent='';},1600);}
+}
 function rec(pid,date){if(!S.records[pid])S.records[pid]={};if(!S.records[pid][date])S.records[pid][date]=blankDay();return S.records[pid][date];}
 function peek(pid,date){return (S.records[pid]||{})[date];}
 function hasContent(r){if(!r)return false;return Object.keys(r.axes||{}).length>0||(r.words||[]).length>0||(r.events||'').trim()||(r.free||'').trim()||Object.keys(r.self||{}).length>0||(r.cost&&(r.cost.amount||r.cost.memo));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 /* tabs */
+function showTab(tab){
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('view-'+tab).classList.add('on');
+  if(tab==='today')renderToday();
+  if(tab==='diary')renderDiary();
+  if(tab==='tree')renderTree();
+  if(tab==='settings')renderSettings();
+}
 document.querySelectorAll('nav.tabs button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
-    document.getElementById('view-'+b.dataset.tab).classList.add('on');
-    if(b.dataset.tab==='diary')renderDiary();
-    if(b.dataset.tab==='tree')renderTree();
-    if(b.dataset.tab==='settings')renderSettings();
-  });
+  b.addEventListener('click',()=>showTab(b.dataset.tab));
 });
 function openSheet(id){document.getElementById(id).classList.add('on');}
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));}
@@ -323,10 +382,44 @@ function segRow(label,values,current,onPick){
   div.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>onPick(b.dataset.v)));
   return div.firstChild;
 }
+function renderOnboard(){
+  const box=document.getElementById('onboardBox');
+  if(!box)return;
+  if(S.onboardingDone){box.innerHTML='';return;}
+  if(!S.persons.length){
+    box.innerHTML='<div class="onboard"><h2>誰の記録ですか</h2><div class="piirow"><input type="text" id="obName" placeholder="名前（例：母）"><button type="button" class="btn" id="obAdd">追加</button></div></div>';
+    document.getElementById('obAdd').addEventListener('click',()=>{
+      const v=document.getElementById('obName').value.trim();if(!v)return;
+      const id='p'+Date.now();
+      S.persons.push({id,name:v});
+      S.records[id]={};
+      if(!S.profiles)S.profiles={};
+      S.profiles[id]={name:'',rel:'',city:'',town:'',district:'',houkatsu:'',houkatsuTel:'',hospital:'',tel:'',extras:[]};
+      S.active=id;
+      save();renderAll();
+    });
+    document.getElementById('obName').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('obAdd').click();});
+    return;
+  }
+  if(!hasAnyRecord()){
+    box.innerHTML='<div class="onboard"><div class="obhead"><h2>今日はどうでしたか</h2><button type="button" class="btn ghost" id="obClose">閉じる</button></div></div>';
+    document.getElementById('obClose').addEventListener('click',()=>{
+      S.onboardingDone=true;save();renderToday();
+    });
+    return;
+  }
+  box.innerHTML='';
+}
 function renderToday(){
   renderPersons();
   document.getElementById('datePick').value=curDate;
-  if(!S.persons.length){document.getElementById('axisBox').innerHTML='<p class="small">記録する人を追加してください。</p>';document.getElementById('addBox').innerHTML='';return;}
+  renderOnboard();
+  renderDayCount();
+  if(!S.persons.length){
+    document.getElementById('axisBox').innerHTML=S.onboardingDone?'<p class="small">記録する人を追加してください。</p>':'';
+    document.getElementById('addBox').innerHTML='';
+    return;
+  }
   const r=rec(S.active,curDate);
   const box=document.getElementById('axisBox');box.innerHTML='';
   AXES.forEach(([key,label,values])=>{
@@ -393,6 +486,7 @@ document.getElementById('crisisBack').addEventListener('click',closeSheets);
 <script>
 /* diary */
 function renderDiary(){
+renderBackupStatus();
 document.getElementById('mLabel').textContent=curMonth.replace('-','年')+'月';
 const recs=S.records[S.active]||{};
 const dates=Object.keys(recs).filter(d=>d.startsWith(curMonth)&&hasContent(recs[d])).sort().reverse();
@@ -495,6 +589,7 @@ document.querySelectorAll('[data-delex]').forEach(b=>b.addEventListener('click',
 const cl=document.getElementById('contactList');
 cl.innerHTML=S.contacts.map((c,i)=>'<div class="piirow"><span style="flex:1">'+esc(c.name)+'　'+esc(c.tel)+(c.hours?'（'+esc(c.hours)+'）':'')+'</span><button class="btn ghost" data-delc="'+i+'">消す</button></div>').join('')||'<p class="small">登録はまだありません。</p>';
 cl.querySelectorAll('[data-delc]').forEach(b=>b.addEventListener('click',()=>{S.contacts.splice(+b.dataset.delc,1);save();renderSettings();}));
+renderBackupStatus();
 }
 document.getElementById('addPerson').addEventListener('click',()=>{
 const v=document.getElementById('newPersonName').value.trim();if(!v)return;
@@ -512,16 +607,36 @@ if(!name||!tel)return;
 S.contacts.push({name,tel,hours});save();renderSettings();
 document.getElementById('cName').value='';document.getElementById('cTel').value='';document.getElementById('cHours').value='';
 });
-document.getElementById('btnDl').addEventListener('click',()=>{
-const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kurashi-diary.json';a.click();URL.revokeObjectURL(a.href);
-});
+function backupStatusText(){
+  if(!S.lastBackupAt)return '最終バックアップ：まだありません';
+  const d=new Date(S.lastBackupAt);
+  if(isNaN(d.getTime()))return '最終バックアップ：まだありません';
+  const now=new Date();
+  const a=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const b=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.max(0,Math.round((b-a)/86400000));
+  return '最終バックアップ：'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+(days===0?'今日':days+'日前')+'）';
+}
+function renderBackupStatus(){
+  const text=backupStatusText();
+  document.querySelectorAll('[data-backup-stat]').forEach(el=>{el.textContent=text;});
+}
+function doBackup(){
+  S.lastBackupAt=new Date().toISOString();
+  save();
+  renderBackupStatus();
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const now=new Date();const ymd=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kaigo-backup-'+ymd+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+document.getElementById('btnDl').addEventListener('click',doBackup);
+document.querySelectorAll('[data-backup-btn]').forEach(b=>b.addEventListener('click',doBackup));
 document.getElementById('fileImp').addEventListener('change',e=>{
 const f=e.target.files[0];if(!f)return;
-const rd=new FileReader();rd.onload=()=>{try{S=JSON.parse(rd.result);save();renderAll();}catch(err){alert('読み込めませんでした');}};rd.readAsText(f);
+const rd=new FileReader();rd.onload=()=>{try{const parsed=JSON.parse(rd.result);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||!Array.isArray(parsed.persons)||!parsed.records||typeof parsed.records!=='object'||Array.isArray(parsed.records))throw new Error('bad data');S=parsed;normalizeState();save();renderAll();renderSettings();}catch(err){alert('読み込めませんでした');}};rd.readAsText(f);
 });
 document.getElementById('btnDelAll').addEventListener('click',()=>{
-if(confirm('記録・個人情報・設定をすべて消します。よろしいですか？')){S=seed();S.persons=[];S.records={};S.pii={};S.profiles={};S.restored=[];localStorage.setItem(KEY,JSON.stringify(S));location.reload();}
+if(confirm('記録・個人情報・設定をすべて消します。よろしいですか？')){S=seed();S.persons=[];S.records={};S.pii={};S.profiles={};S.restored=[];S.onboardingDone=false;S.lastBackupAt='';localStorage.setItem(KEY,JSON.stringify(S));location.reload();}
 });
 
 /* masking */
@@ -642,9 +757,16 @@ const box=document.getElementById('resSaved');
 box.innerHTML=S.restored.length?S.restored.slice().reverse().map(r=>'<div class="worditem"><span class="small">'+esc(r.date)+'</span><pre class="prompt" style="max-height:20vh">'+esc(r.text)+'</pre></div>').join(''):'<p class="small">まだありません。</p>';
 }
 
-function renderAll(){renderToday();}
-renderAll();
-if(!S.persons.length){renderWho();openSheet('sheetPerson');}
+function renderAll(){renderToday();renderBackupStatus();}
+function startToday(){
+  curDate=todayStr();
+  curMonth=curDate.slice(0,7);
+  closeSheets();
+  showTab('today');
+  renderBackupStatus();
+}
+startToday();
+window.addEventListener('pageshow',e=>{if(e.persisted)startToday();});
 </script>
 </body>
 </html>
