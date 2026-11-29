@@ -284,9 +284,13 @@ body.sample-mode header input,body.sample-mode main button,body.sample-mode main
   </div>
   <h3>何のために渡しますか</h3>
   <select id="expPurposeSel"></select>
+  <h3>AIへの質問文</h3>
+  <textarea id="expQuestion" rows="5"></textarea>
+  <p class="small">目的を選ぶと質問文が入ります。そのまま使っても、直しても大丈夫です。</p>
   <div class="additem"><button class="addhead" id="purposeAddHead" type="button">聞くことを追加<span class="plus">+</span></button>
   <div class="addbody" id="purposeAddBody" style="display:none">
     名前<input type="text" id="npLabel" placeholder="例：受診の前に渡す">
+    質問文<textarea id="npQuestion" rows="4" placeholder="例：受診の前に、最近の様子を先生に伝える文章に整えてください"></textarea>
     渡す記録<div id="npTypes"></div>
     <div class="btnrow"><button class="btn sub" id="npAdd">追加</button></div>
     <div id="npList"></div>
@@ -492,11 +496,12 @@ if(cid&&cd.centers[cid]){pr.houkatsu=cd.centers[cid].name;pr.houkatsuTel=cd.cent
 const SELF_AXES=[['sleep','眠れた',['よく眠れた','まあまあ','眠れなかった']],['tired','疲れ',['元気','少し疲れた','疲れた']]];
 const EXP_TYPES=[['A','1日の記録（食事・水分・排泄・睡眠・薬）'],['B','出来事'],['C','自分の記録'],['D','費用のメモ']];
 const PURPOSES=[
- {label:'支援を探すための整理',types:['A','B']},
- {label:'自分の状態を言葉にする準備',types:['C']},
- {label:'言葉にできないことを渡す',types:['A','B']},
- {label:'家族で記録を共有する',types:['A','B','D']}
+ {label:'支援を探すための整理',types:['A','B'],q:'以下は、家族の介護をしている人が付けた日記の記録です。記録をもとに、（1）本人の暮らしの様子の変化、（2）繰り返し起きていること、（3）困っていそうなことを整理してください。そのうえで、地域包括支援センターなどへ相談するときに伝えるとよい点を、箇条書きで挙げてください。記録に書かれていないことは、推測で補わないでください。'},
+ {label:'自分の状態を言葉にする準備',types:['C'],q:'以下は、介護をしている人自身の記録です。記録をもとに、書き手の今の状態や気持ちを、家族や相談先に伝えるための文章に整えてください。記録に書かれていないことは補わず、書き手の言葉のニュアンスを残してください。'},
+ {label:'言葉にできないことを渡す',types:['A','B'],q:'以下は、うまく言葉にできなかったことを書き留めた介護の日記の記録です。出来事の流れを時系列で整理し、書き手が伝えたかったことの要点を挙げてください。書かれていない事情は推測しないでください。'},
+ {label:'家族で記録を共有する',types:['A','B','D'],q:'以下は介護の日記の記録です。離れて暮らす家族にも様子が伝わるよう、期間中の出来事と本人の様子を、分かりやすい要約にしてください。'}
 ];
+const DEFAULT_QUESTION='以下は介護の日記の記録です。記録の内容を整理し、大事な点を挙げてください。書かれていないことは推測で補わないでください。';
 const FORMAT_INSTRUCTION='本文中の伏せ字（例：［本人01］、［施設01］、［場所01］、［連絡先01］）は識別子です。文字、括弧、番号を一切変更せず、そのまま出力に残してください。別の表現への言い換え、一般名詞への置換、省略、統合、表記揺れへの変更を禁止します。引用・要約・表・箇条書きのどの形式でも、伏せ字は必ず元の表記を維持してください。新しい個人名や施設名を推測して補わないでください。回答は指定された出力形式で返し、伏せ字を含む箇所を削除しないでください。';
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function blankDay(){return {axes:{},words:[],events:'',free:'',self:{},cost:{amount:'',memo:''}};}
@@ -974,6 +979,9 @@ const types=[...document.querySelectorAll('[data-et]')].filter(c=>c.checked).map
 const target=document.getElementById('expPerson').value;
 const pids=target==='all'?S.persons.map(p=>p.id):[target];
 let lines=[];
+const qtext=document.getElementById('expQuestion').value.trim()||DEFAULT_QUESTION;
+lines.push('お願い：'+qtext);
+lines.push('');
 lines.push('対象期間：'+from+'〜'+to);
 pids.forEach(pid=>{
 const recs=S.records[pid]||{};
@@ -1013,7 +1021,7 @@ renderNpList();
 }
 function applyPurposeSel(){
 const v=document.getElementById('expPurposeSel').value;
-if(v!=='free'){const p=allPurposes()[+v];if(p)document.querySelectorAll('[data-et]').forEach(c=>{c.checked=p.types.includes(c.dataset.et);});}
+if(v!=='free'){const p=allPurposes()[+v];if(p){document.querySelectorAll('[data-et]').forEach(c=>{c.checked=p.types.includes(c.dataset.et);});document.getElementById('expQuestion').value=p.q||'';}}
 }
 document.getElementById('expPurposeSel').addEventListener('change',applyPurposeSel);
 document.getElementById('purposeAddHead').addEventListener('click',()=>{const b=document.getElementById('purposeAddBody');b.style.display=b.style.display==='none'?'block':'none';});
@@ -1025,11 +1033,12 @@ box.querySelectorAll('[data-delnp]').forEach(b=>b.addEventListener('click',()=>{
 }
 document.getElementById('npAdd').addEventListener('click',()=>{
 const label=document.getElementById('npLabel').value.trim();
+const q=document.getElementById('npQuestion').value.trim();
 const types=[...document.querySelectorAll('[data-nt]')].filter(c=>c.checked).map(c=>c.dataset.nt);
 if(!label||!types.length)return;
 if(!S.purposes)S.purposes=[];
-S.purposes.push({label,types});save();
-document.getElementById('npLabel').value='';
+S.purposes.push({label,types,q});save();
+document.getElementById('npLabel').value='';document.getElementById('npQuestion').value='';
 renderPurposeSel();
 document.getElementById('expPurposeSel').value=String(allPurposes().length-1);applyPurposeSel();
 });
