@@ -191,3 +191,59 @@ center_id,city_code,name,tel,addr,source_url,source_checked
 16201-30,16201,八尾南地域包括支援センター,076-454-5506,富山市八尾町西新町4005番地1,https://www.city.toyama.lg.jp/health/kourei/1010504/1003641.html,2026-11-29
 16201-31,16201,婦中東地域包括支援センター,076-466-0620,富山市婦中町下轡田90-1 シニアプライベートハウスちゅらさん婦中内,https://www.city.toyama.lg.jp/health/kourei/1010504/1003641.html,2026-11-29
 16201-32,16201,婦中西地域包括支援センター,076-469-1050,富山市婦中町羽根1092-2 ふるさと敬寿苑内,https://www.city.toyama.lg.jp/health/kourei/1010504/1003641.html,2026-11-29
+17324-01,17324,川北町地域包括支援センター,076-277-8388,川北町字壱ツ屋196番地（川北町保健センター内）,https://www.pref.ishikawa.lg.jp/fukusi/kokoro-home/kokoro/documents/15_houkatu2026.pdf,2026-11-29
+17361-01,17361,津幡町地域包括支援センター,076-288-7952,津幡町字加賀爪ニ3番地（津幡町役場 福祉課内）,https://www.town.tsubata.lg.jp/page/1471.html,2026-11-29
+17365-01,17365,内灘町地域包括支援センター,076-286-6750,内灘町字鶴ケ丘2丁目161番地1（保健センター内）,https://www.town.uchinada.lg.jp/soshiki/houkatsu-c/,2026-11-29
+17384-01,17384,志賀町地域包括支援センター,0767-32-9132,志賀町末吉千古1番地1（志賀町役場 健康福祉課内）,https://www.town.shika.lg.jp/page/1940.html,2026-11-29
+17386-01,17386,宝達志水町地域包括支援センター,0767-28-8110,宝達志水町門前サ11番地,https://www.hodatsushimizu.jp/soshiki/kenkofukushika/12/886.html,2026-11-29
+17407-01,17407,中能登町高齢者支援センター,0767-72-2697,中能登町能登部下91部23番地（行政サービス庁舎）,https://www.town.nakanoto.ishikawa.jp/soshiki/kaigo/2/1/1/center/1386.html,2026-11-29
+17421-01,17421,穴水町地域包括支援センター,0768-52-3378,穴水町字川島ラの174番地（穴水町役場 住民福祉課）,https://www.town.anamizu.lg.jp/page/100204.html,2026-11-29
+17424-01,17424,能登町地域包括支援センター,0768-62-8516,能登町字宇出津ト字50番地1（能登町役場 健康福祉課内）,https://www.town.noto.lg.jp/kakuka/1003/gyomu/10/1/2/1543.html,2026-11-29
+17202-01,17202,七尾市地域包括支援センター,0767-53-5789,七尾市御祓町1番地（パトリア3階）,https://www.nanaosyakyo.jp/tiikihoukatsu/index.html,2026-11-29
+17204-01,17204,輪島市地域包括支援センター,0768-23-1174,輪島市二俣町2字29番地（輪島市役所内）,https://www.city.wajima.ishikawa.jp/docs/2020072100017/,2026-11-29
+17205-01,17205,地域包括支援センター長寿園,0768-84-2330,珠洲市宝立町春日野4-117,https://www.city.suzu.lg.jp/soshiki/6/1623.html,2026-11-29
+17207-01,17207,羽咋市地域包括支援センター,0767-22-0202,羽咋市旭町ア200番地（羽咋市役所内）,https://www.pref.ishikawa.jp/ansin/kaigo/ties/ties_1.html,2026-11-29
+17209-01,17209,かほく市地域包括支援センター（高齢者支援センター）,076-283-7150,かほく市宇野気ニ81（かほく市役所内）,https://www.city.kahoku.lg.jp/003/341/348/d000290_d/fil/takamatu_tirashi.pdf,2026-11-29
+17206-01,17206,加賀市地域包括支援センター（高齢者こころまちセンター）,0761-72-8186,加賀市大聖寺南町ニ41番地 加賀市役所内,https://www.kaigokensaku.mhlw.go.jp/17/index.php?action_kouhyou_pref_seikatu_detail_101_detail=true&FacilityId=4621&CityCd=172065&ServiceCd=101&SearchType=community,2026-11-29
+17211-01,17211,能美市根上あんしん相談センター,0761-55-5626,能美市大浜町ノ35-1（老人福祉センター白寿会館内）,https://hisui.or.jp/g-hills/高齢者支援センター/,2026-11-29
+17211-02,17211,能美市寺井あんしん相談センター,0761-58-6117,能美市寺井町た8-1（ふれあいプラザ内）,https://hisui.or.jp/g-hills/高齢者支援センター/,2026-11-29
+17211-03,17211,能美市辰口あんしん相談センター,0761-51-7771,能美市緑が丘11丁目49-1（G-Hills内）,https://hisui.or.jp/g-hills/高齢者支援センター/,2026-11-29
+17212-01,17212,野々市市本町地区地域包括支援センター,076-246-8005,野々市市菅原町1-13,https://www.minamigaoka-hp.or.jp/houkatsu_gou-osino.html,2026-11-29
+17212-02,17212,野々市市富奥地区地域包括支援センター,076-248-7676,野々市市新庄2丁目14番地 あんのん1階（グループホームあんのん内）,https://www.minamigaoka-hp.or.jp/houkatsu_gou-osino.html,2026-11-29
+17212-03,17212,野々市市郷・押野地区地域包括支援センター,076-256-3520,野々市市蓮花寺町633番地（南ヶ丘病院内）,https://www.minamigaoka-hp.or.jp/houkatsu_gou-osino.html,2026-11-29
+17201-01,17201,金沢市地域包括支援センターきしかわ,076-257-7878,金沢市岸川町ほ5番地 金沢朱鷺の苑内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-02,17201,金沢市地域包括支援センターふくひさ,076-293-2913,金沢市小坂町中83番地 浅ノ川総合病院内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-03,17201,金沢市地域包括支援センターかすが,076-253-4165,金沢市山の上町1番26号 ハイロードビル2階,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-04,17201,金沢市地域包括支援センターおおてまち,076-263-5517,金沢市彦三町1丁目13番41号,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-05,17201,金沢市地域包括支援センターさくらまち,076-222-5722,金沢市桜町24番30号 宗広病院内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-06,17201,金沢市地域包括支援センターたがみ,076-231-8025,金沢市田上本町カ45番地1 ピカソ内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-07,17201,金沢市地域包括支援センターもろえ,076-293-5084,金沢市沖町ハ15番地 金沢病院内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-08,17201,金沢市地域包括支援センターくらつき,076-237-8063,金沢市鞍月東1丁目6番地 シニアホームみらい鞍月内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-09,17201,金沢市地域包括支援センターえきにしほんまち,076-233-1873,金沢市駅西本町6丁目15番41号 金沢西病院内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-10,17201,金沢市地域包括支援センターひろおか,076-234-2129,金沢市広岡2丁目1番7号 中央金沢朱鷺の苑内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-11,17201,金沢市地域包括支援センターまぎら,076-272-8358,金沢市間明町1丁目242番地,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-12,17201,金沢市地域包括支援センターきたづか,076-240-4604,金沢市北塚町西440番地 ケアハウスあいびす内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-13,17201,金沢市地域包括支援センターとびうめ,076-231-3377,金沢市飛梅町2番1号,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-14,17201,金沢市地域包括支援センターみつくちしんまち,076-263-7163,金沢市三口新町1丁目8番1号 陽風園内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-15,17201,金沢市地域包括支援センターながさか,076-280-5111,金沢市長坂3丁目1番1号,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-16,17201,金沢市地域包括支援センターいずみの,076-259-0522,金沢市泉が丘2丁目1番12号,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-17,17201,金沢市地域包括支援センターありまつ,076-242-5510,金沢市有松5丁目2番24号,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-18,17201,金沢市地域包括支援センターやましな,076-241-8165,金沢市山科町午40番地1 シニアマインド21内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-19,17201,金沢市地域包括支援センターぬか,076-225-5031,金沢市高尾南3丁目7番地 タカオビル101,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17201-20,17201,金沢市地域包括支援センターかみあらや,076-269-0850,金沢市上荒屋1丁目39番地 やすらぎホーム内,https://www4.city.kanazawa.lg.jp/kenko_fukushi/koreishafukushi_kaigo/koreishamukenosupport/26216.html,2026-11-29
+17203-01,17203,丸内・芦城高齢者総合相談センター,0761-23-5225,小松市土居原町175（芦城クリニック1階）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-02,17203,丸内・芦城第二高齢者総合相談センター,0761-22-5070,小松市園町二155-1（サービス付き高齢者向け住宅おれんじハウス1階）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-03,17203,安宅・板津高齢者総合相談センター,0761-41-6055,小松市安宅町ル1-8（ケアハウスファミール1階）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-04,17203,安宅・板津第二高齢者総合相談センター,0761-46-6192,小松市蛭川町西103-1（明峰の里敷地内）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-05,17203,松陽・御幸高齢者総合相談センター,0761-22-2280,小松市向本折町ホ31（松寿園1階）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-06,17203,国府・中海高齢者総合相談センター,0761-47-2921,小松市岩渕町46-2（グリーン・ポート小松1階）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-07,17203,松東高齢者総合相談センター,0761-46-8211,小松市長谷町50-5（JAきらら前）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-08,17203,南部高齢者総合相談センター,0761-65-3131,小松市上荒屋町ソ4-10（自生園敷地内 デイサービス入口向かい）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17203-09,17203,南部第二高齢者総合相談センター,0761-44-5750,小松市矢田野町ヲ98-1（春日町）,https://www.city.komatsu.lg.jp/soshiki/1039/koureishafukushi/1/3265.html,2026-11-29
+17210-01,17210,白山市地域包括支援センター松任中央,076-272-5999,白山市若宮二丁目34番地（居宅介護支援事業所知恵ふくろう内）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
+17210-02,17210,白山市地域包括支援センター光野,076-274-7718,白山市番匠町443番地（光野デイサービスセンター内）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
+17210-03,17210,白山市地域包括支援センター千代野,076-276-1011,白山市千代野東五丁目1番地2（千代野会館内）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
+17210-04,17210,白山市地域包括支援センター笠間,076-274-6771,白山市笠間町1738番地（特別養護老人ホーム松美苑内）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
+17210-05,17210,白山市地域包括支援センター美川,070-7576-0088,白山市美川中町ロ35番地3（令和8年7月1日移転）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
+17210-06,17210,白山市地域包括支援センター鶴来,076-272-3950,白山市鶴来水戸町ノ1番地（公立つるぎ病院内）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
+17210-07,17210,白山市地域包括支援センター大門園,076-255-5225,白山市佐良ロ123番地（特別養護老人ホーム大門園内）,https://www.city.hakusan.lg.jp/kenkofukushi/koreifukushi/1004669/1005423/1005493.html,2026-11-29
