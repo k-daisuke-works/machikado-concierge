@@ -191,7 +191,7 @@ body.sample-mode header input,body.sample-mode main button,body.sample-mode main
 
   <section class="view" id="view-diary">
     <div class="btnrow">
-      <button class="btn sub" id="btnExport">AIに渡す</button>
+      <button class="btn sub" id="btnExport">AIに相談する</button>
       <button class="btn sub" id="btnRestore">回答を戻す</button>
     </div>
     <div class="monthnav">
@@ -217,7 +217,7 @@ body.sample-mode header input,body.sample-mode main button,body.sample-mode main
       <h3 id="profileTitle">プロフィール（日記とは別に置きます）</h3>
       <div id="profileBox"></div>
       <div class="piirow"><input type="text" id="exLabel" placeholder="項目（例：デイサービス）"><input type="text" id="exValue" placeholder="内容（例：ひまわり園）"><button class="btn sub" id="addExtra">追加</button></div>
-      <p class="small">AIに渡すとき、プロフィールに登録した内容は伏せ字に置き換えます。対応表はこの端末の中だけにあります。</p>
+      <p class="small">AIに相談するとき、プロフィールに登録した内容は伏せ字に置き換えます。対応表はこの端末の中だけにあります。</p>
     </div>
     <div class="setsec">
       <h3>相談先</h3>
@@ -249,7 +249,7 @@ body.sample-mode header input,body.sample-mode main button,body.sample-mode main
       <h3>使い方</h3>
       <p class="help-line">記録はタップするだけです</p>
       <p class="help-line">記録はこの端末の中だけに保存されます</p>
-      <p class="help-line">渡すときは「AIに渡す」から、登録した名前などを伏せて渡せます</p>
+      <p class="help-line">相談するときは「AIに相談する」から、登録した名前などを伏せて相談できます</p>
       <div class="btnrow">
         <button type="button" class="btn sub" id="btnTutorial">チュートリアルを見る</button>
       </div>
@@ -281,7 +281,7 @@ body.sample-mode header input,body.sample-mode main button,body.sample-mode main
 </div>
 
 <div class="sheet" id="sheetExport">
-  <div class="sheethead"><h2>AIに渡す</h2><button class="btn ghost" data-close>閉じる</button></div>
+  <div class="sheethead"><h2>AIに相談する</h2><button class="btn ghost" data-close>閉じる</button></div>
   <p class="small">目的を選ぶだけで、AIに相談するための文章を作ります。作った文章をコピーして、ChatGPTなどのAIに貼ってください。</p>
   <h3>誰の記録を渡しますか</h3>
   <select id="expPerson"></select>
@@ -402,10 +402,10 @@ body.sample-mode header input,body.sample-mode main button,body.sample-mode main
       </div>
     </div>
     <div class="tut-step" data-tut-step="3">
-      <p class="tut-body">日記の内容を、名前などを伏せて、AIに相談できる形にできます。「AIに渡す」は日記タブの上にあります。</p>
+      <p class="tut-body">日記の内容を、名前などを伏せて、AIに相談できる形にできます。「AIに相談する」は日記タブの上にあります。</p>
       <div class="tut-visual tut-sample" aria-hidden="true">
         <div class="btnrow">
-          <span class="btn sub">AIに渡す</span>
+          <span class="btn sub">AIに相談する</span>
           <span class="btn sub">回答を戻す</span>
         </div>
       </div>
@@ -1095,7 +1095,7 @@ const box=document.getElementById('resSaved');
 box.innerHTML=S.restored.length?S.restored.slice().reverse().map(r=>'<div class="worditem"><span class="small">'+esc(r.date)+'</span><pre class="prompt" style="max-height:20vh">'+esc(r.text)+'</pre></div>').join(''):'<p class="small">まだありません。</p>';
 }
 
-const TUT_TITLES=['最初に設定します','記録はタップだけ','日記と木','AIに渡す','この端末の中だけ'];
+const TUT_TITLES=['最初に設定します','記録はタップだけ','日記と木','AIに相談する','この端末の中だけ'];
 let tutStep=0;
 let tutSaveOnClose=false;
 let bootTitleDone=false;
