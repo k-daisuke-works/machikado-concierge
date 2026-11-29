@@ -805,8 +805,14 @@ const prefSeen=[];const prefOpts=[];
 cities.forEach(c=>{if(!prefSeen.includes(c.pref_code)){prefSeen.push(c.pref_code);prefOpts.push(c);}});
 let curPref=pr.prefCode||'';
 if(!curPref&&code){const cc=cities.find(x=>x.code===code);if(cc)curPref=cc.pref_code;}
-if(!curPref&&prefOpts.length===1)curPref=prefOpts[0].pref_code;
-areaH+='<div class="piirow"><span style="flex:0 0 118px">都道府県</span><select id="pfPref"><option value=""></option>'+prefOpts.map(c=>'<option value="'+esc(c.pref_code)+'"'+(curPref===c.pref_code?' selected':'')+'>'+esc(c.pref)+'</option>').join('')+'</select></div>';
+const PREFS_ALL=[['01','北海道'],['02','青森県'],['03','岩手県'],['04','宮城県'],['05','秋田県'],['06','山形県'],['07','福島県'],['08','茨城県'],['09','栃木県'],['10','群馬県'],['11','埼玉県'],['12','千葉県'],['13','東京都'],['14','神奈川県'],['15','新潟県'],['16','富山県'],['17','石川県'],['18','福井県'],['19','山梨県'],['20','長野県'],['21','岐阜県'],['22','静岡県'],['23','愛知県'],['24','三重県'],['25','滋賀県'],['26','京都府'],['27','大阪府'],['28','兵庫県'],['29','奈良県'],['30','和歌山県'],['31','鳥取県'],['32','島根県'],['33','岡山県'],['34','広島県'],['35','山口県'],['36','徳島県'],['37','香川県'],['38','愛媛県'],['39','高知県'],['40','福岡県'],['41','佐賀県'],['42','長崎県'],['43','熊本県'],['44','大分県'],['45','宮崎県'],['46','鹿児島県'],['47','沖縄県']];
+const REGIONS=[['北海道',['01']],['東北',['02','03','04','05','06','07']],['関東',['08','09','10','11','12','13','14']],['中部',['15','16','17','18','19','20','21','22','23']],['近畿',['24','25','26','27','28','29','30']],['中国',['31','32','33','34','35']],['四国',['36','37','38','39']],['九州・沖縄',['40','41','42','43','44','45','46','47']]];
+const regionOf=pc=>{for(const [rn,ps] of REGIONS)if(ps.includes(pc))return rn;return '';};
+let curRegion=curPref?regionOf(curPref):(window.__regionSel||'');
+if(!REGIONS.some(([rn])=>rn===curRegion))curRegion='中部';
+if(curPref&&regionOf(curPref)!==curRegion)curPref='';
+areaH+='<div class="piirow"><span style="flex:0 0 118px">地方</span><select id="pfRegion">'+REGIONS.map(([rn])=>'<option value="'+esc(rn)+'"'+(curRegion===rn?' selected':'')+'>'+esc(rn)+'</option>').join('')+'</select></div>';
+areaH+='<div class="piirow"><span style="flex:0 0 118px">都道府県</span><select id="pfPref"><option value=""></option>'+PREFS_ALL.filter(([pc])=>regionOf(pc)===curRegion).map(([pc,pn])=>'<option value="'+esc(pc)+'"'+(curPref===pc?' selected':'')+'>'+esc(pn)+'</option>').join('')+'</select></div>';
 const SEP='\u0001';
 let cwOpts='';
 cities.filter(c=>c.pref_code===curPref).forEach(c=>{
@@ -843,6 +849,7 @@ areaH+='<div class="piirow"><span style="flex:0 0 118px">管轄の地域包括</
 areaH+='<div class="piirow"><span style="flex:0 0 118px"></span><input type="text" id="pfHoukatsuTelText" placeholder="センターの電話番号" value="'+esc(pr.houkatsuTel||'')+'"></div>';
 }
 document.getElementById('profileBox').innerHTML+=areaH;
+const pfR=document.getElementById('pfRegion');if(pfR)pfR.addEventListener('change',()=>{window.__regionSel=pfR.value;pr.prefCode='';pr.cityCode='';pr.city='';pr.ward='';pr.town='';pr.district='';pr.houkatsu='';pr.houkatsuTel='';pr.houkatsuManual=false;window.__townOpen=false;save();renderSettings();});
 const pfP=document.getElementById('pfPref');if(pfP)pfP.addEventListener('change',()=>{
 pr.prefCode=pfP.value;pr.cityCode='';pr.city='';pr.ward='';pr.town='';pr.district='';pr.houkatsu='';pr.houkatsuTel='';pr.houkatsuManual=false;window.__townOpen=false;
 save();renderSettings();});
