@@ -794,7 +794,8 @@ function blankProfile(){return {name:'',rel:'',city:'',town:'',district:'',houka
 function getProfile(pid){if(!S.profiles)S.profiles={};if(!S.profiles[pid])S.profiles[pid]=blankProfile();return S.profiles[pid];}
 function profileRows(pid){
 const pr=getProfile(pid),n=String(personNum(pid)).padStart(2,'0'),rows=[];
-if(pr.name)rows.push({label:'名前',value:pr.name,ph:'［本人'+n+'］'});
+const pname=pr.name||(S.persons.find(x=>x.id===pid)||{}).name||'';
+if(pname)rows.push({label:'名前',value:pname,ph:'［本人'+n+'］'});
 if(pr.rel)rows.push({label:'関係',value:pr.rel,ph:'［関係'+n+'］'});
 const place=[pr.city,pr.town].filter(Boolean).join('');
 if(place)rows.push({label:'住所',value:place,ph:'［場所'+n+'］'});
@@ -1212,7 +1213,7 @@ function completeSetup(){
   S.persons.push({id,name:v});
   S.records[id]={};
   if(!S.profiles)S.profiles={};
-  S.profiles[id]=blankProfile();
+  S.profiles[id]=Object.assign(blankProfile(),{name:v});
   S.active=id;
   S.introDone=true;
   S.onboardingDone=true;
