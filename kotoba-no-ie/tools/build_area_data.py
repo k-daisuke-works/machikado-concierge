@@ -7,9 +7,11 @@ data-src/ のCSV群（ルール方式）から、アプリが読む展開済みJ
 入力:
   cities.csv    city_code,pref_code,pref_name,city_name,checked,source_url,unit_note,strict
   centers.csv   center_id,city_code,name,tel,addr,source_url,source_checked
-  rules.csv     city_code,priority,match_type(town/elem/school_ward/default),match_value,center_id
+  rules.csv     city_code,priority,match_type(town/elem/school_ward/default/district),match_value,center_id
                 （default は match_value 空。市内全域が1センターの自治体用で、
                  町名ルール等の例外に当たらない町はすべてこのセンターになる）
+                （district は match_value が地区名（旧市町村名など）。地区を選ぶと
+                 センターが決まる自治体用で、町名データがなくても収録できる）
   town_elem.csv city_code,town,elem        （町名→小学校。1町に複数行ありうる）
   elem_ward.csv city_code,elem,ward        （小学校→中学校区）
   town_ward.csv city_code,town,ward        （任意。町名→行政区。区のある市のみ。
@@ -151,9 +153,29 @@ def main():
             errors.append(f"defaultルールが複数: {code}")
         elif defaults:
             cobj["default_center"] = defaults[0]
+        district_rules = [r for r in crules if r["match_type"] == "district"]
+        if district_rules:
+            seen_label = {}
+            districts = []
+            for r in sorted(district_rules, key=lambda r: (int(r["priority"] or 99), r["match_value"])):
+                label = r["match_value"]
+                if label in seen_label:
+                    if seen_label[label] != r["center_id"]:
+                        errors.append(f"地区ラベルの重複（異なるセンター）: {code} {label}")
+                    continue
+                seen_label[label] = r["center_id"]
+                districts.append({"label": label, "c": r["center_id"]})
+            cobj["districts"] = districts
         town_rules = {norm_town(r["match_value"]): r["center_id"] for r in crules if r["match_type"] == "town"}
         elem_rules = {r["match_value"]: r["center_id"] for r in crules if r["match_type"] == "elem"}
         ward_rules = {r["match_value"]: r["center_id"] for r in crules if r["match_type"] == "school_ward"}
+        split_rules = {}
+        for r in crules:
+            if r["match_type"] == "town_split" and "|" in (r["match_value"] or ""):
+                tname, label = r["match_value"].split("|", 1)
+                split_rules.setdefault(norm_town(tname), []).append({"label": label, "c": r["center_id"]})
+        if split_rules:
+            cobj["split_label"] = "区域"
         towns = {}
         for t in town_elem:
             if t["city_code"] == code:
@@ -184,6 +206,19 @@ def main():
                     used.add(label)
                     pairs.append({"label": label, "c": cid})
                 cobj["split_towns"][town] = sorted(pairs, key=lambda x: x["label"])
+        # 町名ルールのみで決まる町（町名→小学校の対応表がない自治体）
+        for town, cid in town_rules.items():
+            if town not in cobj["town_center"] and town not in cobj["split_towns"]:
+                cobj["town_center"][town] = cid
+        # 町内分割ルール（行政区などで1つの町が複数センターに分かれる）
+        for town, pairs in split_rules.items():
+            seen_lbl = {}
+            for p in pairs:
+                if p["label"] in seen_lbl and seen_lbl[p["label"]] != p["c"]:
+                    errors.append(f"町内分割ラベルの重複（異なるセンター）: {code} {town} {p['label']}")
+                seen_lbl[p["label"]] = p["c"]
+            cobj["town_center"].pop(town, None)
+            cobj["split_towns"][town] = sorted(pairs, key=lambda x: x["label"])
         return cobj, uncovered
 
     built = {}

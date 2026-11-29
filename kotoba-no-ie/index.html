@@ -476,6 +476,7 @@ if(pr.houkatsuManual)return;
 const cd=getCityData(effCityCode(pr));if(!cd)return;
 pr.houkatsu='';pr.houkatsuTel='';
 if(!pr.town){
+if(cd.districts&&pr.district){const dh=cd.districts.find(x=>x.label===pr.district);if(dh&&cd.centers[dh.c]){pr.houkatsu=cd.centers[dh.c].name;pr.houkatsuTel=cd.centers[dh.c].tel;return;}}
 if(cd.default_center&&cd.centers[cd.default_center]){pr.houkatsu=cd.centers[cd.default_center].name;pr.houkatsuTel=cd.centers[cd.default_center].tel;}
 return;
 }
@@ -484,6 +485,7 @@ if(cd.split_towns&&cd.split_towns[pr.town]){
 const hit=cd.split_towns[pr.town].find(x=>x.label===pr.district);
 if(hit)cid=hit.c;
 }else if(cd.town_center)cid=cd.town_center[pr.town]||'';
+if(!cid&&cd.districts&&pr.district){const dh=cd.districts.find(x=>x.label===pr.district);if(dh)cid=dh.c;}
 if(!cid&&!(cd.split_towns&&cd.split_towns[pr.town])&&cd.default_center)cid=cd.default_center;
 if(cid&&cd.centers[cid]){pr.houkatsu=cd.centers[cid].name;pr.houkatsuTel=cd.centers[cid].tel;}
 }
@@ -817,12 +819,21 @@ if(code&&curPref&&cities.some(c=>c.code===code&&c.pref_code===curPref)&&!cwOpts.
 areaH+='<div class="piirow"><span style="flex:0 0 118px">市区町村</span><select id="pfCityWard"><option value=""></option>'+cwOpts+'<option value="__other"'+(pr.cityCode==='__other'?' selected':'')+'>その他（リストにない）</option></select></div>';
 if(cd){
 const townNames=cityTowns(cd);
+if(cd.districts&&cd.districts.length){
+areaH+='<div class="piirow"><span style="flex:0 0 118px">地区</span><select id="pfDistrictSel"><option value=""></option>'+cd.districts.map(x=>'<option value="'+esc(x.label)+'"'+(pr.district===x.label?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>';
+}
+const townOptional=!townNames.length&&(!!cd.default_center||(cd.districts&&cd.districts.length));
+if(townOptional&&!pr.town&&!window.__townOpen){
+areaH+='<p class="small" style="margin:2px 0 8px">'+(cd.default_center?'この地域はセンターが1か所なので、町名は選ばなくて大丈夫です。':'町名は選ばなくて大丈夫です。')+'</p>';
+areaH+='<div class="piirow"><span style="flex:0 0 118px"></span><button class="btn ghost" id="pfTownShow" type="button">町名も記録する</button></div>';
+}else{
 areaH+='<div class="piirow"><span style="flex:0 0 118px">町名</span><input type="text" id="pfTownInput" placeholder="町名を入力すると候補が出ます" value="'+esc(pr.town||'')+'" autocomplete="off"><span class="ph">［場所'+pnum+'］</span></div>';
 areaH+='<div class="townsug" id="pfTownSug" style="display:none"></div>';
-if(cd.split_towns&&cd.split_towns[pr.town]){
-areaH+='<div class="piirow"><span style="flex:0 0 118px">学区</span><select id="pfDistrict"><option value=""></option>'+cd.split_towns[pr.town].map(x=>'<option value="'+esc(x.label)+'"'+(pr.district===x.label?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>';
 }
-areaH+='<div class="piirow"><span style="flex:0 0 118px">管轄の地域包括</span><span style="flex:1">'+(pr.houkatsu?esc(pr.houkatsu)+'（'+esc(pr.houkatsuTel)+'）':'町名を選ぶと自動で決まります')+'</span>'+(pr.houkatsu?'<span class="ph">［包括'+pnum+'］</span>':'')+'</div>';
+if(cd.split_towns&&cd.split_towns[pr.town]){
+areaH+='<div class="piirow"><span style="flex:0 0 118px">'+esc(cd.split_label||'学区')+'</span><select id="pfDistrict"><option value=""></option>'+cd.split_towns[pr.town].map(x=>'<option value="'+esc(x.label)+'"'+(pr.district===x.label?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>';
+}
+areaH+='<div class="piirow"><span style="flex:0 0 118px">管轄の地域包括</span><span style="flex:1">'+(pr.houkatsu?esc(pr.houkatsu)+'（'+esc(pr.houkatsuTel)+'）':((cd.districts&&cd.districts.length&&!townNames.length)?'地区を選ぶと自動で決まります':'町名を選ぶと自動で決まります'))+'</span>'+(pr.houkatsu?'<span class="ph">［包括'+pnum+'］</span>':'')+'</div>';
 if(cd.checked)areaH+='<p class="small" style="margin:2px 0 8px">センターの情報は'+esc(cd.checked)+'に確認したものです。</p>';
 }else if(pr.city||pr.town||pr.cityCode==='__other'){
 areaH+='<p class="small" style="margin:2px 0 8px">この地域のセンター情報はまだ入っていません。お住まいの市区町村の窓口でも確認できます。分かったら、下に書いておけます。</p>';
@@ -833,11 +844,13 @@ areaH+='<div class="piirow"><span style="flex:0 0 118px"></span><input type="tex
 }
 document.getElementById('profileBox').innerHTML+=areaH;
 const pfP=document.getElementById('pfPref');if(pfP)pfP.addEventListener('change',()=>{
-pr.prefCode=pfP.value;pr.cityCode='';pr.city='';pr.ward='';pr.town='';pr.district='';pr.houkatsu='';pr.houkatsuTel='';pr.houkatsuManual=false;
+pr.prefCode=pfP.value;pr.cityCode='';pr.city='';pr.ward='';pr.town='';pr.district='';pr.houkatsu='';pr.houkatsuTel='';pr.houkatsuManual=false;window.__townOpen=false;
 save();renderSettings();});
+const pfTS=document.getElementById('pfTownShow');if(pfTS)pfTS.addEventListener('click',()=>{window.__townOpen=true;renderSettings();});
+const pfDS=document.getElementById('pfDistrictSel');if(pfDS)pfDS.addEventListener('change',()=>{pr.district=pfDS.value;resolveHoukatsu(pr);save();renderSettings();});
 const pfCW=document.getElementById('pfCityWard');if(pfCW)pfCW.addEventListener('change',()=>{
 const v=pfCW.value;
-pr.town='';pr.district='';pr.ward='';
+pr.town='';pr.district='';pr.ward='';window.__townOpen=false;
 if(v==='__other'){pr.cityCode='__other';pr.houkatsuManual=true;}
 else if(v){const parts=v.split('\u0001');const c=cityList().find(x=>x.code===parts[0]);pr.cityCode=parts[0];pr.city=c?c.name:'';pr.ward=parts[1]||'';pr.houkatsu='';pr.houkatsuTel='';pr.houkatsuManual=false;}
 else{pr.cityCode='';pr.city='';pr.houkatsu='';pr.houkatsuTel='';pr.houkatsuManual=false;}

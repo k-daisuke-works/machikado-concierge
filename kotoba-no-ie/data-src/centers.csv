@@ -38,3 +38,94 @@ center_id,city_code,name,tel,addr,source_url,source_checked
 15504-01,15504,刈羽村地域包括支援センター,0257-41-6520,刈羽郡刈羽村大字割町新田180番地1（刈羽村農村環境改善センター内）,https://www.vill.kariwa.niigata.jp/www/section/detail.jsp?id=1174,2026-11-29
 15513-01,15513,関川村地域包括支援センターせきかわ,0254-64-1473,岩船郡関川村大字下関912番地,http://www.vill.sekikawa.niigata.jp/file/012_kaigo-koreifukushihan/%E9%96%A2%E5%B7%9D%E6%9D%91%E4%BB%8B%E8%AD%B7%E4%BF%9D%E9%99%BA%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89r7.2.pdf,2026-11-29
 15588-01,15588,粟島浦村地域包括支援センター,0254-55-2111,岩船郡粟島浦村字日ノ見山1513-11,https://www.pref.niigata.lg.jp/sec/kourei/1280779338506.html,2026-11-29
+15206-01,15206,小千谷市高齢者相談センター（地域包括支援センター）,0258-83-0807,小千谷市城内2丁目7番5号（市役所福祉課隣）,https://www.city.ojiya.niigata.jp/soshiki/fukushi/hokatsushiencenter.html,2026-11-29
+15213-01,15213,妙高市地域包括支援センター,0255-74-0017,妙高市栄町5-1（市役所福祉介護課内）,http://www.city.Myoko.niigata.jp/docs/4973.html,2026-11-29
+15307-01,15307,聖籠町地域包括支援センター,0254-27-6521,聖籠町大字諏訪山825番地（町保健福祉センター内）,https://www.town.seiro.niigata.jp/kurashi05fukushi/200.html,2026-11-29
+15210-01,15210,村上市地域包括支援センター,0254-53-2111,村上市三之町1-1（村上市役所本庁 介護高齢課）,https://www.city.murakami.lg.jp/site/chiikihoukatsushien-center/,2026-11-29
+15219-01,15219,南魚沼市地域包括支援センター,025-773-6675,南魚沼市六日町180番地1（本庁舎内）,https://www.city.minamiuonuma.niigata.jp/docs/3505.html,2026-11-29
+15219-02,15219,大和地域包括ステーション,025-788-1144,南魚沼市浦佐4115番地（大和地域包括医療センター内）,https://www.city.minamiuonuma.niigata.jp/docs/3505.html,2026-11-29
+15219-03,15219,塩沢地域包括支援センター,025-782-0252,南魚沼市塩沢1370番地1（塩沢庁舎内）,https://www.city.minamiuonuma.niigata.jp/docs/3505.html,2026-11-29
+15214-01,15214,五泉地域包括支援センター,0250-41-1710,五泉市南本町1-6-24,https://www.city.gosen.lg.jp/organization/10/4/9378.html,2026-11-29
+15214-02,15214,村松地域包括支援センター,0250-58-8811,五泉市村松乙130-1（村松支所内）,https://www.city.gosen.lg.jp/organization/10/4/9378.html,2026-11-29
+15216-01,15216,地域包括支援センター阿賀野,0250-62-2510,阿賀野市岡山町10番15号,https://www.city.agano.niigata.jp/soshiki/fukushi-shienka/hokatu/index.html,2026-11-29
+15216-02,15216,地域包括支援センター笹神,0250-62-4143,阿賀野市山崎77番地（笹神支所内）,https://www.city.agano.niigata.jp/soshiki/fukushi-shienka/hokatu/index.html,2026-11-29
+15217-01,15217,佐渡東地域包括支援センター,0259-23-5515,佐渡市春日1150番地20,https://www.city.sado.niigata.jp/reiki_int/reiki_honbun/r028RG00001409.html,2026-11-29
+15217-02,15217,佐渡西地域包括支援センター,0259-57-8152,佐渡市河原田本町394番地,https://www.city.sado.niigata.jp/reiki_int/reiki_honbun/r028RG00001409.html,2026-11-29
+15217-03,15217,佐渡中地域包括支援センター,0259-58-7173,佐渡市畑野甲531番地2,https://www.city.sado.niigata.jp/reiki_int/reiki_honbun/r028RG00001409.html,2026-11-29
+15217-04,15217,佐渡南地域包括支援センター,0259-88-3844,佐渡市羽茂本郷550番地,https://www.city.sado.niigata.jp/reiki_int/reiki_honbun/r028RG00001409.html,2026-11-29
+15218-01,15218,魚沼市西部地域包括支援センター,025-794-6001,魚沼市徳田112番地1,https://www.city.uonuma.lg.jp/uploaded/attachment/16941.pdf,2026-11-29
+15218-02,15218,魚沼市南部地域包括支援センター,025-793-7337,魚沼市原虫野433-3,https://www.city.uonuma.lg.jp/uploaded/attachment/16941.pdf,2026-11-29
+15218-03,15218,魚沼市北部地域包括支援センター,025-793-7075,魚沼市須原1237番地1,https://www.city.uonuma.lg.jp/uploaded/attachment/16941.pdf,2026-11-29
+15207-01,15207,加茂市地域包括支援センター,0256-41-4032,加茂市幸町2丁目3番5号（加茂市役所 長寿あんしん課内）,https://www.city.kamo.niigata.jp/docs/221426.html,2026-11-29
+15207-02,15207,加茂市地域包括支援センターあさひ,0256-47-4666,加茂市五番町1番1号（中央コミュニティセンター2階）,https://www.city.kamo.niigata.jp/docs/221426.html,2026-11-29
+15203-01,15203,地域包括支援センター嵐北,0256-36-0620,三条市東裏館三丁目6番58号（特別養護老人ホームうらだての里内）,https://www.city.sanjo.niigata.jp/soshiki/fukushihokembu/houkatsu/center/3402.html,2026-11-29
+15203-02,15203,地域包括支援センター嵐南,0256-36-5001,三条市大野畑6番86-7号（特別養護老人ホーム長和園内）,https://www.city.sanjo.niigata.jp/soshiki/fukushihokembu/houkatsu/center/3402.html,2026-11-29
+15203-03,15203,地域包括支援センター東,0256-38-4455,三条市塚野目2380番地2（特別養護老人ホームつかのめの里内）,https://www.city.sanjo.niigata.jp/soshiki/fukushihokembu/houkatsu/center/3402.html,2026-11-29
+15203-04,15203,地域包括支援センター栄,0256-45-7600,三条市福島新田丁1481番地1（特別養護老人ホームさかえの里内）,https://www.city.sanjo.niigata.jp/soshiki/fukushihokembu/houkatsu/center/3402.html,2026-11-29
+15203-05,15203,地域包括支援センター下田,0256-46-3193,三条市荻堀830番地1（市役所下田庁舎内）,https://www.city.sanjo.niigata.jp/soshiki/fukushihokembu/houkatsu/center/3402.html,2026-11-29
+15204-01,15204,中地域包括支援センター,0257-24-6715,柏崎市松美二丁目2番41号,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15204-02,15204,東地域包括支援センター,0257-31-2122,柏崎市大字善根6769番地1,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15204-03,15204,西地域包括支援センターまちなか,0257-20-1535,柏崎市鏡町8番13号 セラみなみ1階,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15204-04,15204,西地域包括支援センターあかさかやま,0257-41-5612,柏崎市赤坂町4番56号 赤坂山デイサービスセンター内,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15204-05,15204,南地域包括支援センター,0257-31-4515,柏崎市大字佐水3140番地 いこいの里内,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15204-06,15204,北地域包括支援センターはらまち,0257-24-4201,柏崎市原町4番23号 なごみ荘内,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15204-07,15204,北地域包括支援センターにしやま,0257-47-7424,柏崎市西山町坂田361番地11 JAえちご中越西山プラザ内,https://www.city.kashiwazaki.lg.jp/soshikiichiran/fukushihokembu/kaigokoreika/4/2/1/3866.html,2026-11-29
+15205-01,15205,新発田中央地域包括支援センター,0254-26-2400,新発田市本町4丁目16番83号 新発田市ボランティアセンター内,https://www.city.shibata.lg.jp/kurashi/kenko/kaigohoken/1001070.html,2026-11-29
+15205-02,15205,新発田東地域包括支援センター,0254-31-2001,新発田市菅谷3345-1 特別養護老人ホーム「ヒルトップくしがた」内,https://www.city.shibata.lg.jp/kurashi/kenko/kaigohoken/1001070.html,2026-11-29
+15205-03,15205,新発田西地域包括支援センター,0254-28-7447,新発田市荒町甲1611-8 新発田リハビリテーション病院内,https://www.city.shibata.lg.jp/kurashi/kenko/kaigohoken/1001070.html,2026-11-29
+15205-04,15205,新発田南地域包括支援センター,0254-28-0112,新発田市諏訪町1丁目10番38号 複合型福祉施設「コンフィ陽だまり苑」内,https://www.city.shibata.lg.jp/kurashi/kenko/kaigohoken/1001070.html,2026-11-29
+15205-05,15205,新発田北地域包括支援センター,0254-41-4646,新発田市真野原外3331番地2 特別養護老人ホーム「しうんじ」内,https://www.city.shibata.lg.jp/kurashi/kenko/kaigohoken/1001070.html,2026-11-29
+15208-01,15208,十日町北地域包括支援センター,025-761-7406,十日町市下条3丁目485番地1,https://www.city.tokamachi.lg.jp/soshiki/shiminfukushibu/tiikikeasuishinka/1/gyomu/1450418381667.html,2026-11-29
+15208-02,15208,十日町東地域包括支援センター,025-755-5113,十日町市新座甲609番地2,https://www.city.tokamachi.lg.jp/soshiki/shiminfukushibu/tiikikeasuishinka/1/gyomu/1450418381667.html,2026-11-29
+15208-03,15208,十日町中地域包括支援センター,025-755-5115,十日町市寿町2丁目1番地1,https://www.city.tokamachi.lg.jp/soshiki/shiminfukushibu/tiikikeasuishinka/1/gyomu/1450418381667.html,2026-11-29
+15208-04,15208,十日町南地域包括支援センター,025-758-2324,十日町市新宮乙195番地3,https://www.city.tokamachi.lg.jp/soshiki/shiminfukushibu/tiikikeasuishinka/1/gyomu/1450418381667.html,2026-11-29
+15208-05,15208,十日町西地域包括支援センター,025-597-3805,十日町市松代3983番地1,https://www.city.tokamachi.lg.jp/soshiki/shiminfukushibu/tiikikeasuishinka/1/gyomu/1450418381667.html,2026-11-29
+15212-01,15212,糸魚川総合病院地域包括支援センター,025-553-1221,糸魚川市竹ヶ花457-1,https://www.city.itoigawa.lg.jp/page/1918.html,2026-11-29
+15212-02,15212,地域包括支援センターみやまの里,025-550-6525,糸魚川市大野129,https://www.city.itoigawa.lg.jp/page/1918.html,2026-11-29
+15212-03,15212,地域包括支援センターアグリよしだ,025-550-1788,糸魚川市横町5-9-12,https://www.city.itoigawa.lg.jp/page/1918.html,2026-11-29
+15212-04,15212,能生地域包括支援センター,025-561-4180,糸魚川市能生4460,https://www.city.itoigawa.lg.jp/page/1918.html,2026-11-29
+15212-05,15212,地域包括支援センターおうみ,025-562-3500,糸魚川市田海5600,https://www.city.itoigawa.lg.jp/page/1918.html,2026-11-29
+15202-01,15202,長岡市地域包括支援センターなかじま・おもてまち,0258-30-1121,長岡市表町2-2-21（長岡市社会福祉センター内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-02,15202,長岡市地域包括支援センターけさじろ,0258-37-5700,長岡市今朝白2-8-18（高齢者センターけさじろ内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-03,15202,長岡市地域包括支援センターふそき,0258-25-3354,長岡市新保町1399-3（高齢者センターふそき内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-04,15202,長岡市地域包括支援センターみやうち・やまこし,0258-39-0080,長岡市曲新町566-7（高齢者センターみやうち内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-05,15202,長岡市地域包括支援センターまきやま・みしま,0258-29-7005,長岡市槇山町1592-1（高齢者センターまきやま内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-06,15202,長岡市地域包括支援センターにしながおか,0258-29-6621,長岡市三ツ郷屋町字下川原383-1（ケアハウス西長岡内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-07,15202,長岡市地域包括支援センターなかのしま・よいた,0258-61-2600,長岡市中野中甲1666-2（サンパルコなかのしま内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-08,15202,長岡市地域包括支援センターこしじ・おぐに,0258-41-3201,長岡市浦3060（特別養護老人ホームわらび園内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-09,15202,長岡市地域包括支援センターわしま・てらどまり,0258-74-3808,長岡市小島谷3422-3（デイサービスセンターわしま内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-10,15202,長岡市地域包括支援センターとちお,0258-53-2265,長岡市栃尾泉419-2（特別養護老人ホームいずみ苑内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15202-11,15202,長岡市地域包括支援センターかわぐち,0258-89-3974,長岡市西川口1168（高齢者生活支援ハウス川口ぬくもり荘内）,https://www.city.nagaoka.niigata.jp/fukushi/cate02/houkatu_center.html,2026-11-29
+15209-01,15209,見附市地域包括支援センター中央,0258-63-3555,見附市学校町2丁目13番31号（特別養護老人ホーム 大平園内）,https://www.city.mitsuke.niigata.jp/soshiki/6/2891.html,2026-11-29
+15209-02,15209,見附市地域包括支援センター南,0258-62-1750,見附市緑町20番1号（特別養護老人ホーム 古志乃里内）,https://www.city.mitsuke.niigata.jp/soshiki/6/2891.html,2026-11-29
+15209-03,15209,見附市地域包括支援センター西,0258-62-3345,見附市本所1丁目25番70号（特別養護老人ホーム いいねか邸内）,https://www.city.mitsuke.niigata.jp/soshiki/6/2891.html,2026-11-29
+15209-04,15209,見附市地域包括支援センター今町,0258-61-5221,見附市坂井町81番地1（デイサービスセンター 坂井園内）,https://www.city.mitsuke.niigata.jp/soshiki/6/2891.html,2026-11-29
+15211-01,15211,燕市地域包括支援センターおおまがり,0256-61-6165,燕市大曲2472番地1（特別養護老人ホーム白ふじの里内）,https://www.city.tsubame.niigata.jp/material/files/group/12/jigyousyoitirann20251020.pdf,2026-11-29
+15211-02,15211,燕市地域包括支援センターさわたり,0256-62-2900,燕市佐渡741番地1（特別養護老人ホームさわたりの郷内）,https://www.city.tsubame.niigata.jp/material/files/group/12/jigyousyoitirann20251020.pdf,2026-11-29
+15211-03,15211,燕市吉田地区地域包括支援センター,0256-94-7676,燕市吉田大保町25番地15号（ひまわりの園相談センター内）,https://www.city.tsubame.niigata.jp/material/files/group/12/jigyousyoitirann20251020.pdf,2026-11-29
+15211-04,15211,燕市分水地区地域包括支援センター,0256-97-7113,燕市新堀1138番地1（分水健康福祉プラザ内）,https://www.city.tsubame.niigata.jp/material/files/group/12/jigyousyoitirann20251020.pdf,2026-11-29
+15220-01,15220,地域包括支援センター胎内市社協,0254-44-8687,胎内市西本町11-11 ほっとHOT・中条,https://www.city.tainai.niigata.jp/kurashi/kenko/koresha/sekatsu.html,2026-11-29
+15220-02,15220,地域包括支援センター中条愛広苑,0254-46-5601,胎内市十二天91 中条愛広苑,https://www.city.tainai.niigata.jp/kurashi/kenko/koresha/sekatsu.html,2026-11-29
+15220-03,15220,地域包括支援センターやまぼうし,0254-47-2115,胎内市下館字大開1522 やまぼうし,https://www.city.tainai.niigata.jp/kurashi/kenko/koresha/sekatsu.html,2026-11-29
+15220-04,15220,地域包括支援センターちゅーりっぷ苑,0254-28-0022,胎内市協和町837-1 ちゅーりっぷ苑,https://www.city.tainai.niigata.jp/kurashi/kenko/koresha/sekatsu.html,2026-11-29
+15215-01,15215,地域包括支援センターたかだ,025-526-1155,上越市西城町3丁目6番31号 老人保健施設「くびきの」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-02,15215,みんなでいきる地域包括支援センター,025-520-8970,上越市大貫2丁目16番23号 特別養護老人ホーム「サンクスレルヒの森 南棟1階」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-03,15215,センター病院地域包括支援センター,025-527-3880,上越市南高田町6番9号 「上越地域医療センター病院」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-04,15215,高田の郷地域包括支援センター,025-521-5133,上越市新南町28番地3 老人保健施設「高田の郷」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-05,15215,かすが地域包括支援センター,025-520-5028,上越市木田新田1丁目1番3号 「上越総合福祉センター」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-06,15215,リボーン地域包括支援センター,025-530-7802,上越市下門前1910番地 有料老人ホーム「スローライフもんぜん」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-07,15215,ふもと地域包括支援センター,025-531-1502,上越市中央1丁目23番26号 医療法人麓会ふもとクリニック介護医療院「えがおと虹の森ふもと」併設,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-08,15215,地域包括支援センター府中会,025-544-3325,上越市東雲町2丁目11番6号 ケアハウス「至徳路」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-09,15215,名立地域包括支援センター,025-520-8320,上越市名立区名立大町4174番地 地域密着型介護老人福祉施設「名立ひなさき」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-10,15215,しおさいの里地域包括支援センター大潟くらし支援室,025-535-1151,上越市大潟区犀潟410番地2 特別養護老人ホーム「しおさいの里」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-11,15215,しおさいの里地域包括支援センター頸城くらし支援室,025-546-7323,上越市頸城区百間町636番地 「頸城区総合事務所」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-12,15215,柿崎地域包括支援センター,025-536-6312,上越市柿崎区柿崎5548番地 特別養護老人ホーム「よねやまの里」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-13,15215,吉川地域包括支援センター,025-548-3030,上越市吉川区原之町1819番地1 特別養護老人ホーム「ほほ笑よしかわの里」隣,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-14,15215,浦川原地域包括支援センター,025-599-3872,上越市浦川原区顕聖寺242番地2 「浦川原高齢者生活福祉センター」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-15,15215,安塚地域包括支援センター,025-592-3033,上越市安塚区安塚2549番地5 「安塚やすらぎ荘」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-16,15215,大島地域包括支援センター,025-594-7109,上越市大島区岡3388番地1 「大島地区公民館」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-17,15215,牧地域包括支援センター,025-529-3181,上越市牧区大月252番地 特別養護老人ホーム「沖見の里」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-18,15215,上越あたご地域包括支援センター三和,025-530-7581,上越市三和区井ノ口444番地 「三和区総合事務所」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-19,15215,上越あたご地域包括支援センター中郷,0255-74-2355,上越市中郷区二本木1959番地4 「中郷保健相談センター」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-20,15215,上越あたご地域包括支援センター板倉,0255-78-7531,上越市板倉区針722番地1 「板倉区総合事務所」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
+15215-21,15215,上越あたご地域包括支援センター清里,025-530-7612,上越市清里区荒牧18番地 「清里区総合事務所」内,https://www.city.joetsu.niigata.jp/soshiki/koureisya/koureisyasoudan.html,2026-11-29
