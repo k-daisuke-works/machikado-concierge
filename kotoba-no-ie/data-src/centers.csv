@@ -295,3 +295,46 @@ center_id,city_code,name,tel,addr,source_url,source_checked
 18209-02,18209,坂井市丸岡地域包括支援センター,0776-68-1130,坂井市丸岡町西瓜屋15-12,https://www.city.fukui-sakai.lg.jp/kourei/kenko/fukushi/kaigo-hoken/documents/pdf.pdf,2026-11-29
 18209-03,18209,坂井市春江地域包括支援センター,0776-43-0227,坂井市春江町江留上昭和119,https://www.city.fukui-sakai.lg.jp/kourei/kenko/fukushi/kaigo-hoken/documents/pdf.pdf,2026-11-29
 18209-04,18209,坂井市坂井地域包括支援センター,0776-67-5000,坂井市坂井町下新庄18-3-1（坂井市社会福祉協議会内）,https://www.city.fukui-sakai.lg.jp/kourei/kenko/fukushi/kaigo-hoken/documents/pdf.pdf,2026-11-29
+19346-01,19346,市川三郷町地域包括支援センター,055-272-1106,西八代郡市川三郷町市川大門1790-3（市川三郷町役場 本庁舎内）,https://www.town.ichikawamisato.yamanashi.jp/20life/10welfare/chiikihoukatsushien.html,2026-11-29
+19364-01,19364,早川町地域包括支援センター,0556-45-2363,南巨摩郡早川町高住758番地（早川町役場本庁舎1階 福祉保健課内）,https://www.town.hayakawa.yamanashi.jp/town/organization/welfare.html,2026-11-29
+19365-01,19365,身延町地域包括支援センター,0556-20-4611,南巨摩郡身延町切石117-1（中富すこやかセンター）,https://www.town.minobu.lg.jp/page/2066.html,2026-11-29
+19366-01,19366,南部町地域包括支援センター,0556-64-4836,南巨摩郡南部町内船4473-1（南部町役場南部分庁舎 福祉保健課内）,https://www.town.nanbu.yamanashi.jp/kakuka/fukushihoken/TiikiHokatuSienCenter.html,2026-11-29
+19368-01,19368,富士川町地域包括支援センター,0556-22-4615,南巨摩郡富士川町天神中條1134（富士川町役場 福祉保健課 包括支援センター）,https://www.town.fujikawa.yamanashi.jp/soshiki/hukushihoken/houkatsushien/,2026-11-29
+19384-01,19384,昭和町地域包括支援センター,055-275-4815,中巨摩郡昭和町押越616（昭和町役場 福祉介護課内）,https://www.town.showa.yamanashi.jp/soshiki/12/1548.html,2026-11-29
+19422-01,19422,道志村地域包括支援センター,0554-52-2113,南都留郡道志村6181-1（道志村役場 住民健康課内）,http://www.vill.doshi.lg.jp/ka/info.php?if_id=95,2026-11-29
+19423-01,19423,西桂町地域包括支援センター,0555-25-4000,南都留郡西桂町小沼1500-1（西桂町役場 福祉保健課）,https://www.town.nishikatsura.yamanashi.jp/div/0002/pdf/houkatsu/R6zaigenrisuto20240909.pdf,2026-11-29
+19424-01,19424,忍野村地域包括支援センター,0555-20-5211,南都留郡忍野村忍草1445-1（忍野村保健福祉センター内）,https://www.vill.oshino.lg.jp/page/1477.html,2026-11-29
+19425-01,19425,山中湖村地域包括支援センター,0555-62-9976,南都留郡山中湖村山中237-1（山中湖村役場 福祉健康課 地域包括支援係）,https://www.vill.yamanakako.lg.jp/info/60,2026-11-29
+19429-01,19429,鳴沢村地域包括支援センター,0555-85-3081,南都留郡鳴沢村1584番地（鳴沢村保健センター）,https://www.vill.narusawa.yamanashi.jp/gyosei/soshikikarasagasu/fukushihokenka/nenkin_hoken/1/658.html,2026-11-29
+19430-01,19430,富士河口湖町地域包括支援センター,0555-72-6037,南都留郡富士河口湖町船津1700番地（富士河口湖町役場 健康増進課内）,https://www.town.fujikawaguchiko.lg.jp/info/info.php?if_id=1887,2026-11-29
+19442-01,19442,小菅村地域包括支援センター,0428-87-9321,北都留郡小菅村4631-1（つながるキッチン・小菅村社会福祉協議会 地域包括ケア部）,https://www.kosugeshakyou.com/houkatsu,2026-11-29
+19443-01,19443,丹波山村地域包括支援センター,0428-88-0211,北都留郡丹波山村890番地,https://www.kaigokensaku.mhlw.go.jp/19/index.php?CityCd=194433&FacilityId=4687&ServiceCd=101&action_kouhyou_pref_seikatu_detail_101_detail=true,2026-11-29
+19203-01,19203,都留市地域包括支援センター,0554-46-5114,都留市下谷2516-1（いきいきプラザ都留）,https://www.city.tsuru.yamanashi.jp/soshiki/choujukaigo/koreifukushi_hokatsu_t/11092.html,2026-11-29
+19204-01,19204,山梨市地域包括支援センター,0553-23-0294,山梨市小原西843（市役所東館2階 高齢者・介護支援課内）,https://www.city.yamanashi.yamanashi.jp/site/shinsei-navi/1011.html,2026-11-29
+19205-01,19205,大月市地域包括支援センター,0554-23-8034,大月市大月2-6-20（大月市役所内）,https://www.city.otsuki.yamanashi.jp/health/korei/houkatu.html,2026-11-29
+19206-01,19206,韮崎市地域包括支援センター,0551-23-4313,韮崎市本町三丁目6番3号（韮崎市保健福祉センター内）,https://www.city.nirasaki.lg.jp/soshikiichiran/chojukaigoka/kaigoshientanto/2/1315.html,2026-11-29
+19208-01,19208,北杜市地域包括支援センター,0551-42-1336,北杜市高根町村山北割3261番地（北杜市役所高根総合支所内）,https://www.city.hokuto.yamanashi.jp/docs/1087.html,2026-11-29
+19209-01,19209,甲斐市地域包括支援センター,055-278-1689,甲斐市篠原2610番地（甲斐市役所 新館15番窓口（長寿推進課内））,https://www.city.kai.yamanashi.jp/page/4332.html,2026-11-29
+19211-01,19211,上野原市地域包括支援センター,0554-62-3128,上野原市上野原3163,https://www.city.uenohara.yamanashi.jp/page/2451.html,2026-11-29
+19212-01,19212,甲州市地域包括支援センター,0553-32-5600,甲州市塩山上於曽1085-1（甲州市役所本庁1階 介護支援課内）,https://www.city.koshu.yamanashi.jp/docs/2021102000024/,2026-11-29
+19213-01,19213,中央市地域包括支援センター,055-274-8558,中央市臼井阿原301番地1,https://www.city.chuo.yamanashi.jp/soshiki/tyoujyu/center/374.html,2026-11-29
+19201-01,19201,甲府市東地域包括支援センター,055-233-6421,甲府市城東4-13-15（城東病院1階）,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-02,19201,甲府市南東地域包括支援センター,055-223-0103,甲府市国玉町951-1（トリアス1階）,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-03,19201,甲府市西地域包括支援センター,055-220-7677,甲府市上石田1-8-20（やさしい手甲府敷地内）,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-04,19201,甲府市南西地域包括支援センター,055-220-2315,甲府市大里町5315（おおくにいきいきプラザ2階）,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-05,19201,甲府市南地域包括支援センター,055-242-2055,甲府市住吉5-24-14,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-06,19201,甲府市北東地域包括支援センター,055-252-3398,甲府市塚原町359,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-07,19201,甲府市北西地域包括支援センター,055-252-4165,甲府市羽黒町1657-5,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-08,19201,甲府市中央地域包括支援センター,055-225-2345,甲府市宝1-10-5（甲府共立診療所1階）,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19201-09,19201,甲府市笛南地域包括支援センター,055-266-4220,甲府市下向山町910（健康の杜センターアネシス内）,https://www.city.kofu.lg.jp/k046/p002815.html,2026-11-29
+19207-01,19207,南アルプス市地域包括支援センター,055-282-7339,南アルプス市小笠原376（市役所介護福祉課内）,https://www.city.minami-alps.yamanashi.jp/docs/1209.html,2026-11-29
+19207-02,19207,南アルプス市北部地域包括支援センター,055-288-1440,南アルプス市在家塚1156-1（白根げんき館）,https://www.city.minami-alps.yamanashi.jp/docs/1209.html,2026-11-29
+19210-01,19210,笛吹市北部長寿包括支援センター,055-261-1907,笛吹市石和町市部800（笛吹市役所保健福祉館内）,https://www.city.fuefuki.yamanashi.jp/chojyukaigo/kenko/fukushiippan/chiikihokatsu.html,2026-11-29
+19210-02,19210,笛吹市東部長寿包括支援センター,0553-34-8221,笛吹市一宮町末木807-6（笛吹市役所一宮支所内）,https://www.city.fuefuki.yamanashi.jp/chojyukaigo/kenko/fukushiippan/chiikihokatsu.html,2026-11-29
+19210-03,19210,笛吹市南部長寿包括支援センター,055-225-3368,笛吹市八代町南917（笛吹市役所八代支所内）,https://www.city.fuefuki.yamanashi.jp/chojyukaigo/kenko/fukushiippan/chiikihokatsu.html,2026-11-29
+19202-01,19202,富士吉田市地域包括支援センター,0555-22-1111,富士吉田市下吉田6-1-1（市役所東庁舎1階 健康長寿課内）,https://www.city.fujiyoshida.yamanashi.jp/page/1393.html,2026-11-29
+19202-02,19202,地域包括支援センターブランチなごやか,0555-24-7088,富士吉田市大明見5-21-31（元気ステーションあるっさ内）,https://www.city.fujiyoshida.yamanashi.jp/page/2209.html,2026-11-29
+19202-03,19202,地域包括支援センターブランチすこやか,0555-21-1213,富士吉田市下吉田4-2-15（富楽時内）,https://www.city.fujiyoshida.yamanashi.jp/page/2209.html,2026-11-29
+19202-04,19202,地域包括支援センターブランチほがらか,0555-24-5334,富士吉田市松山1613（特別養護老人ホーム芙蓉荘内）,https://www.city.fujiyoshida.yamanashi.jp/page/2209.html,2026-11-29
+19202-05,19202,地域包括支援センターブランチさわやか,0555-22-4111,富士吉田市上吉田東7-11-1（富士吉田市立病院内）,https://www.city.fujiyoshida.yamanashi.jp/page/2209.html,2026-11-29
+19202-06,19202,地域包括支援センターブランチはれやか,080-1022-1766,富士吉田市上吉田東4-8-4（慶和荘シンビオシス内）,https://www.city.fujiyoshida.yamanashi.jp/page/2209.html,2026-11-29
