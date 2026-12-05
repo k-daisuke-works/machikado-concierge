@@ -27,6 +27,9 @@
   .post .meta { font-size: 12px; color: #777; margin-top: 4px; }
   .auto { font-size: 12px; color: #555; background: #f4f1ea; border-radius: 4px; padding: 4px 8px; margin-top: 6px; }
   .tag { display: inline-block; background: #eeeeee; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-right: 6px; color: #444; }
+  .state { display: inline-block; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-right: 6px; }
+  .st-confirmed { background: #e8f0e9; color: #2f6f4e; }
+  .st-revised { background: #fdeeda; color: #8a5a00; }
   .cls { margin-top: 8px; }
   .cls button { background: #fff; color: #333; border: 1px solid #999; font-size: 13px; padding: 6px 10px; margin-right: 4px; }
   .cls button.sel { background: #2f6f4e; color: #fff; border-color: #2f6f4e; }
@@ -36,12 +39,13 @@
   .count b { font-size: 18px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   td, th { border-bottom: 1px solid #eee; padding: 6px 4px; text-align: left; }
+  .judged-row { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; line-height: 1.7; }
 </style>
 </head>
 <body>
 <main>
   <h1>福祉課題観測（試作）</h1>
-  <p class="note">BlueskyとMastodonの公開投稿から、福祉・介護の困りごとを集める道具です。集めた投稿には自動で分類の目安が付き、違うと思ったら直して記録できます。記録として残るのは分類の結果だけで、投稿の原文・投稿者名・リンクは保存しません（読むための一覧は、この端末の中にだけ置かれます）。投稿件数は、困っている人の数を示すものではありません。</p>
+  <p class="note">BlueskyとMastodonの公開投稿から、福祉・介護の困りごとを集める道具です。集めた投稿には自動で分類の目安が付き、読んだ人が確かめて記録します。記録として残るのは分類と確認の結果だけで、投稿の原文・投稿者名・リンクは保存しません（未確認の投稿だけ、読むためにこの端末の中に置かれます）。投稿件数は、困っている人の数を示すものではありません。</p>
 
   <section>
     <label>検索語（読点かカンマで区切る）</label>
@@ -49,6 +53,7 @@
     <p class="note">Blueskyは過去30日の投稿を検索します。Mastodonはハッシュタグの付いた投稿を3つのサーバーから集めます。</p>
     <button id="runBtn">投稿を集める</button>
     <div id="status"></div>
+    <div id="srcStatus" style="font-size:12px; color:#555; margin-top:6px;"></div>
   </section>
 
   <section>
@@ -59,38 +64,52 @@
       <span class="hl-absent">不在・中断</span>
       <label style="display:inline; font-size:13px;"><input type="checkbox" id="hlToggle" checked> 色付けする</label>
     </p>
-    <h2>読む投稿（未記録 <span id="queueCount">0</span> 件）</h2>
+    <p style="font-size:14px;">未確認 <b id="unconfirmedCount">0</b> 件</p>
     <div style="margin:8px 0; line-height:2;">
+      <select id="fState"><option value="unconfirmed">状態：未確認</option><option value="confirmed">状態：確認済み</option><option value="revised">状態：修正済み</option><option value="all">状態：すべて</option></select>
       <select id="fSort"><option value="date-desc">並び：新しい順</option><option value="date-asc">並び：古い順</option><option value="class">並び：明示→候補→保留→対象外</option></select>
       <select id="fSrc"><option value="">取得先：全部</option><option>Bluesky</option><option>Mastodon</option></select>
-      <select id="fClass"><option value="">自動分類：全部</option><option>明示</option><option>候補</option><option>保留</option><option>対象外</option></select>
+      <select id="fClass"><option value="">分類：全部</option><option>明示</option><option>候補</option><option>保留</option><option>対象外</option></select>
       <select id="fTheme"><option value="">テーマ：全部</option></select>
       <select id="fKw"><option value="">検索語：全部</option></select>
-      <input type="text" id="fText" placeholder="本文で探す" style="width:150px; display:inline-block;">
+      <input type="text" id="fText" placeholder="本文で探す（未確認のみ）" style="width:170px; display:inline-block;">
       <span id="fCount" style="font-size:12px; color:#777;"></span>
     </div>
     <div id="queue"></div>
   </section>
 
   <section>
-    <h2>集計（記録した分）</h2>
+    <h2>集計（人が確認した分）</h2>
     <div class="counts" id="counts"></div>
-    <p class="note" id="humanNote"></p>
+    <p class="note" id="splitNote"></p>
     <h2>テーマ別（明示のみ）</h2>
     <table id="themes"></table>
     <h2>障壁の種類別（明示のみ）</h2>
     <table id="barriers"></table>
+    <h2>取得先別（記録した分）</h2>
+    <table id="sources"></table>
+  </section>
+
+  <section>
+    <h2>調査の記録</h2>
+    <div id="runLog" style="font-size:13px; line-height:1.7;"></div>
   </section>
 
   <section>
     <button class="sub" id="exportBtn">記録をJSONでダウンロード</button>
+    <button class="sub" id="csvBtn">集計をCSVでダウンロード</button>
+    <label style="display:inline-block; margin-left:8px; font-size:13px;">JSONから復元 <input type="file" id="importFile" accept=".json"></label>
     <button class="sub" id="clearBtn">データを消す</button>
-    <p class="note" id="runLog"></p>
+    <p class="note">データ形式 schema-v1.0／分類辞書 dict-v1.0。書き出したJSONに、投稿の原文・投稿者名・リンク・照合用の符号は含まれません。</p>
   </section>
 </main>
 <script>
-const LS_KEY = "fukushi-kansoku-v3";
+const LS_KEY = "fukushi-kansoku-v4";
+const LS_OLD = "fukushi-kansoku-v3";
+const SCHEMA_VER = "schema-v1.0";
+const DICT_VER = "dict-v1.0";
 const MASTODON_HOSTS = ["mstdn.jp", "fedibird.com", "pawoo.net"];
+const REASONS = ["障壁の見落とし", "希望・依頼の誤読", "発言主体の誤読", "分類項目の誤り", "文脈の誤読", "その他"];
 
 const RELEVANCE = ["介護","ケアマネ","認知症","ヘルパー","訪問介護","訪問看護","デイサービス","ショートステイ","特養","老健","グループホーム","要介護","介護保険","ケアプラン","地域包括","福祉","介助","誤嚥","介護休業","介護離職","老々介護","ヤングケアラー","8050","成年後見","デイ","施設","障害福祉","生活支援","見守り","通院付き添い","車椅子","カスハラ","バリアフリー"];
 const TROUBLE = ["困っ","困り","悩み","悩ん","不安","つらい","辛い","しんどい","大変","疲れ","疲弊","限界","助けて","相談したい","どうすれば","どうしたら","わからない","分からない","知りたい","教えて","孤独","寂しい","眠れない","終わりが見えない","抱え","負担","ストレス","倒れ","潰れ","苦しい","きつい","泣き"];
@@ -130,7 +149,6 @@ const DICT_HL = {
   absent: ["おらん","いない","がない","が無い","休止","廃止","終了","中止","閉鎖","辞めた","不在"]
 };
 const CLASSES = ["明示", "候補", "保留", "対象外"];
-
 const hits = (text, words) => words.filter(w => text.includes(w));
 
 function autoClassify(text) {
@@ -160,9 +178,31 @@ function autoClassify(text) {
   return { class: cls, theme, barrier: cls === "明示" ? btype : "なし", speaker };
 }
 
+function emptyData() { return { schema: SCHEMA_VER, dict: DICT_VER, queue: [], judged: [], hashes: {}, runs: [] }; }
+
 function load() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY)) || { queue: [], judged: [], runs: [] }; }
-  catch (e) { return { queue: [], judged: [], runs: [] }; }
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) return JSON.parse(raw);
+    const old = localStorage.getItem(LS_OLD);
+    if (old) {
+      const o = JSON.parse(old);
+      const d = emptyData();
+      const today = new Date().toISOString().slice(0, 10);
+      d.queue = o.queue || [];
+      d.judged = (o.judged || []).map(j => ({
+        date: j.date, src: j.src, kw: j.kw, class: j.class, theme: j.theme || "", barrier: j.barrier || "",
+        speaker: j.speaker || "不明", state: j.by === "human" ? "revised" : "confirmed",
+        autoClass: j.class, autoTheme: j.theme || "", autoBarrier: j.barrier || "", reason: "", judgedAt: ""
+      }));
+      for (const p of d.queue) d.hashes[p.h] = today;
+      for (const j of (o.judged || [])) if (j.h) d.hashes[j.h] = today;
+      d.runs = o.runs || [];
+      localStorage.setItem(LS_KEY, JSON.stringify(d));
+      return d;
+    }
+  } catch (e) { /* fall through */ }
+  return emptyData();
 }
 function save(d) { localStorage.setItem(LS_KEY, JSON.stringify(d)); }
 
@@ -199,7 +239,7 @@ async function fetchBluesky(keyword, sinceISO) {
   if (!res.ok) throw new Error("Bluesky取得失敗: " + res.status);
   const data = await res.json();
   return (data.posts || []).map(p => ({
-    id: p.uri, src: "Bluesky", text: (p.record && p.record.text) || "",
+    id: "bluesky:" + p.uri, src: "Bluesky", text: (p.record && p.record.text) || "",
     createdAt: (p.record && p.record.createdAt) || ""
   })).filter(p => p.text.trim());
 }
@@ -207,12 +247,12 @@ async function fetchBluesky(keyword, sinceISO) {
 async function fetchMastodon(host, tag) {
   const url = `https://${host}/api/v1/timelines/tag/${encodeURIComponent(tag)}?limit=20`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error("Mastodon取得失敗: " + host + " " + res.status);
+  if (!res.ok) throw new Error(host + " " + res.status);
   const data = await res.json();
   const tmp = document.createElement("div");
   return (data || []).map(p => {
     tmp.innerHTML = p.content || "";
-    return { id: p.uri || p.url, src: "Mastodon", text: (tmp.textContent || "").trim(), createdAt: p.created_at || "" };
+    return { id: `mastodon:${host}:${p.id}`, src: "Mastodon", text: (tmp.textContent || "").trim(), createdAt: p.created_at || "" };
   }).filter(p => p.text);
 }
 
@@ -220,83 +260,130 @@ const sel = {};
 
 function render() {
   const d = load();
-  document.getElementById("queueCount").textContent = d.queue.length;
-  const useHl = document.getElementById("hlToggle").checked;
+  document.getElementById("unconfirmedCount").textContent = d.queue.length;
+  const fv = id => document.getElementById(id).value;
   const fTheme = document.getElementById("fTheme");
   const curTheme = fTheme.value;
   fTheme.innerHTML = '<option value="">テーマ：全部</option>' + Object.keys(THEMES).map(t => `<option ${t === curTheme ? "selected" : ""}>${t}</option>`).join("");
   const fKw = document.getElementById("fKw");
   const curKw = fKw.value;
-  const kws = [...new Set(d.queue.map(p => p.kw))];
+  const kws = [...new Set([...d.queue.map(p => p.kw), ...d.judged.map(j => j.kw)])];
   fKw.innerHTML = '<option value="">検索語：全部</option>' + kws.map(k => `<option ${k === curKw ? "selected" : ""}>${k}</option>`).join("");
-  let view = d.queue.slice();
-  const fv = id => document.getElementById(id).value;
-  if (fv("fSrc")) view = view.filter(p => p.src === fv("fSrc"));
-  if (fv("fClass")) view = view.filter(p => p.auto.class === fv("fClass"));
-  if (curTheme) view = view.filter(p => p.auto.theme === curTheme);
-  if (curKw) view = view.filter(p => p.kw === curKw);
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const stateFilter = fv("fState");
+  const useHl = document.getElementById("hlToggle").checked;
+
+  let queueView = d.queue.slice();
+  if (fv("fSrc")) queueView = queueView.filter(p => p.src === fv("fSrc"));
+  if (fv("fClass")) queueView = queueView.filter(p => p.auto.class === fv("fClass"));
+  if (curTheme) queueView = queueView.filter(p => p.auto.theme === curTheme);
+  if (curKw) queueView = queueView.filter(p => p.kw === curKw);
   const ft = fv("fText").trim();
-  if (ft) view = view.filter(p => p.text.includes(ft));
+  if (ft) queueView = queueView.filter(p => p.text.includes(ft));
+
+  let judgedView = d.judged.slice();
+  if (fv("fSrc")) judgedView = judgedView.filter(j => j.src === fv("fSrc"));
+  if (fv("fClass")) judgedView = judgedView.filter(j => j.class === fv("fClass"));
+  if (curTheme) judgedView = judgedView.filter(j => j.theme === curTheme);
+  if (curKw) judgedView = judgedView.filter(j => j.kw === curKw);
+
   const order = { "明示": 0, "候補": 1, "保留": 2, "対象外": 3 };
-  if (fv("fSort") === "date-asc") view.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-  else if (fv("fSort") === "class") view.sort((a, b) => order[a.auto.class] - order[b.auto.class] || (b.date || "").localeCompare(a.date || ""));
-  else view.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  document.getElementById("fCount").textContent = `表示 ${view.length} 件／全 ${d.queue.length} 件`;
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  document.getElementById("queue").innerHTML = view.map(p => {
-    const s = sel[p.h] || (sel[p.h] = { class: p.auto.class, theme: p.auto.theme, barrier: p.auto.barrier, touched: false });
-    return `<div class="post" data-h="${p.h}">
-      <div class="text">${useHl ? highlight(p.text) : esc(p.text)}</div>
-      <div class="meta">${p.date}／${p.src}／検索語：${esc(p.kw)}</div>
-      <div class="auto">自動分類（目安）：${p.auto.class}／テーマ：${p.auto.theme}／障壁：${p.auto.barrier}／発言：${p.auto.speaker}</div>
-      <div class="cls">
-        ${CLASSES.map(c => `<button data-act="cls" data-v="${c}" class="${s.class === c ? "sel" : ""}">${c}</button>`).join("")}
-        <select data-act="theme">${Object.keys(THEMES).map(t => `<option ${t === s.theme ? "selected" : ""}>${t}</option>`).join("")}</select>
-        <select data-act="barrier">${BARRIER_TYPE_NAMES.map(t => `<option ${t === s.barrier ? "selected" : ""}>${t}</option>`).join("")}</select>
-        <button data-act="save" class="sub">記録する</button>
-      </div>
-    </div>`;
-  }).join("") || "<p class='note'>表示する投稿がありません。条件を変えるか、「投稿を集める」を押してください。</p>";
+  const sortFn = (getCls, getDate) => (a, b) => {
+    if (fv("fSort") === "date-asc") return (getDate(a) || "").localeCompare(getDate(b) || "");
+    if (fv("fSort") === "class") return order[getCls(a)] - order[getCls(b)] || (getDate(b) || "").localeCompare(getDate(a) || "");
+    return (getDate(b) || "").localeCompare(getDate(a) || "");
+  };
+  queueView.sort(sortFn(p => p.auto.class, p => p.date));
+  judgedView.sort(sortFn(j => j.class, j => j.date));
+
+  const showQueue = stateFilter === "unconfirmed" || stateFilter === "all";
+  const showConfirmed = stateFilter === "confirmed" || stateFilter === "all";
+  const showRevised = stateFilter === "revised" || stateFilter === "all";
+  let html = "";
+  let shown = 0;
+  if (showQueue) {
+    shown += queueView.length;
+    html += queueView.map(p => {
+      const s = sel[p.h] || (sel[p.h] = { class: p.auto.class, theme: p.auto.theme, barrier: p.auto.barrier, reason: "" });
+      const changed = s.class !== p.auto.class || s.theme !== p.auto.theme || s.barrier !== p.auto.barrier;
+      return `<div class="post" data-h="${p.h}">
+        <div class="text">${useHl ? highlight(p.text) : esc(p.text)}</div>
+        <div class="meta">${p.date}／${p.src}／検索語：${esc(p.kw)}</div>
+        <div class="auto">自動分類（目安）：${p.auto.class}／テーマ：${p.auto.theme}／障壁：${p.auto.barrier}／発言：${p.auto.speaker}</div>
+        <div class="cls">
+          ${CLASSES.map(c => `<button data-act="cls" data-v="${c}" class="${s.class === c ? "sel" : ""}">${c}</button>`).join("")}
+          <select data-act="theme">${Object.keys(THEMES).map(t => `<option ${t === s.theme ? "selected" : ""}>${t}</option>`).join("")}</select>
+          <select data-act="barrier">${BARRIER_TYPE_NAMES.map(t => `<option ${t === s.barrier ? "selected" : ""}>${t}</option>`).join("")}</select>
+          ${changed ? `<select data-act="reason"><option value="">修正理由（任意）</option>${REASONS.map(r => `<option ${r === s.reason ? "selected" : ""}>${r}</option>`).join("")}</select>` : ""}
+          <button data-act="save" class="sub">${changed ? "修正して記録する" : "このまま確認済みにする"}</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  const judgedRows = judgedView.filter(j =>
+    (j.state === "confirmed" && showConfirmed) || (j.state === "revised" && showRevised));
+  if (stateFilter !== "unconfirmed") {
+    shown += judgedRows.length;
+    html += judgedRows.map(j => `<div class="judged-row">
+      <span class="state ${j.state === "revised" ? "st-revised" : "st-confirmed"}">${j.state === "revised" ? "修正済み" : "確認済み"}</span>
+      <b>${j.class}</b>／${esc(j.theme || "-")}／障壁：${esc(j.barrier || "-")}／発言：${esc(j.speaker)}
+      <div class="meta" style="font-size:12px; color:#777;">${j.date}／${j.src}／検索語：${esc(j.kw)}${j.state === "revised" ? `／自動：${j.autoClass}→${j.class}${j.reason ? "／理由：" + esc(j.reason) : ""}` : ""}</div>
+    </div>`).join("");
+  }
+  document.getElementById("queue").innerHTML = html || "<p class='note'>表示する投稿がありません。条件を変えるか、「投稿を集める」を押してください。</p>";
+  document.getElementById("fCount").textContent = `表示 ${shown} 件`;
+
   const byClass = { "明示": 0, "候補": 0, "保留": 0, "対象外": 0 };
-  const themes = {}, barriers = {};
-  let humanMeiji = 0;
+  const stCount = { confirmed: 0, revised: 0 };
+  const themes = {}, barriers = {}, sources = {};
   for (const j of d.judged) {
     byClass[j.class] = (byClass[j.class] || 0) + 1;
+    stCount[j.state] = (stCount[j.state] || 0) + 1;
+    sources[j.src] = (sources[j.src] || 0) + 1;
     if (j.class === "明示") {
-      if (j.by === "human") humanMeiji++;
       if (j.theme) themes[j.theme] = (themes[j.theme] || 0) + 1;
       if (j.barrier && j.barrier !== "なし") barriers[j.barrier] = (barriers[j.barrier] || 0) + 1;
     }
   }
   document.getElementById("counts").innerHTML =
     Object.entries(byClass).map(([k, v]) => `<div class="count">${k} <b>${v}</b></div>`).join("");
-  document.getElementById("humanNote").textContent =
-    `明示のうち、人が直した・確かめた分は${humanMeiji}件、自動のまま記録した分は${(byClass["明示"] || 0) - humanMeiji}件です。`;
+  document.getElementById("splitNote").textContent =
+    `記録した${d.judged.length}件のうち、自動分類のまま確認した分が${stCount.confirmed || 0}件、人が直した分が${stCount.revised || 0}件です。`;
   const rows = obj => Object.entries(obj).sort((a, b) => b[1] - a[1])
     .map(([k, v]) => `<tr><td>${k}</td><td>${v}件</td></tr>`).join("") || "<tr><td>まだありません</td></tr>";
   document.getElementById("themes").innerHTML = rows(themes);
   document.getElementById("barriers").innerHTML = rows(barriers);
-  const last = d.runs[d.runs.length - 1];
-  document.getElementById("runLog").textContent = last ? `前回の取得：${last.at}／取得${last.fetched}件、新規${last.added}件` : "";
+  document.getElementById("sources").innerHTML = rows(sources);
+  document.getElementById("runLog").innerHTML = d.runs.slice(-5).reverse().map(r =>
+    `${esc(r.at)}／期間：${esc(r.period)}／検索語：${esc((r.keywords || []).join("、"))}／取得${r.fetched}件・新規${r.added}件<br><span style="color:#777;">${esc(Object.entries(r.sources || {}).map(([k, v]) => k + "：" + v).join("、"))}</span>`
+  ).join("<br>") || "まだありません";
 }
 
 document.getElementById("queue").addEventListener("click", e => {
   const btn = e.target.closest("button");
   if (!btn) return;
   const post = e.target.closest(".post");
+  if (!post) return;
   const h = post.dataset.h;
   const s = sel[h];
-  if (btn.dataset.act === "cls") { s.class = btn.dataset.v; s.touched = true; render(); }
+  if (!s) return;
+  if (btn.dataset.act === "cls") { s.class = btn.dataset.v; render(); }
   if (btn.dataset.act === "save") {
-    if (!s.class) { alert("分類を選んでください"); return; }
     const d = load();
     const item = d.queue.find(p => p.h === h);
     if (!item) return;
+    const changed = s.class !== item.auto.class || s.theme !== item.auto.theme || s.barrier !== item.auto.barrier;
     d.queue = d.queue.filter(p => p.h !== h);
-    d.judged.push({ h, date: item.date, src: item.src, kw: item.kw, class: s.class,
+    d.judged.push({
+      date: item.date, src: item.src, kw: item.kw, class: s.class,
       theme: s.class === "明示" || s.class === "候補" ? s.theme : "",
       barrier: s.class === "明示" ? s.barrier : "",
-      speaker: item.auto.speaker, by: s.touched ? "human" : "auto" });
+      speaker: item.auto.speaker,
+      state: changed ? "revised" : "confirmed",
+      autoClass: item.auto.class, autoTheme: item.auto.theme, autoBarrier: item.auto.barrier,
+      reason: changed ? (s.reason || "") : "",
+      judgedAt: new Date().toLocaleString("ja-JP")
+    });
     delete sel[h];
     save(d);
     render();
@@ -306,47 +393,65 @@ document.getElementById("queue").addEventListener("change", e => {
   const post = e.target.closest(".post");
   if (!post) return;
   const s = sel[post.dataset.h];
-  if (e.target.dataset.act === "theme") { s.theme = e.target.value; s.touched = true; }
-  if (e.target.dataset.act === "barrier") { s.barrier = e.target.value; s.touched = true; }
+  if (!s) return;
+  if (e.target.dataset.act === "theme") s.theme = e.target.value;
+  if (e.target.dataset.act === "barrier") s.barrier = e.target.value;
+  if (e.target.dataset.act === "reason") s.reason = e.target.value;
+  if (e.target.dataset.act === "theme" || e.target.dataset.act === "barrier") render();
 });
 document.getElementById("hlToggle").addEventListener("change", render);
-for (const id of ["fSort", "fSrc", "fClass", "fTheme", "fKw"]) document.getElementById(id).addEventListener("change", render);
+for (const id of ["fSort", "fSrc", "fClass", "fTheme", "fKw", "fState"]) document.getElementById(id).addEventListener("change", render);
 document.getElementById("fText").addEventListener("input", render);
 
 async function run() {
   const status = document.getElementById("status");
+  const srcStatus = document.getElementById("srcStatus");
   const btn = document.getElementById("runBtn");
   const keywords = document.getElementById("keywords").value.split(/[,、]/).map(s => s.trim()).filter(Boolean);
   btn.disabled = true;
+  const srcResult = {};
   try {
     const since = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
     let fetched = [];
+    let bskyCount = 0, bskyErr = "";
     for (const kw of keywords) {
-      const posts = await fetchBluesky(kw, since);
-      for (const p of posts) { p.kw = kw; fetched.push(p); }
+      try {
+        const posts = await fetchBluesky(kw, since);
+        for (const p of posts) { p.kw = kw; fetched.push(p); bskyCount++; }
+      } catch (e) { bskyErr = e.message; }
       status.textContent = `取得中… Bluesky「${kw}」まで（累計${fetched.length}件）`;
     }
+    srcResult["Bluesky"] = bskyErr && bskyCount === 0 ? `失敗（${bskyErr}）` : `${bskyCount}件`;
     for (const host of MASTODON_HOSTS) {
+      let count = 0, err = "";
       for (const kw of keywords) {
         try {
           const posts = await fetchMastodon(host, kw);
-          for (const p of posts) { p.kw = kw; fetched.push(p); }
-        } catch (e) { /* そのサーバーは飛ばす */ }
+          for (const p of posts) { p.kw = kw; fetched.push(p); count++; }
+        } catch (e) { err = e.message; }
       }
+      srcResult[`Mastodon(${host})`] = err && count === 0 ? `失敗（${err}）` : `${count}件`;
       status.textContent = `取得中… Mastodon ${host} まで（累計${fetched.length}件）`;
     }
+    srcStatus.textContent = "取得状況：" + Object.entries(srcResult).map(([k, v]) => `${k} ${v}`).join("／");
     const d = load();
-    const known = new Set([...d.queue.map(p => p.h), ...d.judged.map(j => j.h)]);
+    const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
+    for (const h of Object.keys(d.hashes)) {
+      if (new Date(d.hashes[h]).getTime() < cutoff) delete d.hashes[h];
+    }
+    const known = new Set(Object.keys(d.hashes));
+    const today = new Date().toISOString().slice(0, 10);
     let added = 0;
     for (const p of fetched) {
       const h = await sha256(p.id);
       if (!known.has(h)) {
         d.queue.push({ h, date: (p.createdAt || "").slice(0, 10), src: p.src, kw: p.kw, text: p.text, auto: autoClassify(p.text) });
+        d.hashes[h] = today;
         known.add(h);
         added++;
       }
     }
-    d.runs.push({ at: new Date().toLocaleString("ja-JP"), fetched: fetched.length, added });
+    d.runs.push({ at: new Date().toLocaleString("ja-JP"), period: "過去30日", keywords, sources: srcResult, fetched: fetched.length, added });
     save(d);
     status.textContent = `終わりました。取得${fetched.length}件、新規${added}件を一覧に入れました。`;
     render();
@@ -357,16 +462,77 @@ async function run() {
   }
 }
 document.getElementById("runBtn").addEventListener("click", run);
+
+function aggregateRows(d) {
+  const rows = [];
+  const byClass = {}, byState = {}, themes = {}, barriers = {}, sources = {};
+  for (const j of d.judged) {
+    byClass[j.class] = (byClass[j.class] || 0) + 1;
+    byState[j.state] = (byState[j.state] || 0) + 1;
+    sources[j.src] = (sources[j.src] || 0) + 1;
+    if (j.class === "明示") {
+      if (j.theme) themes[j.theme] = (themes[j.theme] || 0) + 1;
+      if (j.barrier && j.barrier !== "なし") barriers[j.barrier] = (barriers[j.barrier] || 0) + 1;
+    }
+  }
+  const last = d.runs[d.runs.length - 1] || {};
+  rows.push(["調査期間", last.period || ""], ["最終実行日時", last.at || ""], ["データ形式", d.schema || SCHEMA_VER], ["分類辞書", d.dict || DICT_VER]);
+  for (const [k, v] of Object.entries(byClass)) rows.push(["分類別", k, v]);
+  rows.push(["確認状態別", "確認済み", byState.confirmed || 0], ["確認状態別", "修正済み", byState.revised || 0]);
+  for (const [k, v] of Object.entries(themes)) rows.push(["テーマ別（明示）", k, v]);
+  for (const [k, v] of Object.entries(barriers)) rows.push(["障壁別（明示）", k, v]);
+  for (const [k, v] of Object.entries(sources)) rows.push(["取得先別", k, v]);
+  return rows;
+}
+
 document.getElementById("exportBtn").addEventListener("click", () => {
   const d = load();
-  const blob = new Blob([JSON.stringify({ judged: d.judged, runs: d.runs }, null, 2)], { type: "application/json" });
+  const out = { schema: d.schema, dict: d.dict, judged: d.judged, runs: d.runs };
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "fukushi-kansoku-records.json";
   a.click();
 });
+document.getElementById("csvBtn").addEventListener("click", () => {
+  const d = load();
+  const csv = aggregateRows(d).map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "fukushi-kansoku-summary.csv";
+  a.click();
+});
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data.judged) || !Array.isArray(data.runs)) throw new Error("形式が違います");
+      if (!confirm("今の端末のデータを、読み込んだJSONで置き換えますか？")) return;
+      const d = emptyData();
+      d.schema = data.schema || SCHEMA_VER;
+      d.dict = data.dict || DICT_VER;
+      d.judged = data.judged;
+      d.runs = data.runs;
+      const today = new Date().toISOString().slice(0, 10);
+      save(d);
+      alert("復元しました。未確認の投稿は入っていないため、必要なら「投稿を集める」を押してください。");
+      render();
+    } catch (err) {
+      alert("読み込めませんでした：" + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
 document.getElementById("clearBtn").addEventListener("click", () => {
-  if (confirm("この端末のデータを全部消しますか？")) { localStorage.removeItem(LS_KEY); render(); }
+  if (confirm("この端末のデータを全部消しますか？")) {
+    localStorage.removeItem(LS_KEY);
+    localStorage.removeItem(LS_OLD);
+    render();
+  }
 });
 render();
 </script>
