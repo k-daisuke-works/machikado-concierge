@@ -25,6 +25,7 @@
   .post { border-bottom: 1px solid #eee; padding: 10px 0; }
   .post .text { font-size: 14px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
   .post .meta { font-size: 12px; color: #777; margin-top: 4px; }
+  .auto { font-size: 12px; color: #555; background: #f4f1ea; border-radius: 4px; padding: 4px 8px; margin-top: 6px; }
   .tag { display: inline-block; background: #eeeeee; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-right: 6px; color: #444; }
   .cls { margin-top: 8px; }
   .cls button { background: #fff; color: #333; border: 1px solid #999; font-size: 13px; padding: 6px 10px; margin-right: 4px; }
@@ -40,31 +41,32 @@
 <body>
 <main>
   <h1>福祉課題観測（試作）</h1>
-  <p class="note">Blueskyの公開投稿から福祉・介護の困りごとを探して読むための道具です。自動で判定はしません。投稿を読んで、分類するのは人間です。記録として残るのは分類の結果だけで、投稿の原文・投稿者名・リンクは保存しません（読むための一覧は、この端末の中にだけ置かれます）。投稿件数は、困っている人の数を示すものではありません。</p>
+  <p class="note">BlueskyとMastodonの公開投稿から、福祉・介護の困りごとを集める道具です。集めた投稿には自動で分類の目安が付き、違うと思ったら直して記録できます。記録として残るのは分類の結果だけで、投稿の原文・投稿者名・リンクは保存しません（読むための一覧は、この端末の中にだけ置かれます）。投稿件数は、困っている人の数を示すものではありません。</p>
 
   <section>
     <label>検索語（読点かカンマで区切る）</label>
     <input type="text" id="keywords" value="介護,家族介護,訪問介護,ケアマネ,認知症,生活支援">
-    <p class="note">対象期間は過去30日です。</p>
+    <p class="note">Blueskyは過去30日の投稿を検索します。Mastodonはハッシュタグの付いた投稿を3つのサーバーから集めます。</p>
     <button id="runBtn">投稿を集める</button>
     <div id="status"></div>
   </section>
 
   <section>
-    <div class="caution">色は読むための目安です。分類は色で決めず、本文を読んで判断してください。色が付いていないところにも大事な内容があります。</div>
+    <div class="caution">自動分類と色は目安です。実測では、手作業の分類と全体で約4割しか一致せず、「明示」の取りこぼしも多いことが分かっています。大事な判断は本文を読んでください。</div>
     <p class="legend" style="margin-top:10px;">
       <span class="hl-barrier">障壁・制約</span>
       <span class="hl-wish">希望・依頼</span>
       <span class="hl-absent">不在・中断</span>
       <label style="display:inline; font-size:13px;"><input type="checkbox" id="hlToggle" checked> 色付けする</label>
     </p>
-    <h2>読む投稿（未分類 <span id="queueCount">0</span> 件）</h2>
+    <h2>読む投稿（未記録 <span id="queueCount">0</span> 件）</h2>
     <div id="queue"></div>
   </section>
 
   <section>
-    <h2>集計（人間が分類した分）</h2>
+    <h2>集計（記録した分）</h2>
     <div class="counts" id="counts"></div>
+    <p class="note" id="humanNote"></p>
     <h2>テーマ別（明示のみ）</h2>
     <table id="themes"></table>
     <h2>障壁の種類別（明示のみ）</h2>
@@ -78,35 +80,76 @@
   </section>
 </main>
 <script>
-const LS_KEY = "fukushi-kansoku-v2";
-const DICT = {
-  barrier: ["できない", "足りない", "不足", "高くて", "時間がない", "遠い", "使えない", "利用できない",
-    "間に合わない", "対象外", "断られ", "理解してもらえない", "伝わらない", "見つからない",
-    "受けられない", "取れない", "回らない", "順番待ち", "空きがない", "行き渋り", "拒否"],
-  wish: ["したい", "してほしい", "欲しい", "ほしい", "行きたい", "会いたい", "教えて", "助けて",
-    "相談したい", "探しています", "探してる", "お願い"],
-  absent: ["おらん", "いない", "がない", "が無い", "休止", "廃止", "終了", "中止", "閉鎖", "辞めた", "不在"]
-};
+const LS_KEY = "fukushi-kansoku-v3";
+const MASTODON_HOSTS = ["mstdn.jp", "fedibird.com", "pawoo.net"];
+
+const RELEVANCE = ["介護","ケアマネ","認知症","ヘルパー","訪問介護","訪問看護","デイサービス","ショートステイ","特養","老健","グループホーム","要介護","介護保険","ケアプラン","地域包括","福祉","介助","誤嚥","介護休業","介護離職","老々介護","ヤングケアラー","8050","成年後見","デイ","施設","障害福祉","生活支援","見守り","通院付き添い","車椅子","カスハラ","バリアフリー"];
+const TROUBLE = ["困っ","困り","悩み","悩ん","不安","つらい","辛い","しんどい","大変","疲れ","疲弊","限界","助けて","相談したい","どうすれば","どうしたら","わからない","分からない","知りたい","教えて","孤独","寂しい","眠れない","終わりが見えない","抱え","負担","ストレス","倒れ","潰れ","苦しい","きつい","泣き"];
+const WISH = ["したい","してほしい","欲しい","ほしい","あればいい","行きたい","会いたい","楽しみたい","増えてほしい","あってほしい","あきらめ","諦め"];
+const BARRIER_W = ["おらん","いない","がない","が無い","できない","足りない","不足","届かない","受けられない","見つからない","取れない","空きがない","断られ","遠い","時間がない","一人で","ひとりで","代わりが","待た","順番待ち","理解してもらえない","伝わらない","拒否","行き渋り","嫌が","対象外","所得制限","使えない","利用できない","間に合わない","回らない","人手","高くて","お金がない","余裕がない"];
+const PROMO = ["開催","参加者","募集","お申込","申し込み","キャンペーン","発売","購入","プロフィール","ハイライト","公式LINE","無料体験","体験会","セミナー","講座","出版","Kindle","ベストセラー","チャンネル登録","プレゼント","割引","クーポン","当店","当社","弊社","求人","スタッフ募集"];
 const THEMES = {
-  "家族介護の負担": ["家族介護", "親の介護", "母の介護", "父の介護", "ワンオペ", "老々介護", "ヤングケアラー"],
-  "ケアマネへの負担・期待": ["ケアマネ", "シャドーワーク"],
-  "認知症への対応": ["認知症", "アルツハイマー", "物忘れ"],
-  "訪問介護・ヘルパー": ["訪問介護", "ヘルパー", "訪問看護"],
-  "デイサービス・通所": ["デイサービス", "通所"],
-  "施設・入所": ["特養", "老健", "入所", "有料老人ホーム"],
-  "人員不足": ["人手不足", "人員不足", "担い手", "介護職不足"],
-  "制度・相談先": ["介護保険", "要介護認定", "申請", "相談先", "どこに相談", "地域包括", "制度"],
-  "経済的負担": ["お金", "費用", "自己負担", "年金", "医療費", "所得制限", "生活保護"],
-  "仕事との両立": ["介護離職", "介護休業", "両立"],
-  "医療・受診": ["通院", "受診", "病院", "医師", "看護師", "誤嚥", "嚥下"],
-  "独居・見守り": ["独居", "一人暮らし", "見守り", "安否"],
-  "事務・記録の負担": ["記録", "書類", "委員会", "監査", "事務"],
-  "職場環境・ハラスメント": ["カスハラ", "ハラスメント", "パワハラ", "休日出勤", "オンコール", "夜勤"],
+  "家族介護の負担": ["家族介護","親の介護","母の介護","父の介護","ワンオペ","老々介護","ヤングケアラー"],
+  "ケアマネへの負担・期待": ["ケアマネ","シャドーワーク"],
+  "認知症への対応": ["認知症","アルツハイマー","物忘れ"],
+  "訪問介護・ヘルパー": ["訪問介護","ヘルパー","訪問看護"],
+  "デイサービス・通所": ["デイサービス","通所"],
+  "施設・入所": ["特養","老健","入所","有料老人ホーム"],
+  "人員不足": ["人手不足","人員不足","担い手","介護職不足"],
+  "制度・相談先": ["介護保険","要介護認定","申請","相談先","どこに相談","地域包括","制度"],
+  "経済的負担": ["お金","費用","自己負担","年金","医療費","所得制限","生活保護"],
+  "仕事との両立": ["介護離職","介護休業","両立"],
+  "医療・受診": ["通院","受診","病院","医師","看護師","誤嚥","嚥下"],
+  "独居・見守り": ["独居","一人暮らし","見守り","安否"],
+  "事務・記録の負担": ["記録","書類","委員会","監査","事務"],
+  "職場環境・ハラスメント": ["カスハラ","ハラスメント","パワハラ","休日出勤","オンコール","夜勤"],
   "その他": []
 };
-const BARRIER_TYPES = ["人がいない・足りない", "空き・順番待ち", "本人の拒否", "お金", "時間",
-  "情報・制度", "届かない・伝わらない", "その他", "なし"];
+const BARRIER_TYPES = {
+  "人がいない・足りない": ["いない","足りない","不足","人手","代わりが"],
+  "空き・順番待ち": ["空きがない","待た","順番待ち","取れない"],
+  "本人の拒否": ["拒否","行き渋り","嫌が"],
+  "お金": ["高くて","お金がない","所得制限"],
+  "時間": ["時間がない","間に合わない"],
+  "情報・制度": ["使えない","利用できない","対象外","分からない","わからない"],
+  "届かない・伝わらない": ["届かない","伝わらない","理解してもらえない","受けられない","見つからない","回らない","遠い","できない"]
+};
+const BARRIER_TYPE_NAMES = [...Object.keys(BARRIER_TYPES), "その他", "なし"];
+const DICT_HL = {
+  barrier: ["できない","足りない","不足","高くて","時間がない","遠い","使えない","利用できない","間に合わない","対象外","断られ","理解してもらえない","伝わらない","見つからない","受けられない","取れない","回らない","順番待ち","空きがない","行き渋り","拒否"],
+  wish: ["したい","してほしい","欲しい","ほしい","行きたい","会いたい","教えて","助けて","相談したい","探しています","探してる","お願い"],
+  absent: ["おらん","いない","がない","が無い","休止","廃止","終了","中止","閉鎖","辞めた","不在"]
+};
 const CLASSES = ["明示", "候補", "保留", "対象外"];
+
+const hits = (text, words) => words.filter(w => text.includes(w));
+
+function autoClassify(text) {
+  const rel = hits(text, RELEVANCE);
+  const promo = hits(text, PROMO);
+  const trouble = [...hits(text, TROUBLE), ...hits(text, WISH)];
+  const barrier = hits(text, BARRIER_W);
+  let theme = "その他", best = 0;
+  for (const [name, words] of Object.entries(THEMES)) {
+    const n = hits(text, words).length;
+    if (n > best) { best = n; theme = name; }
+  }
+  let btype = "なし";
+  for (const [name, words] of Object.entries(BARRIER_TYPES)) {
+    if (hits(text, words).length) { btype = name; break; }
+  }
+  let speaker = "不明";
+  if (hits(text, ["株式会社","有限会社","当社","弊社","当施設","当事業所"]).length) speaker = "事業者・団体";
+  else if (hits(text, ["ケアマネです","介護士","ヘルパーとして","相談員","利用者さん","利用者様","ケアプラン"]).length) speaker = "福祉職";
+  else if (hits(text, ["母の介護","父の介護","親の介護","祖母","祖父","義母","義父","実家","家族介護"]).length) speaker = "家族";
+  let cls;
+  if (rel.length === 0) cls = "対象外";
+  else if (promo.length >= 2 && trouble.length === 0) cls = "対象外";
+  else if (trouble.length && barrier.length) cls = "明示";
+  else if (trouble.length) cls = "候補";
+  else cls = "保留";
+  return { class: cls, theme, barrier: cls === "明示" ? btype : "なし", speaker };
+}
 
 function load() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || { queue: [], judged: [], runs: [] }; }
@@ -119,18 +162,9 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-function suggestTheme(text) {
-  let best = "その他", bestN = 0;
-  for (const [name, words] of Object.entries(THEMES)) {
-    const n = words.filter(w => text.includes(w)).length;
-    if (n > bestN) { bestN = n; best = name; }
-  }
-  return best;
-}
-
 function highlight(text) {
   const spans = [];
-  const cats = [["barrier", DICT.barrier], ["absent", DICT.absent], ["wish", DICT.wish]];
+  const cats = [["barrier", DICT_HL.barrier], ["absent", DICT_HL.absent], ["wish", DICT_HL.wish]];
   for (const [cat, words] of cats) {
     for (const w of words) {
       let i = 0;
@@ -138,8 +172,8 @@ function highlight(text) {
     }
   }
   spans.sort((a, b) => a.s - b.s || (a.e - a.s) - (b.e - b.s));
-  let out = "", pos = 0;
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  let out = "", pos = 0;
   for (const sp of spans) {
     if (sp.s < pos) continue;
     out += esc(text.slice(pos, sp.s)) + `<span class="hl-${sp.cat}">` + esc(text.slice(sp.s, sp.e)) + "</span>";
@@ -156,11 +190,24 @@ async function fetchBluesky(keyword, sinceISO) {
   if (!res.ok) throw new Error("Bluesky取得失敗: " + res.status);
   const data = await res.json();
   return (data.posts || []).map(p => ({
-    uri: p.uri, text: (p.record && p.record.text) || "", createdAt: (p.record && p.record.createdAt) || ""
+    id: p.uri, src: "Bluesky", text: (p.record && p.record.text) || "",
+    createdAt: (p.record && p.record.createdAt) || ""
   })).filter(p => p.text.trim());
 }
 
-const sel = {}; // queue hash -> {class, theme, barrier}
+async function fetchMastodon(host, tag) {
+  const url = `https://${host}/api/v1/timelines/tag/${encodeURIComponent(tag)}?limit=20`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Mastodon取得失敗: " + host + " " + res.status);
+  const data = await res.json();
+  const tmp = document.createElement("div");
+  return (data || []).map(p => {
+    tmp.innerHTML = p.content || "";
+    return { id: p.uri || p.url, src: "Mastodon", text: (tmp.textContent || "").trim(), createdAt: p.created_at || "" };
+  }).filter(p => p.text);
+}
+
+const sel = {};
 
 function render() {
   const d = load();
@@ -168,29 +215,34 @@ function render() {
   const useHl = document.getElementById("hlToggle").checked;
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   document.getElementById("queue").innerHTML = d.queue.map(p => {
-    const s = sel[p.h] || (sel[p.h] = { class: "", theme: suggestTheme(p.text), barrier: "なし" });
+    const s = sel[p.h] || (sel[p.h] = { class: p.auto.class, theme: p.auto.theme, barrier: p.auto.barrier, touched: false });
     return `<div class="post" data-h="${p.h}">
       <div class="text">${useHl ? highlight(p.text) : esc(p.text)}</div>
-      <div class="meta">${p.date}／検索語：${esc(p.kw)}<span class="tag">${s.theme}</span></div>
+      <div class="meta">${p.date}／${p.src}／検索語：${esc(p.kw)}</div>
+      <div class="auto">自動分類（目安）：${p.auto.class}／テーマ：${p.auto.theme}／障壁：${p.auto.barrier}／発言：${p.auto.speaker}</div>
       <div class="cls">
         ${CLASSES.map(c => `<button data-act="cls" data-v="${c}" class="${s.class === c ? "sel" : ""}">${c}</button>`).join("")}
         <select data-act="theme">${Object.keys(THEMES).map(t => `<option ${t === s.theme ? "selected" : ""}>${t}</option>`).join("")}</select>
-        <select data-act="barrier">${BARRIER_TYPES.map(t => `<option ${t === s.barrier ? "selected" : ""}>${t}</option>`).join("")}</select>
+        <select data-act="barrier">${BARRIER_TYPE_NAMES.map(t => `<option ${t === s.barrier ? "selected" : ""}>${t}</option>`).join("")}</select>
         <button data-act="save" class="sub">記録する</button>
       </div>
     </div>`;
-  }).join("") || "<p class='note'>未分類の投稿はありません。「投稿を集める」を押してください。</p>";
+  }).join("") || "<p class='note'>未記録の投稿はありません。「投稿を集める」を押してください。</p>";
   const byClass = { "明示": 0, "候補": 0, "保留": 0, "対象外": 0 };
   const themes = {}, barriers = {};
+  let humanMeiji = 0;
   for (const j of d.judged) {
     byClass[j.class] = (byClass[j.class] || 0) + 1;
     if (j.class === "明示") {
+      if (j.by === "human") humanMeiji++;
       if (j.theme) themes[j.theme] = (themes[j.theme] || 0) + 1;
       if (j.barrier && j.barrier !== "なし") barriers[j.barrier] = (barriers[j.barrier] || 0) + 1;
     }
   }
   document.getElementById("counts").innerHTML =
     Object.entries(byClass).map(([k, v]) => `<div class="count">${k} <b>${v}</b></div>`).join("");
+  document.getElementById("humanNote").textContent =
+    `明示のうち、人が直した・確かめた分は${humanMeiji}件、自動のまま記録した分は${(byClass["明示"] || 0) - humanMeiji}件です。`;
   const rows = obj => Object.entries(obj).sort((a, b) => b[1] - a[1])
     .map(([k, v]) => `<tr><td>${k}</td><td>${v}件</td></tr>`).join("") || "<tr><td>まだありません</td></tr>";
   document.getElementById("themes").innerHTML = rows(themes);
@@ -205,16 +257,17 @@ document.getElementById("queue").addEventListener("click", e => {
   const post = e.target.closest(".post");
   const h = post.dataset.h;
   const s = sel[h];
-  if (btn.dataset.act === "cls") { s.class = btn.dataset.v; render(); }
+  if (btn.dataset.act === "cls") { s.class = btn.dataset.v; s.touched = true; render(); }
   if (btn.dataset.act === "save") {
     if (!s.class) { alert("分類を選んでください"); return; }
     const d = load();
     const item = d.queue.find(p => p.h === h);
     if (!item) return;
     d.queue = d.queue.filter(p => p.h !== h);
-    d.judged.push({ h, date: item.date, kw: item.kw, class: s.class,
+    d.judged.push({ h, date: item.date, src: item.src, kw: item.kw, class: s.class,
       theme: s.class === "明示" || s.class === "候補" ? s.theme : "",
-      barrier: s.class === "明示" ? s.barrier : "" });
+      barrier: s.class === "明示" ? s.barrier : "",
+      speaker: item.auto.speaker, by: s.touched ? "human" : "auto" });
     delete sel[h];
     save(d);
     render();
@@ -224,8 +277,8 @@ document.getElementById("queue").addEventListener("change", e => {
   const post = e.target.closest(".post");
   if (!post) return;
   const s = sel[post.dataset.h];
-  if (e.target.dataset.act === "theme") s.theme = e.target.value;
-  if (e.target.dataset.act === "barrier") s.barrier = e.target.value;
+  if (e.target.dataset.act === "theme") { s.theme = e.target.value; s.touched = true; }
+  if (e.target.dataset.act === "barrier") { s.barrier = e.target.value; s.touched = true; }
 });
 document.getElementById("hlToggle").addEventListener("change", render);
 
@@ -240,15 +293,24 @@ async function run() {
     for (const kw of keywords) {
       const posts = await fetchBluesky(kw, since);
       for (const p of posts) { p.kw = kw; fetched.push(p); }
-      status.textContent = `取得中… ${kw} まで終わり（累計${fetched.length}件）`;
+      status.textContent = `取得中… Bluesky「${kw}」まで（累計${fetched.length}件）`;
+    }
+    for (const host of MASTODON_HOSTS) {
+      for (const kw of keywords) {
+        try {
+          const posts = await fetchMastodon(host, kw);
+          for (const p of posts) { p.kw = kw; fetched.push(p); }
+        } catch (e) { /* そのサーバーは飛ばす */ }
+      }
+      status.textContent = `取得中… Mastodon ${host} まで（累計${fetched.length}件）`;
     }
     const d = load();
     const known = new Set([...d.queue.map(p => p.h), ...d.judged.map(j => j.h)]);
     let added = 0;
     for (const p of fetched) {
-      const h = await sha256(p.uri);
+      const h = await sha256(p.id);
       if (!known.has(h)) {
-        d.queue.push({ h, date: (p.createdAt || "").slice(0, 10), kw: p.kw, text: p.text });
+        d.queue.push({ h, date: (p.createdAt || "").slice(0, 10), src: p.src, kw: p.kw, text: p.text, auto: autoClassify(p.text) });
         known.add(h);
         added++;
       }
