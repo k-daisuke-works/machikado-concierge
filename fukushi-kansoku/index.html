@@ -60,6 +60,15 @@
       <label style="display:inline; font-size:13px;"><input type="checkbox" id="hlToggle" checked> 色付けする</label>
     </p>
     <h2>読む投稿（未記録 <span id="queueCount">0</span> 件）</h2>
+    <div style="margin:8px 0; line-height:2;">
+      <select id="fSort"><option value="date-desc">並び：新しい順</option><option value="date-asc">並び：古い順</option><option value="class">並び：明示→候補→保留→対象外</option></select>
+      <select id="fSrc"><option value="">取得先：全部</option><option>Bluesky</option><option>Mastodon</option></select>
+      <select id="fClass"><option value="">自動分類：全部</option><option>明示</option><option>候補</option><option>保留</option><option>対象外</option></select>
+      <select id="fTheme"><option value="">テーマ：全部</option></select>
+      <select id="fKw"><option value="">検索語：全部</option></select>
+      <input type="text" id="fText" placeholder="本文で探す" style="width:150px; display:inline-block;">
+      <span id="fCount" style="font-size:12px; color:#777;"></span>
+    </div>
     <div id="queue"></div>
   </section>
 
@@ -213,8 +222,28 @@ function render() {
   const d = load();
   document.getElementById("queueCount").textContent = d.queue.length;
   const useHl = document.getElementById("hlToggle").checked;
+  const fTheme = document.getElementById("fTheme");
+  const curTheme = fTheme.value;
+  fTheme.innerHTML = '<option value="">テーマ：全部</option>' + Object.keys(THEMES).map(t => `<option ${t === curTheme ? "selected" : ""}>${t}</option>`).join("");
+  const fKw = document.getElementById("fKw");
+  const curKw = fKw.value;
+  const kws = [...new Set(d.queue.map(p => p.kw))];
+  fKw.innerHTML = '<option value="">検索語：全部</option>' + kws.map(k => `<option ${k === curKw ? "selected" : ""}>${k}</option>`).join("");
+  let view = d.queue.slice();
+  const fv = id => document.getElementById(id).value;
+  if (fv("fSrc")) view = view.filter(p => p.src === fv("fSrc"));
+  if (fv("fClass")) view = view.filter(p => p.auto.class === fv("fClass"));
+  if (curTheme) view = view.filter(p => p.auto.theme === curTheme);
+  if (curKw) view = view.filter(p => p.kw === curKw);
+  const ft = fv("fText").trim();
+  if (ft) view = view.filter(p => p.text.includes(ft));
+  const order = { "明示": 0, "候補": 1, "保留": 2, "対象外": 3 };
+  if (fv("fSort") === "date-asc") view.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  else if (fv("fSort") === "class") view.sort((a, b) => order[a.auto.class] - order[b.auto.class] || (b.date || "").localeCompare(a.date || ""));
+  else view.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  document.getElementById("fCount").textContent = `表示 ${view.length} 件／全 ${d.queue.length} 件`;
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  document.getElementById("queue").innerHTML = d.queue.map(p => {
+  document.getElementById("queue").innerHTML = view.map(p => {
     const s = sel[p.h] || (sel[p.h] = { class: p.auto.class, theme: p.auto.theme, barrier: p.auto.barrier, touched: false });
     return `<div class="post" data-h="${p.h}">
       <div class="text">${useHl ? highlight(p.text) : esc(p.text)}</div>
@@ -227,7 +256,7 @@ function render() {
         <button data-act="save" class="sub">記録する</button>
       </div>
     </div>`;
-  }).join("") || "<p class='note'>未記録の投稿はありません。「投稿を集める」を押してください。</p>";
+  }).join("") || "<p class='note'>表示する投稿がありません。条件を変えるか、「投稿を集める」を押してください。</p>";
   const byClass = { "明示": 0, "候補": 0, "保留": 0, "対象外": 0 };
   const themes = {}, barriers = {};
   let humanMeiji = 0;
@@ -281,6 +310,8 @@ document.getElementById("queue").addEventListener("change", e => {
   if (e.target.dataset.act === "barrier") { s.barrier = e.target.value; s.touched = true; }
 });
 document.getElementById("hlToggle").addEventListener("change", render);
+for (const id of ["fSort", "fSrc", "fClass", "fTheme", "fKw"]) document.getElementById(id).addEventListener("change", render);
+document.getElementById("fText").addEventListener("input", render);
 
 async function run() {
   const status = document.getElementById("status");
