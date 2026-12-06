@@ -134,6 +134,12 @@ label.flabel{display:block;font-size:var(--text-body);font-weight:600;margin:0 0
 .consent-policy{margin:var(--space-4) 0}
 .consent-policy summary{cursor:pointer;font-weight:600;padding:8px 0}
 .consent-policy ul{line-height:1.7;padding-left:1.2em;margin:var(--space-2) 0}
+.consent-points{margin-top:var(--space-3)}
+.consent-points h3{margin:var(--space-3) 0 2px;font-size:var(--text-body)}
+.consent-note{margin:0 0 var(--space-3);font-weight:600}
+.policy-body h3{margin:var(--space-4) 0 var(--space-2);font-size:var(--text-body)}
+.policy-body p{margin:0 0 var(--space-2);line-height:1.7}
+.policy-body ul{line-height:1.7;padding-left:1.2em;margin:var(--space-2) 0}
 .legend{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4);font-size:var(--text-caption)}
 .legend .lg{display:inline-flex;align-items:center;gap:6px}
 .legend .sw{display:inline-block;padding:1px 8px;border-radius:4px;font-weight:600}
@@ -402,6 +408,37 @@ input[type="text"]:focus,input[type="date"]:focus,select:focus,textarea:focus{bo
             <li>データはこの端末の中（ブラウザの保存領域）にだけ保存され、外部へ送信されません。</li>
             <li>お問い合わせ・投稿の削除のご依頼：muse-generative-aiko@muse.ai</li>
           </ul>
+          <details class="consent-policy">
+            <summary>利用上の注意・データの取り扱い（ポリシー）</summary>
+            <div class="policy-body">
+              <h3>1. この道具の目的</h3>
+              <p>福祉課題観測は、公開投稿から福祉・介護に関する困りごとの候補を探し、課題の調査や支援方法の検討、サービス開発に役立てるための試作版の道具です。</p>
+              <h3>2. 投稿の取得</h3>
+              <p>BlueskyとMastodonの公開投稿を対象とします。非公開の投稿や閲覧者が限定された投稿は取得対象としません。投稿の取得時には各SNSのサービスと通信し、検索語や取得条件などを送信します。通信に関する情報は各サービスの方針に従って取り扱われます。</p>
+              <h3>3. データの保存</h3>
+              <p>取得した未確認の投稿は、利用している端末のブラウザ内に保存します。仕分けで外した投稿も未確認の投稿として保存します。この道具が取得した投稿を運営者や外部AIへ自動送信することはありません。確認済みの記録には投稿の原文・投稿者名・投稿リンクを残しません。書き出しや集計にもこれらの情報を含めない設計としています。</p>
+              <h3>4. 投稿者の権利と禁止事項</h3>
+              <p>公開されている投稿にも投稿者のプライバシーや著作権などの権利があります。以下の目的での利用は禁止します。</p>
+              <ul>
+                <li>投稿者や投稿に登場する個人の特定・追跡</li>
+                <li>個人情報の収集</li>
+                <li>嫌がらせや誹謗中傷</li>
+                <li>投稿原文の無断転載・再公開</li>
+                <li>個人に対する差別的な判断や不利益を与えるための利用</li>
+              </ul>
+              <p>取得した情報は投稿者や関係者の権利に配慮して取り扱ってください。</p>
+              <h3>5. 調査結果の取り扱い</h3>
+              <p>取得できる投稿は検索条件や取得先、取得上限などによって異なります。自動仕分けには誤判定や取りこぼしが生じることがあります。確認済みの集計は利用者が確認した投稿に基づくものであり、投稿内容の事実性を保証するものではありません。投稿件数は困っている人の数を示すものではなく、集計結果は社会全体の傾向を代表するものでもありません。個別の支援や重要な意思決定に利用する場合は、別途必要な情報を確認してください。</p>
+              <h3>6. 外部AIの利用</h3>
+              <p>調査メモには調査条件や取得状況、集計結果などを使用します。投稿の原文・投稿者名・投稿リンクなどを含めない設計としています。この道具から外部AIへ調査メモを自動送信することはありません。外部AIで利用する際は、調査メモに個人情報などが含まれていないことを確認してください。外部AIへ入力した情報には、そのサービスの利用規約やデータの取り扱い方針が適用されます。</p>
+              <h3>7. データの削除</h3>
+              <p>保存した投稿や調査記録は「データの管理」から削除できます。元のSNS上で投稿が削除・変更された場合でも、取得済みのデータに自動で反映されないことがあります。データは利用者の端末内に保存されるため、運営者が各利用者の端末内のデータを遠隔で削除することはできません。</p>
+              <h3>8. お問い合わせ</h3>
+              <p>投稿の取り扱いやプライバシーに関するお問い合わせは、運営：生成愛子プロジェクト（メール：muse-generative-aiko@muse.ai）までお願いします。投稿の取り扱いに関するご相談については、対応可能な範囲を確認します。</p>
+              <h3>9. 同意とポリシーの変更</h3>
+              <p>本ポリシーへの同意は利用しているブラウザ内に記録されます。ブラウザの保存データを削除した場合などは、再度同意が必要になることがあります。データの取り扱いなどに重要な変更がある場合は、改めて同意を求めます。本ポリシーは「この道具について」からいつでも確認できます。</p>
+            </div>
+          </details>
         </div>
       </details>
       <div class="card">
@@ -411,7 +448,7 @@ input[type="text"]:focus,input[type="date"]:focus,select:focus,textarea:focus{bo
           <input type="text" id="kwInput" placeholder="検索語を追加（読点・カンマ区切りでも追加できます）" aria-label="検索語を追加">
           <button class="btn-sub" id="kwAddBtn" type="button">追加する</button>
         </div>
-        <p class="note" style="margin-top:var(--space-3)">Mastodonは3つのサーバー（mstdn.jp／fedibird.com／pawoo.net）のハッシュタグ投稿から集めます。検索語は10語まで。</p>
+        <p class="note" style="margin-top:var(--space-3)">Mastodonは3つのサーバー（mstdn.jp／fedibird.com／pawoo.net）のハッシュタグ投稿から集めます。検索語は10語まで。個人名や連絡先は入力しないでください。</p>
         <h2 style="margin-top:var(--space-5)">調べる期間</h2>
         <div class="period-presets" id="periodPresets" role="group" aria-label="調べる期間">
           <button type="button" data-days="7">過去7日</button>
@@ -547,22 +584,56 @@ input[type="text"]:focus,input[type="date"]:focus,select:focus,textarea:focus{bo
   </div>
 </div>
 <div class="consent-overlay" id="consentOverlay" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-  <div class="consent-card">
+  <div class="consent-card" id="consentMain">
     <h2 id="consentTitle">はじめる前に</h2>
-    <p>この道具は、BlueskyとMastodonの公開投稿を集めて、福祉・介護の困りごとを探すためのものです。集めた投稿はこの端末の中にだけ保存され、原文や投稿者名が外部に出ることはありません。</p>
+    <p>この道具は、BlueskyとMastodonの公開投稿から福祉・介護の困りごとを探すためのものです。</p>
+    <div class="consent-points">
+      <h3>データは端末内に保存</h3>
+      <p>取得した投稿を運営者や外部AIへ自動送信することはありません。</p>
+      <h3>投稿者のプライバシーを尊重</h3>
+      <p>個人の特定や投稿の無断転載を目的とした利用は禁止します。</p>
+      <h3>調査結果は参考情報</h3>
+      <p>自動仕分けには誤りがあり、集計結果は社会全体の傾向を示すものではありません。</p>
+    </div>
     <details class="consent-policy">
-      <summary>ポリシーを読む</summary>
-      <ul>
-        <li>集めるのは公開投稿だけです。非公開（鍵）の投稿は集めません。</li>
-        <li>投稿はこの端末の中（ブラウザの保存領域）にだけ保存され、外部へ送信されません。</li>
-        <li>確認済みの記録・書き出し・集計には、投稿の原文・投稿者名・リンクを残しません。外に出るのは件数と分類だけです。</li>
-        <li>投稿を転載・再公開することはしません。</li>
-        <li>投稿件数は、困っている人の数を示すものではありません。</li>
-        <li>保存した投稿は「データの管理」からいつでも消せます。</li>
-        <li>お問い合わせ・投稿の削除のご依頼：muse-generative-aiko@muse.ai</li>
-      </ul>
+      <summary>利用上の注意・データの取り扱い</summary>
+      <div class="policy-body">
+        <h3>1. この道具の目的</h3>
+        <p>福祉課題観測は、公開投稿から福祉・介護に関する困りごとの候補を探し、課題の調査や支援方法の検討、サービス開発に役立てるための試作版の道具です。</p>
+        <h3>2. 投稿の取得</h3>
+        <p>BlueskyとMastodonの公開投稿を対象とします。非公開の投稿や閲覧者が限定された投稿は取得対象としません。投稿の取得時には各SNSのサービスと通信し、検索語や取得条件などを送信します。通信に関する情報は各サービスの方針に従って取り扱われます。</p>
+        <h3>3. データの保存</h3>
+        <p>取得した未確認の投稿は、利用している端末のブラウザ内に保存します。仕分けで外した投稿も未確認の投稿として保存します。この道具が取得した投稿を運営者や外部AIへ自動送信することはありません。確認済みの記録には投稿の原文・投稿者名・投稿リンクを残しません。書き出しや集計にもこれらの情報を含めない設計としています。</p>
+        <h3>4. 投稿者の権利と禁止事項</h3>
+        <p>公開されている投稿にも投稿者のプライバシーや著作権などの権利があります。以下の目的での利用は禁止します。</p>
+        <ul>
+          <li>投稿者や投稿に登場する個人の特定・追跡</li>
+          <li>個人情報の収集</li>
+          <li>嫌がらせや誹謗中傷</li>
+          <li>投稿原文の無断転載・再公開</li>
+          <li>個人に対する差別的な判断や不利益を与えるための利用</li>
+        </ul>
+        <p>取得した情報は投稿者や関係者の権利に配慮して取り扱ってください。</p>
+        <h3>5. 調査結果の取り扱い</h3>
+        <p>取得できる投稿は検索条件や取得先、取得上限などによって異なります。自動仕分けには誤判定や取りこぼしが生じることがあります。確認済みの集計は利用者が確認した投稿に基づくものであり、投稿内容の事実性を保証するものではありません。投稿件数は困っている人の数を示すものではなく、集計結果は社会全体の傾向を代表するものでもありません。個別の支援や重要な意思決定に利用する場合は、別途必要な情報を確認してください。</p>
+        <h3>6. 外部AIの利用</h3>
+        <p>調査メモには調査条件や取得状況、集計結果などを使用します。投稿の原文・投稿者名・投稿リンクなどを含めない設計としています。この道具から外部AIへ調査メモを自動送信することはありません。外部AIで利用する際は、調査メモに個人情報などが含まれていないことを確認してください。外部AIへ入力した情報には、そのサービスの利用規約やデータの取り扱い方針が適用されます。</p>
+        <h3>7. データの削除</h3>
+        <p>保存した投稿や調査記録は「データの管理」から削除できます。元のSNS上で投稿が削除・変更された場合でも、取得済みのデータに自動で反映されないことがあります。データは利用者の端末内に保存されるため、運営者が各利用者の端末内のデータを遠隔で削除することはできません。</p>
+        <h3>8. お問い合わせ</h3>
+        <p>投稿の取り扱いやプライバシーに関するお問い合わせは、運営：生成愛子プロジェクト（メール：muse-generative-aiko@muse.ai）までお願いします。投稿の取り扱いに関するご相談については、対応可能な範囲を確認します。</p>
+        <h3>9. 同意とポリシーの変更</h3>
+        <p>本ポリシーへの同意は利用しているブラウザ内に記録されます。ブラウザの保存データを削除した場合などは、再度同意が必要になることがあります。データの取り扱いなどに重要な変更がある場合は、改めて同意を求めます。本ポリシーは「この道具について」からいつでも確認できます。</p>
+      </div>
     </details>
+    <p class="consent-note">内容を確認し、同意のうえでご利用ください。</p>
     <button class="btn btn-block" id="consentAgree" type="button">同意してはじめる</button>
+    <button class="btn-sub" id="consentDecline" type="button" style="margin-top:var(--space-2);width:100%">同意せずに終了する</button>
+  </div>
+  <div class="consent-card" id="consentExit" style="display:none">
+    <h2>同意がないため使えません</h2>
+    <p>この道具は、ポリシーに同意いただいた方だけが使えます。このページを閉じてください。</p>
+    <button class="btn-sub" id="consentBack" type="button" style="margin-top:var(--space-4);width:100%">ポリシーに戻る</button>
   </div>
 </div>
 <script>
@@ -972,7 +1043,7 @@ async function fetchMastodonPage(host, tag, maxId, ctx) {
   const url = `https://${host}/api/v1/timelines/tag/${encodeURIComponent(tag)}?limit=40` + (maxId ? `&max_id=${encodeURIComponent(maxId)}` : "");
   const data = await fetchJson(url, ctx);
   const tmp = document.createElement("div");
-  return (data || []).map(p => {
+  return (data || []).filter(p => !p.visibility || p.visibility === "public").map(p => {
     tmp.innerHTML = p.content || "";
     return { id: `mastodon:${host}:${p.id}`, rawId: String(p.id), src: "Mastodon", text: (tmp.textContent || "").trim(), createdAt: p.created_at || "" };
   }).filter(p => p.text);
@@ -1757,17 +1828,33 @@ $("purgeQueueBtn").addEventListener("click", () => {
 })();
 </script>
 <script>
-/* 初回のみ同意画面を出す（同意は端末の中にだけ記録する） */
+/* 初回とポリシーの重要な変更時に同意画面を出す（同意は端末の中にだけ記録する） */
 (function () {
   var KEY = "fukushi-kansoku-consent";
+  var POLICY_VERSION = 2;
   var ov = document.getElementById("consentOverlay");
   if (!ov) return;
   var done = false;
-  try { done = localStorage.getItem(KEY) === "1"; } catch (e) { /* ignore */ }
-  if (!done) ov.classList.add("show");
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var rec = JSON.parse(raw); done = !!rec && rec.v === POLICY_VERSION; }
+  } catch (e) { /* ignore */ }
+  if (!done) {
+    ov.classList.add("show");
+    var ag = document.getElementById("consentAgree");
+    if (ag) ag.focus();
+  }
   document.getElementById("consentAgree").addEventListener("click", function () {
-    try { localStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ v: POLICY_VERSION, at: new Date().toISOString() })); } catch (e) { /* ignore */ }
     ov.classList.remove("show");
+  });
+  document.getElementById("consentDecline").addEventListener("click", function () {
+    document.getElementById("consentMain").style.display = "none";
+    document.getElementById("consentExit").style.display = "block";
+  });
+  document.getElementById("consentBack").addEventListener("click", function () {
+    document.getElementById("consentExit").style.display = "none";
+    document.getElementById("consentMain").style.display = "block";
   });
 })();
 </script>
