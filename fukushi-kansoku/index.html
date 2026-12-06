@@ -5,111 +5,444 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>福祉課題観測（試作）</title>
 <style>
-  body { font-family: sans-serif; margin: 0; background: #f7f5f0; color: #222; }
-  main { max-width: 760px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 20px; margin: 8px 0; }
-  h2 { font-size: 16px; margin: 18px 0 8px; }
-  p.note { font-size: 13px; color: #555; line-height: 1.6; }
-  section { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
-  label { display: block; font-size: 13px; margin: 8px 0 4px; }
-  input[type="text"] { width: 100%; box-sizing: border-box; padding: 8px; font-size: 14px; border: 1px solid #bbb; border-radius: 6px; }
-  button { background: #2f6f4e; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
-  button.sub { background: #eee; color: #333; font-size: 13px; padding: 7px 12px; }
-  button:disabled { opacity: .5; }
-  #status { font-size: 13px; margin-top: 10px; white-space: pre-wrap; }
-  .caution { background: #fff8e1; border: 1px solid #e0c96a; border-radius: 6px; padding: 8px 10px; font-size: 13px; line-height: 1.6; }
-  .hl-barrier { background: #ffec8b; }
-  .hl-wish { background: #bcd8ff; }
-  .hl-absent { background: #e3c8ff; }
-  .legend span { padding: 1px 6px; border-radius: 4px; font-size: 12px; margin-right: 6px; }
-  .post { border-bottom: 1px solid #eee; padding: 10px 0; }
-  .post .text { font-size: 14px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
-  .post .meta { font-size: 12px; color: #777; margin-top: 4px; }
-  .auto { font-size: 12px; color: #555; background: #f4f1ea; border-radius: 4px; padding: 4px 8px; margin-top: 6px; }
-  .tag { display: inline-block; background: #eeeeee; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-right: 6px; color: #444; }
-  .state { display: inline-block; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-right: 6px; }
-  .st-confirmed { background: #e8f0e9; color: #2f6f4e; }
-  .st-revised { background: #fdeeda; color: #8a5a00; }
-  .cls { margin-top: 8px; }
-  .cls button { background: #fff; color: #333; border: 1px solid #999; font-size: 13px; padding: 6px 10px; margin-right: 4px; }
-  .cls button.sel { background: #2f6f4e; color: #fff; border-color: #2f6f4e; }
-  select { font-size: 13px; padding: 5px; margin: 4px 4px 4px 0; }
-  .counts { display: flex; gap: 8px; flex-wrap: wrap; }
-  .count { background: #f0ede6; border-radius: 6px; padding: 8px 12px; font-size: 14px; }
-  .count b { font-size: 18px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  td, th { border-bottom: 1px solid #eee; padding: 6px 4px; text-align: left; }
-  .judged-row { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; line-height: 1.7; }
+:root{
+  --color-bg:#f7f8fa; --color-surface:#ffffff; --color-surface-alt:#f1f3f6;
+  --color-border:#dde1e6; --color-border-strong:#767f8b;
+  --color-text-primary:#1c2127; --color-text-secondary:#565d68; --color-text-tertiary:#626b78;
+  --color-primary:#2a4d8f; --color-primary-hover:#1f3d73; --color-primary-active:#162c56;
+  --color-primary-subtle:#e8edf8; --color-primary-border:#aebde0;
+  --color-success:#1f7a4d; --color-success-subtle:#e5f3ec;
+  --color-warning:#8f640e; --color-warning-subtle:#fbf1de;
+  --color-danger:#b3331f; --color-danger-subtle:#fbe8e4;
+  --hl-barrier-bg:#fcebe1; --hl-barrier-line:#c75d2c; --hl-barrier-text:#b5521f;
+  --hl-wish-bg:#efe8f7; --hl-wish-line:#6b4ba0;
+  --hl-absent-bg:#eceef1; --hl-absent-line:#5a6472;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Code","Courier New",monospace;
+  --text-h1:22px; --text-h2:17px; --text-body-lg:16px; --text-body:14px; --text-caption:13px; --text-micro:13px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-7:32px; --space-8:40px;
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(28,33,39,.06); --shadow-md:0 4px 12px rgba(28,33,39,.10); --shadow-lg:0 12px 32px rgba(28,33,39,.16);
+  --shadow-focus:0 0 0 3px var(--color-primary-subtle);
+  --content-max:1200px; --sidebar-w:220px; --tabbar-h:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-sans);font-size:var(--text-body);line-height:1.6}
+button{font-family:inherit}
+:focus{outline:none}
+:focus-visible{box-shadow:var(--shadow-focus);border-radius:var(--radius-sm)}
+svg.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== header ===== */
+.app-header{position:sticky;top:0;z-index:30;background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+.app-header-in{max-width:var(--content-max);margin:0 auto;padding:10px var(--space-4);display:flex;align-items:center;gap:var(--space-3)}
+.app-title{font-size:18px;font-weight:700;margin:0;letter-spacing:.02em}
+.badge-proto{font-size:var(--text-micro);font-weight:600;color:var(--color-primary);background:var(--color-primary-subtle);border:1px solid var(--color-primary-border);padding:2px 10px;border-radius:var(--radius-pill)}
+.app-header .spacer{flex:1}
+.link-btn{background:none;border:none;color:var(--color-primary);font-size:var(--text-body);cursor:pointer;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== load warning banner ===== */
+.load-banner{display:none;background:var(--color-danger-subtle);border-bottom:2px solid var(--color-danger);color:var(--color-text-primary)}
+.load-banner.show{display:block}
+.load-banner-in{max-width:var(--content-max);margin:0 auto;padding:var(--space-3) var(--space-4);display:flex;gap:var(--space-3);align-items:flex-start}
+.load-banner svg{color:var(--color-danger);margin-top:2px}
+.load-banner p{margin:0;font-size:var(--text-body)}
+.load-banner .acts{margin-top:var(--space-2);display:flex;gap:var(--space-2);flex-wrap:wrap}
+
+/* ===== shell layout ===== */
+.shell{max-width:var(--content-max);margin:0 auto;display:block}
+.sidebar{display:none}
+.main{padding:var(--space-4);padding-bottom:calc(var(--tabbar-h) + var(--space-6))}
+.view{display:none}
+.view.active{display:block}
+.view h1{font-size:var(--text-h1);font-weight:700;line-height:1.35;margin:var(--space-2) 0 var(--space-3)}
+.view .lead{color:var(--color-text-secondary);margin:0 0 var(--space-4);max-width:760px}
+@media (min-width:768px){
+  .shell{display:flex;align-items:flex-start}
+  .sidebar{display:block;width:var(--sidebar-w);flex:none;position:sticky;top:57px;padding:var(--space-5) var(--space-3)}
+  .main{flex:1;min-width:0;padding:var(--space-5) var(--space-6) var(--space-8)}
+  .tabbar{display:none}
+}
+.side-nav{display:flex;flex-direction:column;gap:var(--space-1)}
+.side-nav button{display:flex;align-items:center;gap:var(--space-3);background:none;border:none;border-left:4px solid transparent;padding:10px var(--space-3);font-size:var(--text-body);font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-radius:0 var(--radius-md) var(--radius-md) 0;text-align:left;min-height:44px}
+.side-nav button .cnt{margin-left:auto;font-size:var(--text-micro);font-weight:600;background:var(--color-surface-alt);color:var(--color-text-secondary);border-radius:var(--radius-pill);padding:1px 8px}
+.side-nav button[aria-current="page"]{background:var(--color-primary-subtle);color:var(--color-primary);border-left-color:var(--color-primary)}
+.side-nav button[aria-current="page"] .cnt{background:var(--color-surface);color:var(--color-primary)}
+
+/* ===== tab bar (mobile) ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;height:var(--tabbar-h);background:var(--color-surface);border-top:1px solid var(--color-border);display:flex;z-index:30}
+.tabbar button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;position:relative}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button[aria-current="page"]{color:var(--color-primary)}
+.tabbar button .cnt{position:absolute;top:4px;right:calc(50% - 22px);font-size:11px;font-weight:700;background:var(--color-primary);color:#fff;border-radius:var(--radius-pill);padding:0 6px;line-height:1.5}
+.tabbar button .cnt.zero{display:none}
+
+/* ===== cards & buttons ===== */
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-5);margin:0 0 var(--space-4)}
+.card h2{font-size:var(--text-h2);font-weight:600;margin:0 0 var(--space-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);background:var(--color-primary);color:#fff;border:none;border-radius:var(--radius-md);padding:10px 20px;font-size:var(--text-body);font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--color-primary-hover)}
+.btn:active{background:var(--color-primary-active)}
+.btn:disabled{background:var(--color-text-tertiary);opacity:.6;cursor:not-allowed}
+.btn-sub{background:var(--color-surface);color:var(--color-primary);border:1px solid var(--color-primary-border);border-radius:var(--radius-md);padding:9px 19px;font-size:var(--text-body);font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2)}
+.btn-sub:hover{background:var(--color-primary-subtle)}
+.btn-danger{background:var(--color-surface);color:var(--color-danger);border:1px solid var(--color-danger);border-radius:var(--radius-md);padding:9px 19px;font-size:var(--text-body);font-weight:600;cursor:pointer;min-height:44px}
+.btn-block{width:100%}
+@media (min-width:768px){.btn-block{width:auto}}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{font-size:var(--text-caption);color:var(--color-text-secondary);line-height:1.6}
+details.about{margin:0 0 var(--space-4);max-width:760px}
+details.about summary{color:var(--color-primary);cursor:pointer;font-size:var(--text-body);padding:6px 0}
+details.about .about-body{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);font-size:var(--text-body);color:var(--color-text-primary)}
+details.about .about-body li{margin:4px 0}
+
+/* ===== keyword chips ===== */
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0 var(--space-3)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--color-primary-subtle);color:var(--color-primary);border:1px solid var(--color-primary-border);border-radius:var(--radius-pill);padding:5px 6px 5px 12px;font-size:var(--text-body);font-weight:600}
+.chip button{background:none;border:none;color:var(--color-primary);cursor:pointer;font-size:15px;line-height:1;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.kw-add{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.kw-add input{flex:1;min-width:180px}
+input[type="text"],select{font-family:inherit;font-size:var(--text-body);color:var(--color-text-primary);background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:var(--radius-md);padding:10px 14px;min-height:44px}
+input[type="text"]:focus,select:focus{border-color:var(--color-primary);box-shadow:var(--shadow-focus)}
+label.flabel{display:block;font-size:var(--text-body);font-weight:600;margin:0 0 var(--space-1)}
+.status-line{font-size:var(--text-body);margin-top:var(--space-3);white-space:pre-wrap}
+.src-cards{display:grid;grid-template-columns:1fr;gap:var(--space-3);margin-top:var(--space-3)}
+@media (min-width:768px){.src-cards{grid-template-columns:1fr 1fr}}
+.src-card{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);background:var(--color-surface-alt)}
+.src-card .nm{font-weight:600;font-size:var(--text-body)}
+.src-card .rs{font-size:var(--text-caption);color:var(--color-text-secondary);margin-top:2px}
+.src-card .ok{color:var(--color-success);font-weight:600}
+.src-card .ng{color:var(--color-danger);font-weight:600}
 </style>
 </head>
 <body>
-<main>
-  <h1>福祉課題観測（試作）</h1>
-  <p class="note">BlueskyとMastodonの公開投稿から、福祉・介護の困りごとを集める道具です。集めた投稿には自動で分類の目安が付き、読んだ人が確かめて記録します。記録として残るのは分類と確認の結果だけで、投稿の原文・投稿者名・リンクは保存しません（未確認の投稿だけ、読むためにこの端末の中に置かれます）。投稿件数は、困っている人の数を示すものではありません。</p>
+<style>
+/* ===== review view ===== */
+.review-head{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-3)}
+.review-head .unc{font-size:var(--text-h2);font-weight:700}
+.review-head .unc b{font-family:var(--font-mono);font-size:24px}
+.applied-chips{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
+.applied-chips .ac{font-size:var(--text-caption);background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-pill);padding:3px 10px;color:var(--color-text-secondary)}
+.caution{background:var(--color-warning-subtle);border:1px solid #e3cf9e;border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--text-body);line-height:1.6;margin-bottom:var(--space-4)}
+.legend{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4);font-size:var(--text-caption)}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{display:inline-block;padding:1px 8px;border-radius:4px;font-weight:600}
+.sw-barrier{background:var(--hl-barrier-bg);color:var(--hl-barrier-text);border-bottom:2px solid var(--hl-barrier-line)}
+.sw-wish{background:var(--hl-wish-bg);color:var(--hl-wish-line);border-bottom:2px solid var(--hl-wish-line)}
+.sw-absent{background:var(--hl-absent-bg);color:var(--hl-absent-line);text-decoration:underline wavy var(--hl-absent-line) 2px;text-underline-offset:3px}
+.hl-toggle{display:inline-flex;align-items:center;gap:var(--space-2);cursor:pointer;padding:8px 4px;min-height:44px;font-size:var(--text-body)}
+.hl-toggle input{width:20px;height:20px;accent-color:var(--color-primary);flex:none}
+.kbd-hint{font-size:var(--text-caption);color:var(--color-text-secondary);margin-bottom:var(--space-3);display:none}
+@media (min-width:768px){.kbd-hint{display:block}}
+.kbd-hint kbd{font-family:var(--font-mono);background:var(--color-surface-alt);border:1px solid var(--color-border-strong);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
 
-  <section>
-    <label>検索語（読点かカンマで区切る）</label>
-    <input type="text" id="keywords" value="介護,家族介護,訪問介護,ケアマネ,認知症,生活支援">
-    <p class="note">Blueskyは過去30日の投稿を検索します。Mastodonはハッシュタグの付いた投稿を3つのサーバーから集めます。</p>
-    <button id="runBtn">投稿を集める</button>
-    <div id="status"></div>
-    <div id="srcStatus" style="font-size:12px; color:#555; margin-top:6px;"></div>
-  </section>
+/* filter panel / bottom sheet */
+.filter-panel{display:none;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-4);margin-bottom:var(--space-4)}
+.filter-panel.open{display:block}
+.filter-grid{display:grid;grid-template-columns:1fr;gap:var(--space-3)}
+@media (min-width:768px){.filter-grid{grid-template-columns:1fr 1fr 1fr}}
+.filter-grid select,.filter-grid input{width:100%}
+.filter-acts{display:flex;gap:var(--space-2);margin-top:var(--space-4);flex-wrap:wrap}
+@media (max-width:767px){
+  .filter-panel{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:var(--shadow-lg);max-height:62vh;overflow:auto;margin:0;padding:var(--space-5) var(--space-4)}
+  .sheet-overlay{display:none;position:fixed;inset:0;background:rgba(28,33,39,.5);z-index:39}
+  .sheet-overlay.show{display:block}
+}
 
-  <section>
-    <div class="caution">自動分類と色は目安です。実測では、手作業の分類と全体で約4割しか一致せず、「明示」の取りこぼしも多いことが分かっています。大事な判断は本文を読んでください。</div>
-    <p class="legend" style="margin-top:10px;">
-      <span class="hl-barrier">障壁・制約</span>
-      <span class="hl-wish">希望・依頼</span>
-      <span class="hl-absent">不在・中断</span>
-      <label style="display:inline; font-size:13px;"><input type="checkbox" id="hlToggle" checked> 色付けする</label>
-    </p>
-    <p style="font-size:14px;">未確認 <b id="unconfirmedCount">0</b> 件</p>
-    <div style="margin:8px 0; line-height:2;">
-      <select id="fState"><option value="unconfirmed">状態：未確認</option><option value="confirmed">状態：確認済み</option><option value="revised">状態：修正済み</option><option value="all">状態：すべて</option></select>
-      <select id="fSort"><option value="date-desc">並び：新しい順</option><option value="date-asc">並び：古い順</option><option value="class">並び：明示→候補→保留→対象外</option></select>
-      <select id="fSrc"><option value="">取得先：全部</option><option>Bluesky</option><option>Mastodon</option></select>
-      <select id="fClass"><option value="">分類：全部</option><option>明示</option><option>候補</option><option>保留</option><option>対象外</option></select>
-      <select id="fTheme"><option value="">テーマ：全部</option></select>
-      <select id="fKw"><option value="">検索語：全部</option></select>
-      <input type="text" id="fText" placeholder="本文で探す（未確認のみ）" style="width:170px; display:inline-block;">
-      <span id="fCount" style="font-size:12px; color:#777;"></span>
+/* post cards */
+.post-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-5);margin-bottom:var(--space-4)}
+.post-card:focus-within{border-color:var(--color-primary-border);box-shadow:var(--shadow-md)}
+.post-grid{display:flex;flex-direction:column;gap:var(--space-4)}
+@media (min-width:1024px){
+  .post-grid{display:grid;grid-template-columns:65fr 35fr;gap:var(--space-5);align-items:start}
+}
+.post-text{font-size:var(--text-body-lg);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.post-text .hl-barrier{background:var(--hl-barrier-bg);border-bottom:2px solid var(--hl-barrier-line);border-radius:2px}
+.post-text .hl-wish{background:var(--hl-wish-bg);border-bottom:2px solid var(--hl-wish-line);border-radius:2px}
+.post-text .hl-absent{background:var(--hl-absent-bg);text-decoration:underline wavy #44505f 2px;text-underline-offset:3px;border-radius:2px}
+.post-meta{font-size:var(--text-caption);color:var(--color-text-secondary);margin-top:var(--space-3);display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center}
+.src-badge{background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:1px 8px;font-weight:600;color:var(--color-text-secondary)}
+.auto-box{background:var(--color-surface-alt);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-3)}
+.auto-box .auto-label{font-size:var(--text-micro);font-weight:600;color:var(--color-text-tertiary);margin-bottom:var(--space-2)}
+.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-3);font-size:var(--text-caption)}
+.auto-grid .k{color:var(--color-text-secondary)}
+.auto-grid .v{font-weight:600}
+.cls-group{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-3)}
+.cls-group button{background:var(--color-surface);color:var(--color-text-primary);border:1px solid var(--color-border-strong);border-radius:var(--radius-md);padding:9px 14px;font-size:var(--text-body);font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.cls-group button .ck{display:none;width:15px;height:15px}
+.cls-group button.sel{background:var(--color-primary-subtle);color:var(--color-primary);border-color:var(--color-primary)}
+.cls-group button.sel .ck{display:inline-block}
+.post-ctrl select{width:100%;margin-bottom:var(--space-3)}
+.post-ctrl .save-btn{width:100%}
+.save-fail-note{display:none;margin-top:var(--space-3);font-size:var(--text-caption);color:var(--color-danger);font-weight:600}
+.save-fail-note.show{display:block}
+.judged-row{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-2);font-size:var(--text-body);line-height:1.7}
+.judged-row .meta{font-size:var(--text-caption);color:var(--color-text-secondary)}
+.state-chip{display:inline-block;border-radius:var(--radius-pill);font-size:var(--text-micro);font-weight:600;padding:2px 10px;margin-right:var(--space-2)}
+.st-confirmed{background:var(--color-success-subtle);color:var(--color-success)}
+.st-revised{background:var(--color-warning-subtle);color:var(--color-warning)}
+.empty-box{text-align:center;padding:var(--space-8) var(--space-4);color:var(--color-text-secondary)}
+.empty-box svg{width:48px;height:48px;color:var(--color-text-tertiary);margin-bottom:var(--space-3)}
+.empty-box .t{font-size:var(--text-h2);font-weight:600;color:var(--color-text-primary);margin-bottom:var(--space-2)}
+.empty-box p{margin:0 0 var(--space-4);font-size:var(--text-body)}
+
+/* ===== analysis ===== */
+.ana-notes{background:var(--color-primary-subtle);border:1px solid var(--color-primary-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--text-body);margin-bottom:var(--space-4)}
+.ana-notes b{display:block;margin-bottom:2px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-bottom:var(--space-4)}
+@media (min-width:1024px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1280px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-4)}
+.stat-card.hero{grid-column:1/-1;background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.stat-card .value{font-family:var(--font-mono);font-weight:700;font-size:28px;line-height:1.2}
+.stat-card.hero .value{font-size:34px}
+.stat-card .label{font-size:var(--text-caption);color:var(--color-text-secondary);margin-top:var(--space-1)}
+.stat-card.hero .label{color:#dbe4f5}
+.stat-card .context{font-size:var(--text-micro);color:var(--color-text-tertiary);margin-top:var(--space-2)}
+.stat-card.hero .context{color:#dbe4f5}
+.bar-row{display:flex;align-items:center;gap:var(--space-3);margin:var(--space-2) 0;font-size:var(--text-body)}
+.bar-row .bl{flex:none;width:9.5em;font-size:var(--text-caption);text-align:right;word-break:break-all}
+.bar-track{flex:1;height:10px;background:var(--color-surface-alt);border-radius:var(--radius-sm);overflow:hidden}
+.bar-fill{height:100%;background:var(--color-primary);border-radius:var(--radius-sm)}
+.bar-value{font-family:var(--font-mono);font-weight:600;min-width:4.5em;text-align:right;font-size:var(--text-body)}
+table.data{width:100%;border-collapse:collapse;font-size:var(--text-body)}
+table.data th,table.data td{border-bottom:1px solid var(--color-border);padding:8px 6px;text-align:left}
+table.data th{font-size:var(--text-caption);color:var(--color-text-secondary);font-weight:600}
+table.data td.num{font-family:var(--font-mono);text-align:right}
+table.data th.num{text-align:right}
+
+/* ===== manage ===== */
+.danger-zone{margin-top:var(--space-8);border:1px solid var(--color-danger);border-radius:var(--radius-md);padding:var(--space-5);background:var(--color-surface)}
+.danger-zone h2{color:var(--color-danger)}
+.io-row{display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:flex-start;margin-bottom:var(--space-2)}
+.io-row .desc{flex:1;min-width:220px;font-size:var(--text-caption);color:var(--color-text-secondary)}
+
+/* ===== toast & dialog ===== */
+.toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--space-6);z-index:60;display:flex;flex-direction:column;gap:var(--space-2);align-items:center;width:max-content;max-width:calc(100vw - var(--space-5))}
+@media (max-width:767px){.toast-wrap{bottom:calc(var(--tabbar-h) + var(--space-3))}}
+.toast{background:var(--color-text-primary);color:#fff;padding:var(--space-3) var(--space-5);border-radius:var(--radius-md);box-shadow:var(--shadow-md);font-size:var(--text-body);display:flex;gap:var(--space-3);align-items:center;max-width:100%}
+.toast.success{background:var(--color-success)}
+.toast.error{background:var(--color-danger)}
+.toast button{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:var(--radius-sm);padding:6px 12px;font-size:var(--text-caption);font-weight:600;cursor:pointer;min-height:36px;white-space:nowrap}
+.dialog-overlay{display:none;position:fixed;inset:0;background:rgba(28,33,39,.5);z-index:50;align-items:center;justify-content:center;padding:var(--space-4)}
+.dialog-overlay.show{display:flex}
+.dialog{background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-6);max-width:480px;width:100%}
+.dialog h2{font-size:var(--text-h2);margin:0 0 var(--space-3)}
+.dialog p{font-size:var(--text-body);line-height:1.7}
+.dialog .acts{display:flex;gap:var(--space-2);justify-content:flex-end;margin-top:var(--space-5);flex-wrap:wrap}
+@media (max-width:767px){
+  .dialog-overlay{align-items:flex-end;padding:0}
+  .dialog{border-radius:var(--radius-lg) var(--radius-lg) 0 0;max-width:none}
+}
+/* ===== 工程⑧ 投稿確認のコンパクト化（R03/R04） ===== */
+.auto-box{padding:var(--space-2) var(--space-3);margin-bottom:var(--space-2)}
+.auto-box .auto-label{margin-bottom:var(--space-1)}
+.cls-group{margin-bottom:var(--space-2)}
+.cls-group button{padding:8px 12px}
+.post-ctrl select{margin-bottom:0}
+.post-ctrl .flabel{margin-bottom:2px}
+.sel-pair{display:flex;flex-direction:column;gap:var(--space-2);margin-bottom:var(--space-2)}
+@media (min-width:1440px){
+  .sel-pair{display:grid;grid-template-columns:1.15fr 1fr;gap:var(--space-2)}
+}
+.post-ctrl select[data-act="reason"]{margin-bottom:var(--space-2)}
+@media (max-width:767px){
+  .main{padding-top:var(--space-3)}
+  .caution{padding:var(--space-2) var(--space-3);margin-bottom:var(--space-3)}
+  .legend{gap:var(--space-2);margin-bottom:var(--space-3)}
+  .legend .sw{padding:1px 6px}
+  .review-head{margin-bottom:var(--space-2)}
+  .applied-chips{margin-bottom:var(--space-2)}
+  .hl-toggle{min-height:40px;padding:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  .spinner{animation:none}
+  *{transition:none !important}
+}
+@media (min-width:768px){
+  .tabbar{display:none}
+  .main{padding-bottom:var(--space-8)}
+}
+</style>
+<header class="app-header">
+  <div class="app-header-in">
+    <p class="app-title">福祉課題観測</p>
+    <span class="badge-proto">試作版</span>
+    <span class="spacer"></span>
+    <button class="link-btn" id="aboutLink" type="button">この道具について</button>
+  </div>
+</header>
+
+<div class="load-banner" id="loadBanner" role="alert">
+  <div class="load-banner-in">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 v4"/><path d="M12 17.5 v.5"/></svg>
+    <div>
+      <p id="loadBannerText">保存済みデータを読み込めませんでした。記録の上書きを防ぐため、保存を停止しています。</p>
+      <div class="acts">
+        <button class="btn-sub" id="bannerRetry" type="button">読み込み直す</button>
+        <button class="btn-sub" id="bannerManage" type="button">データ管理で復旧方法を確認する</button>
+      </div>
     </div>
-    <div id="queue"></div>
-  </section>
+  </div>
+</div>
 
-  <section>
-    <h2>集計（人が確認した分）</h2>
-    <div class="counts" id="counts"></div>
-    <p class="note" id="splitNote"></p>
-    <h2>テーマ別（明示のみ）</h2>
-    <table id="themes"></table>
-    <h2>障壁の種類別（明示のみ）</h2>
-    <table id="barriers"></table>
-    <h2>取得先別（記録した分）</h2>
-    <table id="sources"></table>
-  </section>
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="side-nav" aria-label="主要領域">
+      <button type="button" data-view="collect" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>収集</button>
+      <button type="button" data-view="review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12 a8 8 0 1 1 -3.2 -6.4"/><path d="M8.5 12.5 l2.5 2.5 l4.5 -5"/></svg>投稿確認<span class="cnt" data-cnt="queue">0</span></button>
+      <button type="button" data-view="analysis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 V10"/><path d="M10 20 V4"/><path d="M16 20 v-8"/><path d="M22 20 H2"/></svg>分析<span class="cnt" data-cnt="judged">0</span></button>
+      <button type="button" data-view="manage"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 a2 2 0 0 1 2 -2 h4 l2 2 h8 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2 -2 Z"/></svg>データ管理</button>
+    </nav>
+  </aside>
 
-  <section>
-    <h2>調査の記録</h2>
-    <div id="runLog" style="font-size:13px; line-height:1.7;"></div>
-  </section>
+  <main class="main">
+    <!-- ===== 収集 ===== -->
+    <section class="view active" id="view-collect" aria-label="収集">
+      <h1>収集</h1>
+      <p class="lead">BlueskyとMastodonの公開投稿から、福祉・介護の困りごとを集めます。集めた投稿は「投稿確認」で1件ずつ読んで記録します。</p>
+      <details class="about" id="aboutBox">
+        <summary>この道具について詳しく</summary>
+        <div class="about-body">
+          <ul>
+            <li>対象は公開投稿だけです。</li>
+            <li>集めた投稿には自動で分類の目安が付きますが、最終的な分類は読んだ人が確かめて決めます。</li>
+            <li>記録として残るのは分類と確認の結果だけで、投稿の原文・投稿者名・リンクは保存しません（未確認の投稿だけ、読むためにこの端末の中に置かれます）。</li>
+            <li>投稿件数は、困っている人の数を示すものではありません。</li>
+            <li>データはこの端末の中（ブラウザの保存領域）にだけ保存され、外部へ送信されません。</li>
+          </ul>
+        </div>
+      </details>
+      <div class="card">
+        <h2>検索語</h2>
+        <div class="chips" id="kwChips"></div>
+        <div class="kw-add">
+          <input type="text" id="kwInput" placeholder="検索語を追加（読点・カンマ区切りでも追加できます）" aria-label="検索語を追加">
+          <button class="btn-sub" id="kwAddBtn" type="button">追加する</button>
+        </div>
+        <p class="note" style="margin-top:var(--space-3)">Blueskyは過去30日の投稿を検索します。Mastodonはハッシュタグの付いた投稿を3つのサーバー（mstdn.jp／fedibird.com／pawoo.net）から集めます。</p>
+        <div style="margin-top:var(--space-4)">
+          <button class="btn btn-block" id="runBtn" type="button">投稿を集める</button>
+        </div>
+        <div class="status-line" id="runStatus" aria-live="polite"></div>
+        <div class="src-cards" id="srcCards"></div>
+      </div>
+    </section>
 
-  <section>
-    <button class="sub" id="exportBtn">記録をJSONでダウンロード</button>
-    <button class="sub" id="csvBtn">集計をCSVでダウンロード</button>
-    <label style="display:inline-block; margin-left:8px; font-size:13px;">JSONから復元 <input type="file" id="importFile" accept=".json"></label>
-    <button class="sub" id="clearBtn">データを消す</button>
-    <p class="note">データ形式 schema-v1.0／分類辞書 dict-v1.0。書き出したJSONに、投稿の原文・投稿者名・リンク・照合用の符号は含まれません。</p>
-  </section>
-</main>
+    <!-- ===== 投稿確認 ===== -->
+    <section class="view" id="view-review" aria-label="投稿確認">
+      <h1>投稿確認</h1>
+      <div class="review-head">
+        <span class="unc">未確認 <b id="unconfirmedCount">0</b> 件</span>
+        <span class="note" id="shownCount"></span>
+        <span class="spacer" style="flex:1"></span>
+        <button class="btn-sub" id="filterBtn" type="button">絞り込み</button>
+      </div>
+      <div class="applied-chips" id="appliedChips"></div>
+      <div class="sheet-overlay" id="sheetOverlay"></div>
+      <div class="filter-panel" id="filterPanel" role="group" aria-label="絞り込み条件">
+        <div class="filter-grid">
+          <div><label class="flabel" for="fState">状態</label><select id="fState"><option value="unconfirmed">未確認</option><option value="confirmed">確認済み</option><option value="revised">修正済み</option><option value="all">すべて</option></select></div>
+          <div><label class="flabel" for="fSort">並び順</label><select id="fSort"><option value="date-desc">新しい順</option><option value="date-asc">古い順</option><option value="class">明示→候補→保留→対象外</option></select></div>
+          <div><label class="flabel" for="fSrc">取得先</label><select id="fSrc"><option value="">全部</option><option>Bluesky</option><option>Mastodon</option></select></div>
+          <div><label class="flabel" for="fClass">分類</label><select id="fClass"><option value="">全部</option><option>明示</option><option>候補</option><option>保留</option><option>対象外</option></select></div>
+          <div><label class="flabel" for="fTheme">テーマ</label><select id="fTheme"><option value="">全部</option></select></div>
+          <div><label class="flabel" for="fKw">検索語</label><select id="fKw"><option value="">全部</option></select></div>
+          <div><label class="flabel" for="fText">本文で探す（未確認のみ）</label><input type="text" id="fText" placeholder="本文で探す"></div>
+        </div>
+        <div class="filter-acts">
+          <button class="btn-sub" id="filterClear" type="button">条件を解除する</button>
+          <button class="btn" id="filterClose" type="button">閉じる</button>
+        </div>
+      </div>
+      <div class="caution">自動分類と色は目安です。実測では、手作業の分類と全体で約4割しか一致せず、「明示」の取りこぼしも多いことが分かっています。大事な判断は本文を読んでください。</div>
+      <div class="legend" aria-label="本文ハイライトの凡例">
+        <span class="lg"><span class="sw sw-barrier">障壁・制約</span></span>
+        <span class="lg"><span class="sw sw-wish">希望・依頼</span></span>
+        <span class="lg"><span class="sw sw-absent">不在・中断</span></span>
+        <label class="hl-toggle"><input type="checkbox" id="hlToggle" checked>色付けする</label>
+      </div>
+      <p class="kbd-hint">キーボード操作：カード内の操作にフォーカスがあるとき、<kbd>1</kbd> 明示 ／ <kbd>2</kbd> 候補 ／ <kbd>3</kbd> 保留 ／ <kbd>4</kbd> 対象外 を選べます（記録はボタンから）。</p>
+      <div id="queueList"></div>
+    </section>
+
+    <!-- ===== 分析 ===== -->
+    <section class="view" id="view-analysis" aria-label="分析">
+      <h1>分析</h1>
+      <div id="analysisBody"></div>
+    </section>
+
+    <!-- ===== データ管理 ===== -->
+    <section class="view" id="view-manage" aria-label="データ管理">
+      <h1>データ管理</h1>
+      <div class="card">
+        <h2>調査の記録</h2>
+        <div id="runLog"></div>
+      </div>
+      <div class="card">
+        <h2>書き出し</h2>
+        <div class="io-row">
+          <button class="btn-sub" id="exportBtn" type="button">記録をJSONでダウンロード</button>
+          <p class="desc">確認済みの記録と調査の履歴をJSON形式で書き出します。バックアップや、別の端末への移行に使います。書き出したJSONに、投稿の原文・投稿者名・リンク・照合用の符号は含まれません。</p>
+        </div>
+        <div class="io-row">
+          <button class="btn-sub" id="csvBtn" type="button">集計をCSVでダウンロード</button>
+          <p class="desc">確認済みの集計結果をCSV形式で書き出します。列は区分・項目・件数の3列です。表計算ソフトなどで集計結果を利用するときに使います。</p>
+        </div>
+        <p class="note">データ形式 schema-v1.0／分類辞書 dict-v1.0</p>
+      </div>
+      <div class="card">
+        <h2>読み込み（復元）</h2>
+        <div class="io-row">
+          <label class="btn-sub" for="importFile" style="cursor:pointer">JSONから復元</label>
+          <input type="file" id="importFile" accept=".json" style="position:absolute;left:-9999px" aria-label="JSONから復元">
+          <p class="desc">書き出したJSONを読み込みます。今の端末のデータは、読み込んだ内容に置き換わります（未確認の投稿も消えます）。JSONに入っているのは確認済みの記録と調査の履歴だけです。読み込みに失敗しても、今のデータは変わりません。</p>
+        </div>
+        <div class="status-line" id="importStatus" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>保存方式について</h2>
+        <p class="note" style="font-size:var(--text-body);color:var(--color-text-primary)">データはこの端末のブラウザの保存領域（localStorage）にだけ保存され、外部のサーバーへは送信されません。ブラウザのデータを消すと記録も消えるため、大事な記録はJSONで書き出して保管してください。</p>
+      </div>
+      <div class="danger-zone">
+        <h2>データを消す</h2>
+        <p class="note" style="font-size:var(--text-body)">この端末に保存された、未確認の投稿・確認済みの記録・調査の履歴をすべて消します。消したデータは元に戻せません。</p>
+        <button class="btn-danger" id="clearBtn" type="button">データを全部消す</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="主要領域">
+  <button type="button" data-view="collect" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>収集</button>
+  <button type="button" data-view="review"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12 a8 8 0 1 1 -3.2 -6.4"/><path d="M8.5 12.5 l2.5 2.5 l4.5 -5"/></svg>投稿確認<span class="cnt zero" data-cnt="queue">0</span></button>
+  <button type="button" data-view="analysis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 V10"/><path d="M10 20 V4"/><path d="M16 20 v-8"/><path d="M22 20 H2"/></svg>分析<span class="cnt zero" data-cnt="judged">0</span></button>
+  <button type="button" data-view="manage"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 a2 2 0 0 1 2 -2 h4 l2 2 h8 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2 -2 Z"/></svg>データ管理</button>
+</nav>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogBody">
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogBody"></p>
+    <div class="acts">
+      <button class="btn-sub" id="dialogCancel" type="button">キャンセル</button>
+      <button class="btn-danger" id="dialogOk" type="button">実行する</button>
+    </div>
+  </div>
+</div>
 <script>
+"use strict";
 const LS_KEY = "fukushi-kansoku-v4";
 const LS_OLD = "fukushi-kansoku-v3";
 const SCHEMA_VER = "schema-v1.0";
 const DICT_VER = "dict-v1.0";
 const MASTODON_HOSTS = ["mstdn.jp", "fedibird.com", "pawoo.net"];
 const REASONS = ["障壁の見落とし", "希望・依頼の誤読", "発言主体の誤読", "分類項目の誤り", "文脈の誤読", "その他"];
+const DEFAULT_KEYWORDS = ["介護","家族介護","訪問介護","ケアマネ","認知症","生活支援"];
 
 const RELEVANCE = ["介護","ケアマネ","認知症","ヘルパー","訪問介護","訪問看護","デイサービス","ショートステイ","特養","老健","グループホーム","要介護","介護保険","ケアプラン","地域包括","福祉","介助","誤嚥","介護休業","介護離職","老々介護","ヤングケアラー","8050","成年後見","デイ","施設","障害福祉","生活支援","見守り","通院付き添い","車椅子","カスハラ","バリアフリー"];
 const TROUBLE = ["困っ","困り","悩み","悩ん","不安","つらい","辛い","しんどい","大変","疲れ","疲弊","限界","助けて","相談したい","どうすれば","どうしたら","わからない","分からない","知りたい","教えて","孤独","寂しい","眠れない","終わりが見えない","抱え","負担","ストレス","倒れ","潰れ","苦しい","きつい","泣き"];
@@ -180,13 +513,37 @@ function autoClassify(text) {
 
 function emptyData() { return { schema: SCHEMA_VER, dict: DICT_VER, queue: [], judged: [], hashes: {}, runs: [] }; }
 
-function load() {
+/* ===== 状態管理（05-final-spec 4.2 / 4.5） ===== */
+let D = emptyData();
+let loadState = "first"; /* ok | first | migrated | failed | migrate-failed */
+let saveBlocked = false;
+let isFetching = false;
+const failedSaveHashes = new Set();
+const sel = {};
+let keywords = DEFAULT_KEYWORDS.slice();
+let currentView = "collect";
+
+function loadData() {
+  let raw = null, oldRaw = null;
   try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw) return JSON.parse(raw);
-    const old = localStorage.getItem(LS_OLD);
-    if (old) {
-      const o = JSON.parse(old);
+    raw = localStorage.getItem(LS_KEY);
+    if (!raw) oldRaw = localStorage.getItem(LS_OLD);
+  } catch (e) {
+    return { data: emptyData(), state: "failed" };
+  }
+  if (raw) {
+    try {
+      const d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.queue) || !Array.isArray(d.judged)) throw new Error("bad shape");
+      d.hashes = d.hashes || {}; d.runs = d.runs || [];
+      return { data: d, state: "ok" };
+    } catch (e) {
+      return { data: emptyData(), state: "failed" };
+    }
+  }
+  if (oldRaw) {
+    try {
+      const o = JSON.parse(oldRaw);
       const d = emptyData();
       const today = new Date().toISOString().slice(0, 10);
       d.queue = o.queue || [];
@@ -198,14 +555,123 @@ function load() {
       for (const p of d.queue) d.hashes[p.h] = today;
       for (const j of (o.judged || [])) if (j.h) d.hashes[j.h] = today;
       d.runs = o.runs || [];
-      localStorage.setItem(LS_KEY, JSON.stringify(d));
-      return d;
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(d));
+      } catch (e) {
+        return { data: emptyData(), state: "migrate-failed" };
+      }
+      return { data: d, state: "migrated" };
+    } catch (e) {
+      return { data: emptyData(), state: "migrate-failed" };
     }
-  } catch (e) { /* fall through */ }
-  return emptyData();
+  }
+  return { data: emptyData(), state: "first" };
 }
-function save(d) { localStorage.setItem(LS_KEY, JSON.stringify(d)); }
 
+function saveData() {
+  if (saveBlocked) return false;
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(D));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/* ===== トースト（05-final-spec 4.5） ===== */
+function toast(msg, kind, opts) {
+  opts = opts || {};
+  const wrap = $("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast" + (kind ? " " + kind : "");
+  el.setAttribute("role", kind === "error" ? "alert" : "status");
+  const span = document.createElement("span");
+  span.textContent = msg;
+  el.appendChild(span);
+  if (opts.manage) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "データ管理を開く";
+    b.addEventListener("click", () => { switchView("manage"); el.remove(); });
+    el.appendChild(b);
+  }
+  if (opts.persistent) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "閉じる";
+    b.addEventListener("click", () => el.remove());
+    el.appendChild(b);
+  }
+  wrap.appendChild(el);
+  if (!opts.persistent) setTimeout(() => el.remove(), 4500);
+  return el;
+}
+function saveFailToast() {
+  toast("記録を保存できませんでした。端末内の保存容量が不足している可能性があります。", "error", { persistent: true, manage: true });
+}
+
+/* ===== ダイアログ ===== */
+let dialogCb = null, lastFocus = null;
+function showDialog(title, body, okLabel, onOk) {
+  $("dialogTitle").textContent = title;
+  $("dialogBody").textContent = body;
+  $("dialogOk").textContent = okLabel;
+  dialogCb = onOk;
+  lastFocus = document.activeElement;
+  $("dialogOverlay").classList.add("show");
+  $("dialogCancel").focus();
+}
+function hideDialog() {
+  $("dialogOverlay").classList.remove("show");
+  dialogCb = null;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("dialogCancel").addEventListener("click", hideDialog);
+$("dialogOk").addEventListener("click", () => { const cb = dialogCb; hideDialog(); if (cb) cb(); });
+$("dialogOverlay").addEventListener("click", e => { if (e.target === $("dialogOverlay")) hideDialog(); });
+
+/* ===== 画面切替 ===== */
+function switchView(name) {
+  currentView = name;
+  for (const v of ["collect", "review", "analysis", "manage"]) {
+    $("view-" + v).classList.toggle("active", v === name);
+  }
+  document.querySelectorAll("[data-view]").forEach(b => {
+    if (b.dataset.view === name) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  closeFilters();
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+$("aboutLink").addEventListener("click", () => { switchView("collect"); const d = $("aboutBox"); d.open = true; d.scrollIntoView({ block: "start" }); });
+$("bannerRetry").addEventListener("click", () => location.reload());
+$("bannerManage").addEventListener("click", () => switchView("manage"));
+
+/* ===== 検索語チップ ===== */
+function renderChips() {
+  $("kwChips").innerHTML = keywords.map((k, i) =>
+    `<span class="chip">${esc(k)}<button type="button" data-kw-del="${i}" aria-label="${esc(k)}を削除">×</button></span>`).join("")
+    || '<span class="note">検索語がありません。追加してください。</span>';
+}
+$("kwChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-kw-del]");
+  if (!b) return;
+  keywords.splice(Number(b.dataset.kwDel), 1);
+  renderChips();
+});
+function addKeywordsFromInput() {
+  const parts = $("kwInput").value.split(/[,、]/).map(s => s.trim()).filter(Boolean);
+  for (const p of parts) if (!keywords.includes(p)) keywords.push(p);
+  $("kwInput").value = "";
+  renderChips();
+}
+$("kwAddBtn").addEventListener("click", addKeywordsFromInput);
+$("kwInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addKeywordsFromInput(); } });
+</script>
+<script>
+"use strict";
 async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -221,14 +687,14 @@ function highlight(text) {
     }
   }
   spans.sort((a, b) => a.s - b.s || (a.e - a.s) - (b.e - b.s));
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const e2 = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   let out = "", pos = 0;
   for (const sp of spans) {
     if (sp.s < pos) continue;
-    out += esc(text.slice(pos, sp.s)) + `<span class="hl-${sp.cat}">` + esc(text.slice(sp.s, sp.e)) + "</span>";
+    out += e2(text.slice(pos, sp.s)) + `<span class="hl-${sp.cat}">` + e2(text.slice(sp.s, sp.e)) + "</span>";
     pos = sp.e;
   }
-  return out + esc(text.slice(pos));
+  return out + e2(text.slice(pos));
 }
 
 async function fetchBluesky(keyword, sinceISO) {
@@ -256,37 +722,59 @@ async function fetchMastodon(host, tag) {
   }).filter(p => p.text);
 }
 
-const sel = {};
+/* ===== 絞り込み ===== */
+function openFilters() { $("filterPanel").classList.add("open"); $("sheetOverlay").classList.add("show"); }
+function closeFilters() { $("filterPanel").classList.remove("open"); $("sheetOverlay").classList.remove("show"); }
+$("filterBtn").addEventListener("click", () => { $("filterPanel").classList.contains("open") ? closeFilters() : openFilters(); });
+$("filterClose").addEventListener("click", closeFilters);
+$("sheetOverlay").addEventListener("click", closeFilters);
+$("filterClear").addEventListener("click", () => {
+  $("fState").value = "unconfirmed"; $("fSort").value = "date-desc"; $("fSrc").value = "";
+  $("fClass").value = ""; $("fTheme").value = ""; $("fKw").value = ""; $("fText").value = "";
+  render();
+});
 
+function appliedFilters() {
+  const out = [];
+  const map = [["fState", "状態"], ["fSort", "並び"], ["fSrc", "取得先"], ["fClass", "分類"], ["fTheme", "テーマ"], ["fKw", "検索語"]];
+  for (const [id, label] of map) {
+    const el = $(id);
+    const v = el.value;
+    const isDefault = (id === "fState" && v === "unconfirmed") || (id === "fSort" && v === "date-desc") || v === "";
+    if (!isDefault) out.push(label + "：" + el.options[el.selectedIndex].text.replace(/^[^：]*：/, ""));
+  }
+  if ($("fText").value.trim()) out.push("本文：" + $("fText").value.trim());
+  return out;
+}
+
+/* ===== 描画 ===== */
 function render() {
-  const d = load();
-  document.getElementById("unconfirmedCount").textContent = d.queue.length;
-  const fv = id => document.getElementById(id).value;
-  const fTheme = document.getElementById("fTheme");
-  const curTheme = fTheme.value;
-  fTheme.innerHTML = '<option value="">テーマ：全部</option>' + Object.keys(THEMES).map(t => `<option ${t === curTheme ? "selected" : ""}>${t}</option>`).join("");
-  const fKw = document.getElementById("fKw");
-  const curKw = fKw.value;
-  const kws = [...new Set([...d.queue.map(p => p.kw), ...d.judged.map(j => j.kw)])];
-  fKw.innerHTML = '<option value="">検索語：全部</option>' + kws.map(k => `<option ${k === curKw ? "selected" : ""}>${k}</option>`).join("");
-  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const stateFilter = fv("fState");
-  const useHl = document.getElementById("hlToggle").checked;
+  document.querySelectorAll('[data-cnt="queue"]').forEach(el => {
+    el.textContent = D.queue.length;
+    el.classList.toggle("zero", D.queue.length === 0);
+  });
+  document.querySelectorAll('[data-cnt="judged"]').forEach(el => { el.textContent = D.judged.length; });
+  $("unconfirmedCount").textContent = D.queue.length;
+  renderReview();
+  renderAnalysis();
+  renderManage();
+  $("runBtn").disabled = saveBlocked || isFetching;
+}
 
-  let queueView = d.queue.slice();
+function filteredLists() {
+  const fv = id => $(id).value;
+  let queueView = D.queue.slice();
   if (fv("fSrc")) queueView = queueView.filter(p => p.src === fv("fSrc"));
   if (fv("fClass")) queueView = queueView.filter(p => p.auto.class === fv("fClass"));
-  if (curTheme) queueView = queueView.filter(p => p.auto.theme === curTheme);
-  if (curKw) queueView = queueView.filter(p => p.kw === curKw);
+  if (fv("fTheme")) queueView = queueView.filter(p => p.auto.theme === fv("fTheme"));
+  if (fv("fKw")) queueView = queueView.filter(p => p.kw === fv("fKw"));
   const ft = fv("fText").trim();
   if (ft) queueView = queueView.filter(p => p.text.includes(ft));
-
-  let judgedView = d.judged.slice();
+  let judgedView = D.judged.slice();
   if (fv("fSrc")) judgedView = judgedView.filter(j => j.src === fv("fSrc"));
   if (fv("fClass")) judgedView = judgedView.filter(j => j.class === fv("fClass"));
-  if (curTheme) judgedView = judgedView.filter(j => j.theme === curTheme);
-  if (curKw) judgedView = judgedView.filter(j => j.kw === curKw);
-
+  if (fv("fTheme")) judgedView = judgedView.filter(j => j.theme === fv("fTheme"));
+  if (fv("fKw")) judgedView = judgedView.filter(j => j.kw === fv("fKw"));
   const order = { "明示": 0, "候補": 1, "保留": 2, "対象外": 3 };
   const sortFn = (getCls, getDate) => (a, b) => {
     if (fv("fSort") === "date-asc") return (getDate(a) || "").localeCompare(getDate(b) || "");
@@ -295,29 +783,67 @@ function render() {
   };
   queueView.sort(sortFn(p => p.auto.class, p => p.date));
   judgedView.sort(sortFn(j => j.class, j => j.date));
+  return { queueView, judgedView };
+}
 
+const EMPTY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>';
+
+function renderReview() {
+  const fTheme = $("fTheme"), curTheme = fTheme.value;
+  fTheme.innerHTML = '<option value="">全部</option>' + Object.keys(THEMES).map(t => `<option ${t === curTheme ? "selected" : ""}>${esc(t)}</option>`).join("");
+  const fKw = $("fKw"), curKw = fKw.value;
+  const kws = [...new Set([...D.queue.map(p => p.kw), ...D.judged.map(j => j.kw)])];
+  fKw.innerHTML = '<option value="">全部</option>' + kws.map(k => `<option ${k === curKw ? "selected" : ""}>${esc(k)}</option>`).join("");
+  const af = appliedFilters();
+  $("appliedChips").innerHTML = af.length
+    ? af.map(t => `<span class="ac">${esc(t)}</span>`).join("") + '<button class="link-btn" id="acClear" type="button" style="font-size:13px">解除する</button>'
+    : '<span class="note">絞り込みは指定されていません</span>';
+  const acClear = $("acClear");
+  if (acClear) acClear.addEventListener("click", () => $("filterClear").click());
+
+  const stateFilter = $("fState").value;
+  const useHl = $("hlToggle").checked;
+  const { queueView, judgedView } = filteredLists();
   const showQueue = stateFilter === "unconfirmed" || stateFilter === "all";
   const showConfirmed = stateFilter === "confirmed" || stateFilter === "all";
   const showRevised = stateFilter === "revised" || stateFilter === "all";
-  let html = "";
-  let shown = 0;
+  let html = "", shown = 0;
   if (showQueue) {
     shown += queueView.length;
     html += queueView.map(p => {
       const s = sel[p.h] || (sel[p.h] = { class: p.auto.class, theme: p.auto.theme, barrier: p.auto.barrier, reason: "" });
       const changed = s.class !== p.auto.class || s.theme !== p.auto.theme || s.barrier !== p.auto.barrier;
-      return `<div class="post" data-h="${p.h}">
-        <div class="text">${useHl ? highlight(p.text) : esc(p.text)}</div>
-        <div class="meta">${p.date}／${p.src}／検索語：${esc(p.kw)}</div>
-        <div class="auto">自動分類（目安）：${p.auto.class}／テーマ：${p.auto.theme}／障壁：${p.auto.barrier}／発言：${p.auto.speaker}</div>
-        <div class="cls">
-          ${CLASSES.map(c => `<button data-act="cls" data-v="${c}" class="${s.class === c ? "sel" : ""}">${c}</button>`).join("")}
-          <select data-act="theme">${Object.keys(THEMES).map(t => `<option ${t === s.theme ? "selected" : ""}>${t}</option>`).join("")}</select>
-          <select data-act="barrier">${BARRIER_TYPE_NAMES.map(t => `<option ${t === s.barrier ? "selected" : ""}>${t}</option>`).join("")}</select>
-          ${changed ? `<select data-act="reason"><option value="">修正理由（任意）</option>${REASONS.map(r => `<option ${r === s.reason ? "selected" : ""}>${r}</option>`).join("")}</select>` : ""}
-          <button data-act="save" class="sub">${changed ? "修正して記録する" : "このまま確認済みにする"}</button>
+      return `<article class="post-card" data-h="${p.h}">
+        <div class="post-grid">
+          <div>
+            <div class="post-text">${useHl ? highlight(p.text) : esc(p.text)}</div>
+            <div class="post-meta"><span>${esc(p.date)}</span><span class="src-badge">${esc(p.src)}</span><span>検索語：${esc(p.kw)}</span></div>
+          </div>
+          <div class="post-ctrl">
+            <div class="auto-box">
+              <div class="auto-label">自動分類の目安（人が確認します）</div>
+              <div class="auto-grid">
+                <span class="k">分類</span><span class="v">${esc(p.auto.class)}</span>
+                <span class="k">テーマ</span><span class="v">${esc(p.auto.theme)}</span>
+                <span class="k">障壁</span><span class="v">${esc(p.auto.barrier)}</span>
+                <span class="k">発言主体</span><span class="v">${esc(p.auto.speaker)}</span>
+              </div>
+            </div>
+            <div class="cls-group" role="group" aria-label="分類を選ぶ">
+              ${CLASSES.map(c => `<button type="button" data-act="cls" data-v="${c}" class="${s.class === c ? "sel" : ""}" aria-pressed="${s.class === c}"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5 l5 5 L20 6.5"/></svg>${c}</button>`).join("")}
+            </div>
+            <div class="sel-pair">
+              <div><label class="flabel" for="th-${p.h}">テーマ</label>
+              <select id="th-${p.h}" data-act="theme">${Object.keys(THEMES).map(t => `<option ${t === s.theme ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+              <div><label class="flabel" for="br-${p.h}">障壁の種類</label>
+              <select id="br-${p.h}" data-act="barrier">${BARRIER_TYPE_NAMES.map(t => `<option ${t === s.barrier ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>
+            </div>
+            ${changed ? `<label class="flabel" for="rs-${p.h}">修正理由（任意）</label><select id="rs-${p.h}" data-act="reason"><option value="">修正理由（任意）</option>${REASONS.map(r => `<option ${r === s.reason ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>` : ""}
+            <button type="button" data-act="save" class="btn save-btn" ${saveBlocked ? "disabled" : ""} aria-label="${changed ? "修正して記録する" : "確認済みとして記録する"}：${esc(p.text.slice(0, 30))}">${changed ? "修正して記録する" : "このまま確認済みにする"}</button>
+            <p class="save-fail-note ${failedSaveHashes.has(p.h) ? "show" : ""}">この投稿はまだ保存されていません。保存できる状態になってから、もう一度記録してください。</p>
+          </div>
         </div>
-      </div>`;
+      </article>`;
     }).join("");
   }
   const judgedRows = judgedView.filter(j =>
@@ -325,18 +851,37 @@ function render() {
   if (stateFilter !== "unconfirmed") {
     shown += judgedRows.length;
     html += judgedRows.map(j => `<div class="judged-row">
-      <span class="state ${j.state === "revised" ? "st-revised" : "st-confirmed"}">${j.state === "revised" ? "修正済み" : "確認済み"}</span>
-      <b>${j.class}</b>／${esc(j.theme || "-")}／障壁：${esc(j.barrier || "-")}／発言：${esc(j.speaker)}
-      <div class="meta" style="font-size:12px; color:#777;">${j.date}／${j.src}／検索語：${esc(j.kw)}${j.state === "revised" ? `／自動：${j.autoClass}→${j.class}${j.reason ? "／理由：" + esc(j.reason) : ""}` : ""}</div>
+      <span class="state-chip ${j.state === "revised" ? "st-revised" : "st-confirmed"}">${j.state === "revised" ? "修正済み" : "確認済み"}</span><b>${esc(j.class)}</b>／${esc(j.theme || "-")}／障壁：${esc(j.barrier || "-")}／発言：${esc(j.speaker)}
+      <div class="meta">${esc(j.date)}／${esc(j.src)}／検索語：${esc(j.kw)}${j.state === "revised" ? `／自動：${esc(j.autoClass)}→${esc(j.class)}${j.reason ? "／理由：" + esc(j.reason) : ""}` : ""}</div>
     </div>`).join("");
   }
-  document.getElementById("queue").innerHTML = html || "<p class='note'>表示する投稿がありません。条件を変えるか、「投稿を集める」を押してください。</p>";
-  document.getElementById("fCount").textContent = `表示 ${shown} 件`;
+  if (!html) {
+    if (D.queue.length === 0 && stateFilter === "unconfirmed" && !af.length) {
+      html = `<div class="empty-box">${EMPTY_SVG}<div class="t">まだ投稿を集めていません</div><p>「収集」から投稿を集めると、ここで1件ずつ確認できます。</p><button class="btn" type="button" id="emptyGoCollect">投稿を集める</button></div>`;
+    } else {
+      html = `<div class="empty-box">${EMPTY_SVG}<div class="t">この条件に一致する投稿はありません</div><p>条件を変えるか、解除して見てください。</p><button class="btn-sub" type="button" id="emptyClear">絞り込みを解除する</button></div>`;
+    }
+  }
+  $("queueList").innerHTML = html;
+  $("shownCount").textContent = "表示 " + shown + " 件";
+  const eg = $("emptyGoCollect");
+  if (eg) eg.addEventListener("click", () => switchView("collect"));
+  const ec = $("emptyClear");
+  if (ec) ec.addEventListener("click", () => $("filterClear").click());
+}
 
+function renderAnalysis() {
+  const total = D.judged.length;
+  const body = $("analysisBody");
+  if (total === 0) {
+    body.innerHTML = `<div class="empty-box">${EMPTY_SVG}<div class="t">まだ確認済みの投稿がありません</div><p>投稿を確認して記録すると、ここに集計が表示されます。</p><button class="btn" type="button" id="anaGoReview">投稿確認へ</button></div>`;
+    $("anaGoReview").addEventListener("click", () => switchView("review"));
+    return;
+  }
   const byClass = { "明示": 0, "候補": 0, "保留": 0, "対象外": 0 };
   const stCount = { confirmed: 0, revised: 0 };
   const themes = {}, barriers = {}, sources = {};
-  for (const j of d.judged) {
+  for (const j of D.judged) {
     byClass[j.class] = (byClass[j.class] || 0) + 1;
     stCount[j.state] = (stCount[j.state] || 0) + 1;
     sources[j.src] = (sources[j.src] || 0) + 1;
@@ -345,36 +890,63 @@ function render() {
       if (j.barrier && j.barrier !== "なし") barriers[j.barrier] = (barriers[j.barrier] || 0) + 1;
     }
   }
-  document.getElementById("counts").innerHTML =
-    Object.entries(byClass).map(([k, v]) => `<div class="count">${k} <b>${v}</b></div>`).join("");
-  document.getElementById("splitNote").textContent =
-    `記録した${d.judged.length}件のうち、自動分類のまま確認した分が${stCount.confirmed || 0}件、人が直した分が${stCount.revised || 0}件です。`;
-  const rows = obj => Object.entries(obj).sort((a, b) => b[1] - a[1])
-    .map(([k, v]) => `<tr><td>${k}</td><td>${v}件</td></tr>`).join("") || "<tr><td>まだありません</td></tr>";
-  document.getElementById("themes").innerHTML = rows(themes);
-  document.getElementById("barriers").innerHTML = rows(barriers);
-  document.getElementById("sources").innerHTML = rows(sources);
-  document.getElementById("runLog").innerHTML = d.runs.slice(-5).reverse().map(r =>
-    `${esc(r.at)}／期間：${esc(r.period)}／検索語：${esc((r.keywords || []).join("、"))}／取得${r.fetched}件・新規${r.added}件<br><span style="color:#777;">${esc(Object.entries(r.sources || {}).map(([k, v]) => k + "：" + v).join("、"))}</span>`
-  ).join("<br>") || "まだありません";
+  const pct = (v, base) => base ? Math.round(v / base * 100) : 0;
+  const barRows = (obj, base) => {
+    const entries = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+    if (!entries.length) return '<p class="note">まだありません</p>';
+    return entries.map(([k, v]) => `<div class="bar-row"><span class="bl">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct(v, base)}%"></div></div><span class="bar-value">${v}件・${pct(v, base)}%</span></div>`).join("");
+  };
+  body.innerHTML = `
+    <div class="ana-notes"><b>人が確認した投稿の集計</b>
+    投稿件数は困っている人の数を示すものではありません。収集できた公開投稿を対象とした集計であり、社会全体の傾向を代表するものではありません。</div>
+    <div class="stat-grid">
+      <div class="stat-card hero"><div class="value">${total}</div><div class="label">確認済み件数</div><div class="context">未確認 ${D.queue.length} 件／この端末に記録された投稿のうち</div></div>
+      ${CLASSES.map(c => `<div class="stat-card"><div class="value">${byClass[c]}</div><div class="label">${c}</div></div>`).join("")}
+      <div class="stat-card"><div class="value">${stCount.confirmed || 0}</div><div class="label">自動分類のまま確認</div></div>
+      <div class="stat-card"><div class="value">${stCount.revised || 0}</div><div class="label">人が修正して記録</div></div>
+    </div>
+    <p class="note" style="margin:-8px 0 var(--space-4)">分類別と確認方法別の分母は、すべて確認済み ${total} 件です。</p>
+    <div class="card"><h2>テーマ別（明示のみ）</h2><p class="note">分母は「明示」と確認した ${byClass["明示"]} 件です。棒の長さは分母に対する割合を表します。</p>${barRows(themes, byClass["明示"])}</div>
+    <div class="card"><h2>障壁の種類別（明示のみ）</h2><p class="note">分母は「明示」と確認した ${byClass["明示"]} 件です。棒の長さは分母に対する割合を表します。障壁「なし」は数えません。</p>${barRows(barriers, byClass["明示"])}</div>
+    <div class="card"><h2>取得先別（記録した分）</h2>
+      <table class="data"><thead><tr><th>取得先</th><th class="num">件数</th></tr></thead><tbody>
+      ${Object.entries(sources).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join("") || '<tr><td>まだありません</td><td class="num">0</td></tr>'}
+      </tbody></table></div>`;
 }
 
-document.getElementById("queue").addEventListener("click", e => {
+function renderManage() {
+  $("runLog").innerHTML = D.runs.length
+    ? `<table class="data"><thead><tr><th>実行日時</th><th>検索語</th><th class="num">取得</th><th class="num">新規</th><th>取得先別</th></tr></thead><tbody>${
+        D.runs.slice(-10).reverse().map(r => `<tr><td>${esc(r.at)}</td><td>${esc((r.keywords || []).join("、"))}</td><td class="num">${r.fetched}</td><td class="num">${r.added}</td><td>${esc(Object.entries(r.sources || {}).map(([k, v]) => k + "：" + v).join("、"))}</td></tr>`).join("")
+      }</tbody></table>`
+    : '<p class="note">まだありません</p>';
+}
+</script>
+<script>
+"use strict";
+/* ===== 投稿カードの操作 ===== */
+/* Enter長押し対策（工程⑧ R01）：Enterの自動反復で発生したクリックでは記録しない。
+   記録→次カードの記録ボタンへフォーカス移動→キーを押し続けたまま反復クリック、の連鎖を防ぐ。 */
+let lastEnterWasRepeat = false;
+document.addEventListener("keydown", e => { if (e.key === "Enter") lastEnterWasRepeat = !!e.repeat; });
+document.addEventListener("keyup", e => { if (e.key === "Enter") lastEnterWasRepeat = false; });
+$("queueList").addEventListener("click", e => {
   const btn = e.target.closest("button");
   if (!btn) return;
-  const post = e.target.closest(".post");
-  if (!post) return;
-  const h = post.dataset.h;
+  if (btn.dataset.act === "save" && e.detail === 0 && lastEnterWasRepeat) return;
+  const card = e.target.closest(".post-card");
+  if (!card) return;
+  const h = card.dataset.h;
   const s = sel[h];
   if (!s) return;
-  if (btn.dataset.act === "cls") { s.class = btn.dataset.v; render(); }
+  if (btn.dataset.act === "cls") { s.class = btn.dataset.v; render(); restoreCardFocus(h); }
   if (btn.dataset.act === "save") {
-    const d = load();
-    const item = d.queue.find(p => p.h === h);
+    if (saveBlocked) return;
+    const item = D.queue.find(p => p.h === h);
     if (!item) return;
     const changed = s.class !== item.auto.class || s.theme !== item.auto.theme || s.barrier !== item.auto.barrier;
-    d.queue = d.queue.filter(p => p.h !== h);
-    d.judged.push({
+    D.queue = D.queue.filter(p => p.h !== h);
+    D.judged.push({
       date: item.date, src: item.src, kw: item.kw, class: s.class,
       theme: s.class === "明示" || s.class === "候補" ? s.theme : "",
       barrier: s.class === "明示" ? s.barrier : "",
@@ -384,31 +956,78 @@ document.getElementById("queue").addEventListener("click", e => {
       reason: changed ? (s.reason || "") : "",
       judgedAt: new Date().toLocaleString("ja-JP")
     });
-    delete sel[h];
-    save(d);
-    render();
+    if (saveData()) {
+      delete sel[h];
+      failedSaveHashes.delete(h);
+      toast(changed ? "修正して記録しました。" : "確認済みとして記録しました。", "success");
+      render();
+      /* 連続確認のため、次のカードの記録ボタンへフォーカスを移す */
+      const nextSave = document.querySelector('.post-card [data-act="save"]');
+      if (nextSave && document.activeElement === document.body) nextSave.focus({ preventScroll: true });
+    } else {
+      /* 保存失敗：確定状態に戻す（05-final-spec 4.5） */
+      D.judged.pop();
+      D.queue.push(item);
+      failedSaveHashes.add(h);
+      saveFailToast();
+      render();
+      restoreCardFocus(h);
+    }
   }
 });
-document.getElementById("queue").addEventListener("change", e => {
-  const post = e.target.closest(".post");
-  if (!post) return;
-  const s = sel[post.dataset.h];
+function restoreCardFocus(h) {
+  const card = document.querySelector(`.post-card[data-h="${h}"]`);
+  if (!card) return;
+  const selBtn = card.querySelector(".cls-group button.sel") || card.querySelector('[data-act="save"]');
+  if (selBtn) selBtn.focus({ preventScroll: true });
+}
+$("queueList").addEventListener("change", e => {
+  const card = e.target.closest(".post-card");
+  if (!card) return;
+  const s = sel[card.dataset.h];
   if (!s) return;
-  if (e.target.dataset.act === "theme") s.theme = e.target.value;
-  if (e.target.dataset.act === "barrier") s.barrier = e.target.value;
+  if (e.target.dataset.act === "theme") { s.theme = e.target.value; render(); restoreCardFocus(card.dataset.h); }
+  if (e.target.dataset.act === "barrier") { s.barrier = e.target.value; render(); restoreCardFocus(card.dataset.h); }
   if (e.target.dataset.act === "reason") s.reason = e.target.value;
-  if (e.target.dataset.act === "theme" || e.target.dataset.act === "barrier") render();
 });
-document.getElementById("hlToggle").addEventListener("change", render);
-for (const id of ["fSort", "fSrc", "fClass", "fTheme", "fKw", "fState"]) document.getElementById(id).addEventListener("change", render);
-document.getElementById("fText").addEventListener("input", render);
+$("hlToggle").addEventListener("change", render);
+for (const id of ["fSort", "fSrc", "fClass", "fTheme", "fKw", "fState"]) $(id).addEventListener("change", render);
+$("fText").addEventListener("input", render);
 
+/* ===== キーボードショートカット（05-final-spec 4.7） ===== */
+document.addEventListener("keydown", e => {
+  if (currentView !== "review" || saveBlocked || isFetching) return;
+  if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.isComposing) return;
+  if ($("dialogOverlay").classList.contains("show")) return;
+  if ($("filterPanel").classList.contains("open")) return;
+  const ae = document.activeElement;
+  if (!ae) return;
+  const tag = ae.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || ae.isContentEditable) return;
+  const card = ae.closest ? ae.closest(".post-card") : null;
+  if (!card) return;
+  const idx = ["1", "2", "3", "4"].indexOf(e.key);
+  if (idx < 0) return;
+  const s = sel[card.dataset.h];
+  if (!s) return;
+  s.class = CLASSES[idx];
+  e.preventDefault();
+  render();
+  /* 数字キーで分類を選んだら、そのカードの記録ボタンへフォーカスを移す。
+     記録の確定はフォーカス中の記録ボタンをEnterで押す標準操作でのみ行われる（05-final-spec 4.7）。 */
+  const nc = document.querySelector(`.post-card[data-h="${card.dataset.h}"]`);
+  if (nc) { const sb = nc.querySelector('[data-act="save"]'); if (sb) sb.focus({ preventScroll: true }); }
+});
+
+/* ===== 収集（05-final-spec 4.4：内部フラグ併用） ===== */
 async function run() {
-  const status = document.getElementById("status");
-  const srcStatus = document.getElementById("srcStatus");
-  const btn = document.getElementById("runBtn");
-  const keywords = document.getElementById("keywords").value.split(/[,、]/).map(s => s.trim()).filter(Boolean);
+  if (isFetching || saveBlocked) return;
+  if (!keywords.length) { $("runStatus").textContent = "検索語を追加してください。"; return; }
+  isFetching = true;
+  const status = $("runStatus");
+  const btn = $("runBtn");
   btn.disabled = true;
+  btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>取得中…';
   const srcResult = {};
   try {
     const since = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
@@ -418,51 +1037,77 @@ async function run() {
       try {
         const posts = await fetchBluesky(kw, since);
         for (const p of posts) { p.kw = kw; fetched.push(p); bskyCount++; }
-      } catch (e) { bskyErr = e.message; }
+      } catch (err) { bskyErr = err.message; }
       status.textContent = `取得中… Bluesky「${kw}」まで（累計${fetched.length}件）`;
     }
-    srcResult["Bluesky"] = bskyErr && bskyCount === 0 ? `失敗（${bskyErr}）` : `${bskyCount}件`;
+    srcResult["Bluesky"] = { count: bskyCount, error: bskyErr && bskyCount === 0 ? bskyErr : "" };
     for (const host of MASTODON_HOSTS) {
       let count = 0, err = "";
       for (const kw of keywords) {
         try {
           const posts = await fetchMastodon(host, kw);
           for (const p of posts) { p.kw = kw; fetched.push(p); count++; }
-        } catch (e) { err = e.message; }
+        } catch (e2) { err = e2.message; }
       }
-      srcResult[`Mastodon(${host})`] = err && count === 0 ? `失敗（${err}）` : `${count}件`;
+      srcResult[`Mastodon（${host}）`] = { count, error: err && count === 0 ? err : "" };
       status.textContent = `取得中… Mastodon ${host} まで（累計${fetched.length}件）`;
     }
-    srcStatus.textContent = "取得状況：" + Object.entries(srcResult).map(([k, v]) => `${k} ${v}`).join("／");
-    const d = load();
+    renderSrcCards(srcResult);
     const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
-    for (const h of Object.keys(d.hashes)) {
-      if (new Date(d.hashes[h]).getTime() < cutoff) delete d.hashes[h];
+    for (const h of Object.keys(D.hashes)) {
+      if (new Date(D.hashes[h]).getTime() < cutoff) delete D.hashes[h];
     }
-    const known = new Set(Object.keys(d.hashes));
+    const known = new Set(Object.keys(D.hashes));
     const today = new Date().toISOString().slice(0, 10);
     let added = 0;
     for (const p of fetched) {
       const h = await sha256(p.id);
       if (!known.has(h)) {
-        d.queue.push({ h, date: (p.createdAt || "").slice(0, 10), src: p.src, kw: p.kw, text: p.text, auto: autoClassify(p.text) });
-        d.hashes[h] = today;
+        D.queue.push({ h, date: (p.createdAt || "").slice(0, 10), src: p.src, kw: p.kw, text: p.text, auto: autoClassify(p.text) });
+        D.hashes[h] = today;
         known.add(h);
         added++;
       }
     }
-    d.runs.push({ at: new Date().toLocaleString("ja-JP"), period: "過去30日", keywords, sources: srcResult, fetched: fetched.length, added });
-    save(d);
-    status.textContent = `終わりました。取得${fetched.length}件、新規${added}件を一覧に入れました。`;
+    const srcText = {};
+    for (const [k, v] of Object.entries(srcResult)) srcText[k] = v.error ? `失敗（${v.error}）` : `${v.count}件`;
+    D.runs.push({ at: new Date().toLocaleString("ja-JP"), period: "過去30日", keywords: keywords.slice(), sources: srcText, fetched: fetched.length, added });
+    if (saveData()) {
+      status.textContent = `終わりました。取得${fetched.length}件、新規${added}件を一覧に入れました。「投稿確認」で確認できます。`;
+      toast(`投稿を集めました（新規${added}件）。`, "success");
+    } else {
+      status.textContent = `取得は終わりましたが、保存できませんでした。取得${fetched.length}件、新規${added}件は保存されていないため、この画面を閉じると失われます。`;
+      saveFailToast();
+    }
     render();
-  } catch (e) {
-    status.textContent = "止まりました：" + e.message;
+  } catch (err) {
+    status.textContent = "止まりました：" + err.message;
   } finally {
-    btn.disabled = false;
+    isFetching = false;
+    btn.disabled = saveBlocked;
+    btn.textContent = "投稿を集める";
   }
 }
-document.getElementById("runBtn").addEventListener("click", run);
+function renderSrcCards(srcResult) {
+  const groups = { "Bluesky": null, "Mastodon": [] };
+  for (const [k, v] of Object.entries(srcResult)) {
+    if (k === "Bluesky") groups["Bluesky"] = v; else groups["Mastodon"].push([k, v]);
+  }
+  let html = "";
+  if (groups["Bluesky"]) {
+    const v = groups["Bluesky"];
+    html += `<div class="src-card"><div class="nm">Bluesky</div><div class="rs">${v.error ? `<span class="ng">失敗</span>（${esc(v.error)}）` : `<span class="ok">成功</span>：${v.count}件`}</div></div>`;
+  }
+  if (groups["Mastodon"].length) {
+    const total = groups["Mastodon"].reduce((a, [, v]) => a + v.count, 0);
+    const fails = groups["Mastodon"].filter(([, v]) => v.error);
+    html += `<div class="src-card"><div class="nm">Mastodon（3サーバー）</div><div class="rs"><span class="ok">成功</span>：${total}件${fails.length ? `<br><span class="ng">失敗</span>：${fails.map(([k]) => esc(k)).join("、")}` : ""}</div></div>`;
+  }
+  $("srcCards").innerHTML = html;
+}
+$("runBtn").addEventListener("click", run);
 
+/* ===== 書き出し・読み込み・削除 ===== */
 function aggregateRows(d) {
   const rows = [];
   const byClass = {}, byState = {}, themes = {}, barriers = {}, sources = {};
@@ -484,57 +1129,97 @@ function aggregateRows(d) {
   for (const [k, v] of Object.entries(sources)) rows.push(["取得先別", k, v]);
   return rows;
 }
-
-document.getElementById("exportBtn").addEventListener("click", () => {
-  const d = load();
-  const out = { schema: d.schema, dict: d.dict, judged: d.judged, runs: d.runs };
-  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+function download(blob, name) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "fukushi-kansoku-records.json";
+  a.download = name;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("exportBtn").addEventListener("click", () => {
+  const out = { schema: D.schema, dict: D.dict, judged: D.judged, runs: D.runs };
+  download(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }), "fukushi-kansoku-records.json");
+  toast("記録をJSONで書き出しました。", "success");
 });
-document.getElementById("csvBtn").addEventListener("click", () => {
-  const d = load();
-  const csv = aggregateRows(d).map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "fukushi-kansoku-summary.csv";
-  a.click();
+$("csvBtn").addEventListener("click", () => {
+  const csv = aggregateRows(D).map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  download(new Blob(["\uFEFF" + csv], { type: "text/csv" }), "fukushi-kansoku-summary.csv");
+  toast("集計をCSVで書き出しました。", "success");
 });
-document.getElementById("importFile").addEventListener("change", e => {
+$("importFile").addEventListener("change", e => {
   const file = e.target.files[0];
+  e.target.value = "";
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
+    let data;
     try {
-      const data = JSON.parse(reader.result);
+      data = JSON.parse(reader.result);
       if (!Array.isArray(data.judged) || !Array.isArray(data.runs)) throw new Error("形式が違います");
-      if (!confirm("今の端末のデータを、読み込んだJSONで置き換えますか？")) return;
-      const d = emptyData();
-      d.schema = data.schema || SCHEMA_VER;
-      d.dict = data.dict || DICT_VER;
-      d.judged = data.judged;
-      d.runs = data.runs;
-      const today = new Date().toISOString().slice(0, 10);
-      save(d);
-      alert("復元しました。未確認の投稿は入っていないため、必要なら「投稿を集める」を押してください。");
-      render();
     } catch (err) {
-      alert("読み込めませんでした：" + err.message);
+      $("importStatus").textContent = "読み込めませんでした：" + err.message + "（今のデータは変わっていません）";
+      return;
     }
+    showDialog("データを置き換えますか？",
+      "今の端末のデータ（未確認の投稿・確認済みの記録・調査の履歴）は、読み込んだJSONの内容に置き換わります。JSONに入っているのは確認済みの記録と調査の履歴だけです。",
+      "置き換える", () => {
+        const nd = emptyData();
+        nd.schema = data.schema || SCHEMA_VER;
+        nd.dict = data.dict || DICT_VER;
+        nd.judged = data.judged;
+        nd.runs = data.runs;
+        const prevBlocked = saveBlocked;
+        const prevD = D;
+        D = nd;
+        saveBlocked = false;
+        if (saveData()) {
+          if (prevBlocked) { $("loadBanner").classList.remove("show"); }
+          for (const k of Object.keys(sel)) delete sel[k];
+          failedSaveHashes.clear();
+          $("importStatus").textContent = "復元しました。未確認の投稿は入っていないため、必要なら「投稿を集める」を押してください。";
+          toast("復元しました。", "success");
+          render();
+        } else {
+          D = prevD;
+          saveBlocked = prevBlocked;
+          $("importStatus").textContent = "保存できなかったため、復元を取り消しました。";
+          saveFailToast();
+          render();
+        }
+      });
   };
   reader.readAsText(file);
 });
-document.getElementById("clearBtn").addEventListener("click", () => {
-  if (confirm("この端末のデータを全部消しますか？")) {
-    localStorage.removeItem(LS_KEY);
-    localStorage.removeItem(LS_OLD);
-    render();
-  }
+$("clearBtn").addEventListener("click", () => {
+  showDialog("データを全部消しますか？",
+    "この端末に保存された、未確認の投稿・確認済みの記録・調査の履歴をすべて消します。消したデータは元に戻せません。",
+    "全部消す", () => {
+      try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_OLD); } catch (e) { /* ignore */ }
+      D = emptyData();
+      saveBlocked = false;
+      $("loadBanner").classList.remove("show");
+      for (const k of Object.keys(sel)) delete sel[k];
+      failedSaveHashes.clear();
+      toast("データを消しました。", "success");
+      render();
+    });
 });
-render();
+
+/* ===== 初期化 ===== */
+(function init() {
+  const res = loadData();
+  D = res.data;
+  loadState = res.state;
+  if (loadState === "failed" || loadState === "migrate-failed") {
+    saveBlocked = true;
+    $("loadBannerText").textContent = loadState === "failed"
+      ? "保存済みデータを読み込めませんでした。記録の上書きを防ぐため、保存を停止しています。"
+      : "以前のバージョンの記録を読み込めませんでした。元の記録を上書きせずに保存を停止しています。";
+    $("loadBanner").classList.add("show");
+  }
+  renderChips();
+  render();
+})();
 </script>
 </body>
 </html>
