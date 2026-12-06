@@ -126,6 +126,14 @@ label.flabel{display:block;font-size:var(--text-body);font-weight:600;margin:0 0
 .applied-chips{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
 .applied-chips .ac{font-size:var(--text-caption);background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:var(--radius-pill);padding:3px 10px;color:var(--color-text-secondary)}
 .caution{background:var(--color-warning-subtle);border:1px solid #e3cf9e;border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--text-body);line-height:1.6;margin-bottom:var(--space-4)}
+.consent-overlay{display:none;position:fixed;inset:0;background:rgba(43,36,32,.48);z-index:300;padding:var(--space-4);align-items:center;justify-content:center}
+.consent-overlay.show{display:flex}
+.consent-card{background:var(--color-surface);border-radius:var(--radius-lg);max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:var(--space-5);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.consent-card h2{margin:0 0 var(--space-3)}
+.consent-card p{line-height:1.7;margin:0}
+.consent-policy{margin:var(--space-4) 0}
+.consent-policy summary{cursor:pointer;font-weight:600;padding:8px 0}
+.consent-policy ul{line-height:1.7;padding-left:1.2em;margin:var(--space-2) 0}
 .legend{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4);font-size:var(--text-caption)}
 .legend .lg{display:inline-flex;align-items:center;gap:6px}
 .legend .sw{display:inline-block;padding:1px 8px;border-radius:4px;font-weight:600}
@@ -385,7 +393,8 @@ input[type="text"]:focus,input[type="date"]:focus,select:focus,textarea:focus{bo
         <summary>この道具について詳しく</summary>
         <div class="about-body">
           <ul>
-            <li>対象は公開投稿だけです。</li>
+            <li>対象は公開投稿だけです。非公開（鍵）の投稿は集めません。</li>
+            <li>集めた投稿を転載・再公開することはしません。</li>
             <li>集めた投稿は、言葉や形をもとに自動で仕分けされます。仕分けは確定した分類ではありません。最終的な分類は、読んだ人が確かめて決めます。</li>
             <li>仕分けで外した投稿も、消えずに残ります。「投稿を見る」からいつでも見直して、候補に戻せます。</li>
             <li>記録として残るのは分類と確認の結果だけで、投稿の原文・投稿者名・リンクは保存しません（未確認の投稿だけ、読むためにこの端末の中に置かれます）。</li>
@@ -535,6 +544,25 @@ input[type="text"]:focus,input[type="date"]:focus,select:focus,textarea:focus{bo
       <button class="btn-sub" id="dialogCancel" type="button">キャンセル</button>
       <button class="btn-danger" id="dialogOk" type="button">実行する</button>
     </div>
+  </div>
+</div>
+<div class="consent-overlay" id="consentOverlay" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="consent-card">
+    <h2 id="consentTitle">はじめる前に</h2>
+    <p>この道具は、BlueskyとMastodonの公開投稿を集めて、福祉・介護の困りごとを探すためのものです。集めた投稿はこの端末の中にだけ保存され、原文や投稿者名が外部に出ることはありません。</p>
+    <details class="consent-policy">
+      <summary>ポリシーを読む</summary>
+      <ul>
+        <li>集めるのは公開投稿だけです。非公開（鍵）の投稿は集めません。</li>
+        <li>投稿はこの端末の中（ブラウザの保存領域）にだけ保存され、外部へ送信されません。</li>
+        <li>確認済みの記録・書き出し・集計には、投稿の原文・投稿者名・リンクを残しません。外に出るのは件数と分類だけです。</li>
+        <li>投稿を転載・再公開することはしません。</li>
+        <li>投稿件数は、困っている人の数を示すものではありません。</li>
+        <li>保存した投稿は「データの管理」からいつでも消せます。</li>
+        <li>お問い合わせ・投稿の削除のご依頼：muse-generative-aiko@muse.ai</li>
+      </ul>
+    </details>
+    <button class="btn btn-block" id="consentAgree" type="button">同意してはじめる</button>
   </div>
 </div>
 <script>
@@ -1726,6 +1754,21 @@ $("purgeQueueBtn").addEventListener("click", () => {
   renderChips();
   renderPeriod();
   render();
+})();
+</script>
+<script>
+/* 初回のみ同意画面を出す（同意は端末の中にだけ記録する） */
+(function () {
+  var KEY = "fukushi-kansoku-consent";
+  var ov = document.getElementById("consentOverlay");
+  if (!ov) return;
+  var done = false;
+  try { done = localStorage.getItem(KEY) === "1"; } catch (e) { /* ignore */ }
+  if (!done) ov.classList.add("show");
+  document.getElementById("consentAgree").addEventListener("click", function () {
+    try { localStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
+    ov.classList.remove("show");
+  });
 })();
 </script>
 </body>
