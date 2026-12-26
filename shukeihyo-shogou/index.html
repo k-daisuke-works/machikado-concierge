@@ -17,8 +17,8 @@
   html,body{margin:0;padding:0;}
   body{background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.65;}
   .wrap{max-width:960px;margin:0 auto;padding:16px 14px 48px;}
-  .steps{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:12px;flex-wrap:wrap;}
-  .step{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;background:none;border:none;font:inherit;cursor:default;padding:2px 4px;}
+  .steps{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:12px;flex-wrap:nowrap;}
+  .step{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;background:none;border:none;font:inherit;cursor:default;padding:2px 4px;flex:none;white-space:nowrap;}
   button.step.past{cursor:pointer;color:var(--primary);}
   .step .num{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:700;background:#fff;color:var(--muted);flex:none;}
   .step.current{color:var(--ink);}
@@ -38,7 +38,7 @@
   .drop{border:2px dashed #b9c4cd;border-radius:10px;padding:26px 10px;text-align:center;color:var(--muted);cursor:pointer;background:#fbfcfd;}
   .drop.drag{border-color:var(--primary);background:#eef3f7;color:var(--primary);}
   .drop .big{font-size:16px;font-weight:700;color:var(--primary);display:block;margin-bottom:4px;}
-  .filemeta{margin-top:10px;font-size:13px;color:var(--muted);word-break:break-all;}
+  .filemeta{margin-top:10px;font-size:13px;color:var(--muted);word-break:normal;}
   .filemeta b{color:var(--ink);}
   .err{background:var(--bad-bg);color:var(--bad);border:1px solid #efc4bd;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px;}
   .warnbox{background:var(--warn-bg);color:var(--warn-ink);border:1px solid #ecd3a8;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px;}
@@ -75,6 +75,8 @@
   .defsummary ul{margin:6px 0 0;padding-left:20px;}
   .ident{background:#f7f9fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:14px;}
   .ident p{margin:0 0 4px;}
+  .fchunk{display:inline-block;max-width:100%;vertical-align:top;}
+  .fchunk .fv{overflow-wrap:anywhere;}
   .summary{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;}
   .summary .cell{flex:1 1 90px;padding:12px 10px;text-align:center;border-left:1px solid var(--line);background:#fff;}
   .summary .cell:first-child{border-left:none;}
@@ -111,11 +113,41 @@
   .hidden{display:none !important;}
   .status{color:var(--primary);font-weight:600;margin-bottom:10px;}
   #printArea{display:none;}
+  @media (max-width:840px){
+    .summary{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+    .summary .cell{border-left:none;display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px;text-align:left;}
+    .summary .cell .k{font-size:13px;}
+    .summary .cell .v{font-size:24px;}
+    .summary .cell.hero .v{font-size:28px;}
+  }
   @media (max-width:680px){
+    .steps{padding:10px 12px;gap:6px;}
+    .step{gap:6px;padding:2px 0;font-size:13px;}
+    .step .num{width:24px;height:24px;}
+    .step-sep{min-width:8px;}
     .files,.cols{grid-template-columns:1fr;}
+    .files{gap:20px;}
+    .filebox{border:none;padding:0;}
+    .drop{padding:16px 10px;}
+    .drop .big{margin-bottom:0;}
+    .drop .small{display:none;}
+    .drop.done{padding:10px;}
+    .drop.done .big{font-size:14px;margin-bottom:0;}
+    .btn{display:block;width:100%;text-align:center;}
+    .btnrow{flex-direction:column;gap:10px;}
+    .btnrow .btn{width:100%;text-align:center;}
     .pair{grid-template-columns:1fr 1fr;}
     .pair .plabel{grid-column:1 / -1;}
-    .summary .cell{flex:1 1 30%;}
+    .pair .diff{grid-column:1 / -1;}
+    .defrow .q{min-width:0;}
+    #periodText{width:100%;}
+  }
+  @media (max-width:360px){
+    .steps{padding:10px;gap:4px;}
+    .step{font-size:12px;gap:5px;}
+    .step .num{width:22px;height:22px;}
+    .step-sep{min-width:6px;}
+    .summary .cell .k{font-size:12px;}
   }
   @media print{
     body{background:#fff;}
@@ -804,6 +836,8 @@ function rebuildTable(side) {
 }
 function renderFileSide(side) {
   var fd = state.files[side];
+  /* design-fix 修正4：読み込み済みの枠は .done で帯にする。付け外しは本関数（成功・失敗の全分岐が通る）に集約する */
+  $('drop' + side).classList.toggle('done', !!fd);
   var meta = $('meta' + side);
   var sheetBox = $('sheet' + side);
   sheetBox.innerHTML = '';
@@ -1045,8 +1079,8 @@ function matchesFilter(r) {
 function renderS3() {
   var res = state.result, meta = resultMeta();
   $('ident').innerHTML =
-    '<p>比べたファイル：A＝' + esc(meta.nameA) + '／B＝' + esc(meta.nameB) + '</p>' +
-    '<p>最終更新日時：A＝' + esc(meta.mtimeA || '取得できませんでした') + '／B＝' + esc(meta.mtimeB || '取得できませんでした') + '</p>' +
+    '<p>比べたファイル：<span class="fchunk">A＝<span class="fv">' + esc(meta.nameA) + '</span></span>／<span class="fchunk">B＝<span class="fv">' + esc(meta.nameB) + '</span></span></p>' +
+    '<p>最終更新日時：<span class="fchunk">A＝<span class="fv">' + esc(meta.mtimeA || '取得できませんでした') + '</span></span>／<span class="fchunk">B＝<span class="fv">' + esc(meta.mtimeB || '取得できませんでした') + '</span></span></p>' +
     '<p>対象期間：' + esc(meta.period) + '</p>' +
     '<p class="muted">ファイル名・更新日時・対象期間は、比べたファイルを見分けるための表示です。そのファイルが最新版であることの保証にはなりません。対象期間は、あなたが申告した内容を表示しています。</p>';
   var c = res.counts;
