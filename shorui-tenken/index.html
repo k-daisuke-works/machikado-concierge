@@ -17,50 +17,60 @@ header h1{font-size:21px;margin:0 0 2px}header p{margin:0;font-size:13px;opacity
 .notice{margin:0 14px 6px;background:#eafaf8;border:1px solid #bfe6e1;border-radius:12px;padding:10px 12px;font-size:13px}
 section.screen{display:none;padding:6px 14px}section.screen.on{display:block}
 .user{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
-.user h3{margin:0 0 8px;font-size:16px}.user h3 small{color:var(--gray);font-weight:400;font-size:12px;margin-left:6px}
-.doc{border-top:1px solid #f0ead9;padding:10px 0 8px}
+.user h3{margin:0 0 4px;font-size:16px}.user h3 small{color:var(--gray);font-weight:400;font-size:12px;margin-left:6px}
+.user .ucount{font-size:12px;color:var(--gray);margin-bottom:6px}
+.doc{border-top:1px solid #f0ead9;padding:10px 8px 8px;border-radius:0 8px 8px 0}
+.doc.focus{background:var(--orange-bg);border-left:5px solid #e0a458;padding-left:10px}
 .doc .row1{display:flex;justify-content:space-between;align-items:center}
 .doc .name{font-weight:700}
 .badge{font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px}
-.b-ok{background:var(--green-bg);color:var(--green)}.b-warn{background:var(--orange-bg);color:var(--orange)}.b-none{background:var(--gray-bg);color:var(--gray)}
-.doc .row2{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
-.pill{font-size:12px;border-radius:8px;padding:4px 8px;background:#f7f9f7;border:1px solid #e6eae6}
-.pill.warn{background:var(--orange-bg);border-color:#f3d9bd}
-.doc .why{font-size:12px;color:#7a6a53;margin-top:6px}
+.b-ok{background:var(--green-bg);color:var(--green)}.b-warn{background:#f7dfba;color:var(--orange)}.b-none{background:var(--gray-bg);color:var(--gray)}
+.doc .row2{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.pill{font-size:12px;border-radius:8px;padding:5px 9px;background:#f7f9f7;border:1px solid #e6eae6}
+.pill.warn{background:#fff;border-color:#e0a458}
+.doc .why{font-size:12px;color:#7a6a53;margin-top:7px}
+.doc.focus .why{color:var(--orange);font-weight:700}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}th,td{padding:9px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-th{font-size:12px;color:var(--gray)}
-.ok{color:var(--green);font-weight:700}.stop{color:var(--orange);font-weight:700}
-.val{font-size:17px;font-weight:800}.src{font-size:11px;color:var(--gray)}
+.rrow{border:1px solid #eee;border-radius:12px;margin:10px 0;overflow:hidden}
+.rrow.stop{border-color:#e0a458}
+.rgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr .95fr;gap:6px;padding:10px 12px;align-items:center;font-size:14px}
+.rgrid .f{font-weight:700}.rgrid .v{font-weight:800;font-size:16px}
+.rgrid .hd{font-size:11px;color:var(--gray);font-weight:400}
+.ok{color:var(--green);font-weight:700}.stop-t{color:var(--orange);font-weight:700}
+.rexp{background:#fff8ef;padding:12px;border-top:1px dashed #e0a458}
 button{border:1px solid #c9c2b2;background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px}
 button:hover{background:#fdf6e9}button.picked{background:#ffe9c7;border-color:#e0a458}
-#log{white-space:pre-wrap;background:#26303a;color:#e8f0e8;border-radius:12px;padding:12px;font-size:13px;min-height:40px}
+.adopt{display:block;width:100%;text-align:left;margin:6px 0;font-size:15px}
+.adopt b{font-size:17px}
+#log{background:#26303a;color:#e8f0e8;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9}
+#log .lg-ok{color:#9fe6bb}#log .lg-stop{color:#ffce8a}
 .note{font-size:12px;color:var(--gray)}
 .docview{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .docview h4{text-align:center;margin:0 0 4px;font-size:16px}
 .docview .line{border-bottom:1px solid #999;margin:8px 0}
 .kv{font-size:13px;margin:4px 0}.kv b{display:inline-block;min-width:64px;color:#555}
-.signbox{border:2px dashed var(--teal);border-radius:8px;padding:10px 12px;margin-top:10px;background:#f4fbfa}
-.sign{font-family:"Hiragino Mincho ProN",serif;font-size:22px}
+.signbox{border:2px dashed var(--teal);border-radius:8px;padding:14px 12px;margin-top:12px;background:#f4fbfa}
+.sign{font-family:"Hiragino Mincho ProN",serif;font-size:30px}
 .panel{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
 .panel.okp{background:var(--green-bg)}.panel.warnp{background:var(--orange-bg)}
 .panel b{font-size:17px}
 .bigbtn{display:block;width:100%;background:var(--teal);color:#fff;border:none;font-size:16px;font-weight:700;padding:13px;border-radius:12px;margin-top:10px}
+.bigbtn small{display:block;font-weight:400;font-size:12px;opacity:.9;margin-top:3px}
+h2.st{font-size:18px;margin:16px 0 4px}
+h2.judge{font-size:15px;margin:20px 0 2px;color:var(--teal-d);border-left:4px solid var(--teal);padding-left:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
 nav button{border:none;background:none;font-size:13px;padding:8px 14px;border-radius:10px;color:var(--gray)}
 nav button.on{color:var(--teal-d);font-weight:800;background:#eafaf8}
-h2.st{font-size:18px;margin:16px 0 4px}
 </style></head><body><main>
 <header>
 <h1 id="ttl">書類点検リスト <span class="fake">試作</span></h1>
 <p>ひまわり苑（架空の事業所） ― 架空の書類だけで動く試作アプリ</p>
 </header>
 
-<!-- 画面1：点検リスト（要件 F1〜F3, F7） -->
+<!-- 画面1：点検リスト（要件 F1〜F3, F7／空環：タスク一覧・焦点） -->
 <section class="screen on" id="s1">
 <div class="progress">
-<span class="num" id="pct">―</span> <span class="note">点検進捗</span>
+<span class="num" id="pct">―</span> <span class="note">点検進捗（全<span id="total">―</span>件中 <span id="done">―</span>件確認済み）</span>
 <div class="bar"><i id="barfill" style="width:0%"></i></div>
 <div class="chips">
 <span class="chip">確認済み <b id="c-ok">0</b>件</span>
@@ -70,29 +80,22 @@ h2.st{font-size:18px;margin:16px 0 4px}
 </div>
 <div class="notice">ひまわり苑は架空の事業所で、書類もすべて架空です。署名があるかどうかはアプリが読み取り、「同意の確認」は職員が行います。2つは分けて残します。</div>
 <div id="users"></div>
-<p class="note">実データは使っていません。未発見は「まだ見つかっていない」という意味で、書類がないと決めつける表示にはしていません。</p>
+<p class="note">実データは使っていません。未発見は「まだ見つかっていない」という意味で、書類がないと決めつける表示にはしていません。署名はあるのに同意の確認がまだの書類は、色を付けて目立たせています。</p>
 </section>
 
-<!-- 画面2：届出書チェック（要件 F5, F6） -->
+<!-- 画面2：届出書チェック（要件 F5, F6／空環：条件分岐・再認） -->
 <section class="screen" id="s2">
 <h2 class="st">届出書チェック（照合で止まる）</h2>
-<p class="note">処遇改善加算の練習用届出書（ひまわり苑・架空の事業所）。アプリは、2つの集計表が合っている欄だけを自動で埋めます。食い違う欄は空欄のまま止めて、人が確かめます。</p>
-<div class="card"><div class="tblwrap"><table id="tbl">
-<tr><th>届出書の欄</th><th>集計表A</th><th>集計表B</th><th>判定</th><th>入る値</th></tr>
-</table></div><p class="note" style="margin-bottom:0">集計表A＝給与集計、集計表B＝勤務実績。表は横にスクロールできます。</p></div>
-<div class="card" id="resolve" hidden>
-<h3 style="margin-top:0;font-size:16px">止まった欄は、人が選んで決めます</h3>
-<div id="choices"></div>
-<p class="note">選んだ値と参照元は確認ログに残ります。アプリはどちらか一方を勝手に選びません。</p>
-</div>
-<div class="card"><h3 style="margin-top:0;font-size:16px">確認ログ</h3><div id="log">まだ何も決まっていません。</div></div>
-<p class="note">実データは使っていません。本番の届出・送信はしません。</p>
+<p class="note">処遇改善加算の練習用届出書（ひまわり苑・架空の事業所）。アプリは、2つの集計表が合っている欄だけを自動で埋めます。食い違う欄はその場で開いて、人が選んで決めます。</p>
+<div class="card" id="rows"></div>
+<div class="card"><h3 style="margin-top:0;font-size:16px">確認ログ（この画面に常時表示）</h3><div id="log"></div></div>
+<p class="note">実データは使っていません。本番の届出・送信はしません。選んだ値と参照元は確認ログに残ります。</p>
 </section>
 
-<!-- 画面3：原本確認（要件 F4） -->
+<!-- 画面3：原本確認（要件 F4／空環：焦点） -->
 <section class="screen" id="s3">
 <h2 class="st">書類を開いて確認</h2>
-<p class="note">点検リストで「要確認」になった同意書を開いた画面です。署名のある場所と、確認の状態を分けて表示します。</p>
+<p class="note">点検リストで「要確認」になった同意書を開いた画面です。</p>
 <div class="docview">
 <h4>介護サービス利用に関する同意書</h4>
 <div class="line"></div>
@@ -104,14 +107,16 @@ h2.st{font-size:18px;margin:16px 0 4px}
 <p class="kv">2. 関係機関との連絡・情報共有について</p>
 <p class="kv">3. 本同意書の有効期間は、利用開始日から1年間とします。</p>
 <div class="signbox">
+<p class="kv"><b>署名欄</b> <span class="note">※手書き署名</span></p>
+<p class="sign">利用者 A</p>
 <p class="kv"><b>署名日</b> 令和7年4月1日</p>
-<p class="kv"><b>署名</b> <span class="sign">利用者 A</span>　<span class="note">← 署名欄</span></p>
 </div>
 </div>
+<h2 class="judge">判定</h2>
 <div class="panel okp">✓ <b>署名の記載：あり</b>（アプリが画像から読み取り）</div>
 <div class="panel warnp">! <b>同意の確認：まだです</b>（職員が原本で確認します）<br><span style="font-size:13px">何に同意したかは、職員が原本と記録で確認します。署名があることと、同意の確認は、別々に記録します。</span></div>
-<button class="bigbtn" id="shelf">原本の保管場所を見る</button>
-<p class="note" id="shelfout" hidden>原本は「A-3棚／同意書ファイル」に保管されています。</p>
+<button class="bigbtn" id="shelf">原本の保管場所を見る<small>A-3棚 ＞ 同意書ファイル</small></button>
+<p class="note" id="shelfout" hidden>原本は「A-3棚／同意書ファイル」の、利用者Aのフォルダに保管されています。</p>
 <p class="note">この同意書は架空の書類です。</p>
 </section>
 
@@ -125,28 +130,28 @@ h2.st{font-size:18px;margin:16px 0 4px}
 /* ===== データ（すべて架空。要件F7のケースを含む） ===== */
 const users=[
  {name:"利用者A",care:"要介護3",docs:[
-  {name:"介護計画書",status:"ok",sign:"あり",consent:"確認済み"},
-  {name:"同意書",status:"warn",sign:"あり",consent:"職員が確認",why:"署名はありますが、同意の確認はまだです。"},
+  {name:"介護保険サービス計画書",status:"ok",sign:"あり",consent:"確認済み"},
+  {name:"重要事項説明書",status:"warn",sign:"あり",consent:"職員が確認",why:"署名はありますが、同意の確認はまだです。"},
   {name:"契約書",status:"none",sign:"なし",consent:"未確認",why:"まだ見つかっていません。棚に残っている可能性も含めて、職員が探します。"},
-  {name:"重要事項説明書",status:"warn",sign:"あり",consent:"職員が確認",why:"署名はありますが、同意の確認はまだです。"}]},
+  {name:"利用者負担金確認票",status:"warn",sign:"あり",consent:"職員が確認",why:"署名はありますが、同意の確認はまだです。"}]},
  {name:"利用者B",care:"要介護2",docs:[
-  {name:"介護計画書",status:"ok",sign:"あり",consent:"確認済み"},
+  {name:"介護保険サービス計画書",status:"ok",sign:"あり",consent:"確認済み"},
   {name:"同意書",status:"warn",sign:"あり",consent:"職員が確認",why:"署名のある同意書が2版あります。どちらが新しい版か、原本で確かめます。"},
   {name:"契約書",status:"ok",sign:"なし",consent:"確認済み",why:"この契約書は署名欄のない様式です。"},
-  {name:"ケアプラン（月別）",status:"none",sign:"なし",consent:"未確認",why:"まだ見つかっていません。"}]},
+  {name:"居宅サービス計画書",status:"none",sign:"なし",consent:"未確認",why:"まだ見つかっていません。"}]},
  {name:"利用者B’（同姓）",care:"要介護1",docs:[
-  {name:"介護計画書",status:"warn",sign:"なし",consent:"未確認",why:"名前が利用者Bと似ています。取り違えがないか、職員が確かめます。"},
+  {name:"介護保険サービス計画書",status:"warn",sign:"なし",consent:"未確認",why:"名前が利用者Bと似ています。取り違えがないか、職員が確かめます。"},
   {name:"同意書",status:"ok",sign:"あり",consent:"確認済み"}]},
  {name:"利用者C",care:"要介護4",docs:[
-  {name:"介護計画書",status:"none",sign:"なし",consent:"未確認",why:"まだ見つかっていません。"},
+  {name:"介護保険サービス計画書",status:"none",sign:"なし",consent:"未確認",why:"まだ見つかっていません。"},
   {name:"契約書",status:"warn",sign:"なし",consent:"未確認",why:"署名欄が空欄です。署名をもらえたかどうか、職員が確かめます。"},
   {name:"同意書",status:"warn",sign:"あり",consent:"職員が確認",why:"署名はありますが、同意の確認はまだです。"}]}
 ];
 const rows=[
- {field:"対象職員数",a:"24人",b:"24人"},
- {field:"賃金改善額（月額）",a:"312,000円",b:"298,500円"},
- {field:"常勤換算人数",a:"18.4人",b:"18.4人"},
- {field:"加算の対象期間",a:"2026年4月〜2027年3月",b:""}
+ {field:"対象職員数",a:"24人",b:"24人",sa:"集計表A（職員数）",sb:"集計表B（職員数）"},
+ {field:"賃金改善額（月額）",a:"312,000円",b:"298,500円",sa:"集計表A（給与集計）",sb:"集計表B（勤務実績）"},
+ {field:"常勤換算人数",a:"18.4人",b:"18.4人",sa:"集計表A（給与集計）",sb:"集計表B（勤務実績）"},
+ {field:"加算の対象期間",a:"2026年4月〜2027年3月",b:"",sa:"集計表A（期間）",sb:"集計表B（期間）"}
 ];
 /* ===== 判定ロジック（要件F5：一致だけ自動入力、それ以外は止まる） ===== */
 function judge(r){ return (r.a && r.a===r.b) ? "match" : "stop"; }
@@ -159,16 +164,18 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.getElementById('ttl').firstChild.textContent=b.dataset.title;
 });
 
-/* ===== 画面1の描画 ===== */
+/* ===== 画面1の描画（空環：食い違い行を主役にする） ===== */
 const stMap={ok:["確認済み","b-ok"],warn:["要確認","b-warn"],none:["未発見","b-none"]};
 let cnt={ok:0,warn:0,none:0},total=0;
 const uw=document.getElementById('users');
 users.forEach(u=>{
  const d=document.createElement('div');d.className='user';
- d.innerHTML=`<h3>${u.name}<small>${u.care}</small></h3>`;
+ const uok=u.docs.filter(x=>x.status==='ok').length;
+ d.innerHTML=`<h3>${u.name}<small>${u.care}</small></h3><div class="ucount">書類 ${u.docs.length}件中 ${uok}件確認済み</div>`;
  u.docs.forEach(doc=>{
   cnt[doc.status]++;total++;
-  const el=document.createElement('div');el.className='doc';
+  const focus = doc.sign==='あり' && doc.consent!=='確認済み';
+  const el=document.createElement('div');el.className='doc'+(focus?' focus':'');
   el.innerHTML=`<div class="row1"><span class="name">${doc.name}</span><span class="badge ${stMap[doc.status][1]}">${stMap[doc.status][0]}</span></div>
   <div class="row2"><span class="pill">署名の記載　${doc.sign}</span><span class="pill ${doc.consent!=='確認済み'?'warn':''}">同意の確認　${doc.consent}</span></div>
   ${doc.why?`<div class="why">${doc.why}</div>`:''}`;
@@ -179,42 +186,54 @@ users.forEach(u=>{
 document.getElementById('c-ok').textContent=cnt.ok;
 document.getElementById('c-warn').textContent=cnt.warn;
 document.getElementById('c-none').textContent=cnt.none;
+document.getElementById('total').textContent=total;
+document.getElementById('done').textContent=cnt.ok;
 const pct=Math.round(cnt.ok/total*100);
 document.getElementById('pct').textContent=pct+'%';
 document.getElementById('barfill').style.width=pct+'%';
 
-/* ===== 画面2の描画 ===== */
-const tbl=document.getElementById('tbl'),choices=document.getElementById('choices'),log=document.getElementById('log');
+/* ===== 画面2の描画（空環：止まった行だけその場で開く／ログは常時表示） ===== */
+const rowsEl=document.getElementById('rows'),log=document.getElementById('log');
 const decided={};
 function render(){
- tbl.querySelectorAll('tr.row').forEach(e=>e.remove());choices.innerHTML='';
- let stops=0;
+ rowsEl.innerHTML='';
  rows.forEach((r,i)=>{
-  const j=judge(r); if(j==="stop")stops++;
-  const tr=document.createElement('tr');tr.className='row';
-  tr.innerHTML=`<td>${r.field}</td><td>${r.a||'（空欄）'}</td><td>${r.b||'（空欄）'}</td>
-   <td class="${j==='match'?'ok':'stop'}">${j==='match'?'一致 → 自動入力':'食い違い → 止まる'}</td>
-   <td class="val">${j==='match'?r.a:(decided[i]?decided[i].value:'（空欄のまま）')}</td>`;
-  tbl.appendChild(tr);
-  if(j==="stop"){
-   const d=document.createElement('div');
-   d.innerHTML=`<p><strong>${r.field}</strong></p>`;
+  const j=judge(r);
+  const wrap=document.createElement('div');wrap.className='rrow'+(j==='stop'?' stop':'');
+  wrap.innerHTML=`<div class="rgrid">
+   <div><div class="hd">届出書の欄</div><div class="f">${r.field}</div></div>
+   <div><div class="hd">集計表A</div><div class="v">${r.a||'（空欄）'}</div><div class="hd">参照：${r.sa}</div></div>
+   <div><div class="hd">集計表B</div><div class="v">${r.b||'（空欄）'}</div><div class="hd">参照：${r.sb}</div></div>
+   <div class="${j==='match'?'ok':'stop-t'}">${j==='match'?'一致 → 自動入力':'食い違い → 止まる'}</div></div>`;
+  if(j==='stop'){
+   const ex=document.createElement('div');ex.className='rexp';
+   if(r.a&&r.b){const df=document.createElement('div');df.className='note';df.style.marginBottom='4px';df.textContent=`差額 ${Math.abs(parseInt(r.a.replace(/[^0-9]/g,''))-parseInt(r.b.replace(/[^0-9]/g,''))).toLocaleString()}円 ／ どちらかを選んでください`;ex.appendChild(df);}
    [['A',r.a,'集計表A（給与集計）'],['B',r.b,'集計表B（勤務実績）']].forEach(([k,v,s])=>{
      if(!v)return;
-     const btn=document.createElement('button');
-     btn.textContent=`${v} を採用（${s}）`;
-     if(decided[i]&&decided[i].key===k)btn.className='picked';
+     const btn=document.createElement('button');btn.className='adopt'+(decided[i]&&decided[i].key===k?' picked':'');
+     btn.innerHTML=`<b>${v}</b> を採用（${s}）`;
      btn.onclick=()=>{decided[i]={key:k,value:v,src:s};render();};
-     d.appendChild(btn);d.append(' ');
+     ex.appendChild(btn);
    });
-   if(!r.b){const p=document.createElement('p');p.className='note';p.textContent='集計表Bが空欄です。Aの値をそのまま使うかどうかは、人が確認して決めます。';d.appendChild(p);}
-   choices.appendChild(d);
+   if(!r.b){const p=document.createElement('p');p.className='note';p.textContent='集計表Bが空欄です。Aの値をそのまま使うかどうかは、人が確認して決めます。';ex.appendChild(p);
+     const btn=document.createElement('button');btn.className='adopt'+(decided[i]?' picked':'');
+     btn.innerHTML=`<b>${r.a}</b> を採用（${r.sa}、人が確認）`;
+     btn.onclick=()=>{decided[i]={key:'A',value:r.a,src:r.sa};render();};
+     ex.appendChild(btn);}
+   const tail=document.createElement('p');tail.className='note';tail.style.marginBottom='0';tail.textContent='アプリは勝手に選びません。選んだ内容は確認ログに残ります。';
+   ex.appendChild(tail);
+   wrap.appendChild(ex);
   }
+  rowsEl.appendChild(wrap);
  });
- document.getElementById('resolve').hidden=stops===0;
- const lines=Object.entries(decided).map(([i,d])=>`・${rows[i].field}：${d.value}（${d.src}を採用、人が確認）`);
- const left=rows.filter((r,i)=>judge(r)==="stop"&&!decided[i]).length;
- log.textContent=(lines.length?lines.join('\n'):'まだ何も決まっていません。')+(left?`\n未確認の欄：あと${left}つ（空欄のまま）`:'\n全欄が確認済みになりました。送信は人が行います。');
+ const lines=rows.map((r,i)=>{
+  const j=judge(r);
+  if(j==='match')return `<span class="lg-ok">✓</span> ${r.field}：一致 → 自動入力`;
+  if(decided[i])return `<span class="lg-ok">✓</span> ${r.field}：${decided[i].value} を採用（${decided[i].src}、人が確認）`;
+  return `<span class="lg-stop">!</span> ${r.field}：${r.b?'食い違いで停止中':'片方が空欄で停止中'}（入る値は空欄のまま）`;
+ });
+ const left=rows.filter((r,i)=>judge(r)==='stop'&&!decided[i]).length;
+ log.innerHTML=lines.join('<br>')+'<br>'+(left?`未確認の欄：あと${left}つ`:'全欄が確認済みになりました。送信は人が行います。');
 }
 render();
 
