@@ -28,7 +28,8 @@ section.screen{display:none;padding:6px 14px}section.screen.on{display:block}
 .pill.warn{background:var(--orange-bg);border-color:#f3d9bd}
 .doc .why{font-size:12px;color:#7a6a53;margin-top:6px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}th,td{padding:9px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
 th{font-size:12px;color:var(--gray)}
 .ok{color:var(--green);font-weight:700}.stop{color:var(--orange);font-weight:700}
 .val{font-size:17px;font-weight:800}.src{font-size:11px;color:var(--gray)}
@@ -76,9 +77,9 @@ h2.st{font-size:18px;margin:16px 0 4px}
 <section class="screen" id="s2">
 <h2 class="st">届出書チェック（照合で止まる）</h2>
 <p class="note">処遇改善加算の練習用届出書（ひまわり苑・架空の事業所）。アプリは、2つの集計表が合っている欄だけを自動で埋めます。食い違う欄は空欄のまま止めて、人が確かめます。</p>
-<div class="card"><table id="tbl">
-<tr><th>届出書の欄</th><th>集計表A（給与集計）</th><th>集計表B（勤務実績）</th><th>判定</th><th>入る値</th></tr>
-</table></div>
+<div class="card"><div class="tblwrap"><table id="tbl">
+<tr><th>届出書の欄</th><th>集計表A</th><th>集計表B</th><th>判定</th><th>入る値</th></tr>
+</table></div><p class="note" style="margin-bottom:0">集計表A＝給与集計、集計表B＝勤務実績。表は横にスクロールできます。</p></div>
 <div class="card" id="resolve" hidden>
 <h3 style="margin-top:0;font-size:16px">止まった欄は、人が選んで決めます</h3>
 <div id="choices"></div>
@@ -104,7 +105,7 @@ h2.st{font-size:18px;margin:16px 0 4px}
 <p class="kv">3. 本同意書の有効期間は、利用開始日から1年間とします。</p>
 <div class="signbox">
 <p class="kv"><b>署名日</b> 令和7年4月1日</p>
-<p class="kv"><b>署名</b> <span class="sign">利用者 A</span>　<span class="note">← 署名欄（拡大表示中）</span></p>
+<p class="kv"><b>署名</b> <span class="sign">利用者 A</span>　<span class="note">← 署名欄</span></p>
 </div>
 </div>
 <div class="panel okp">✓ <b>署名の記載：あり</b>（アプリが画像から読み取り）</div>
